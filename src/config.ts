@@ -55,6 +55,8 @@ const Study = z
   .object({
     id: z.string().regex(/^[a-z0-9-]+$/),
     name: z.string().min(1),
+    /** The dashboard's title: a sentence, not a label. */
+    headline: z.string().optional(),
     /** The brand the gap view opens on. A client's study names their own brand here. */
     focus: z.string().optional(),
     samples: z.number().int().min(1).max(20).default(5),

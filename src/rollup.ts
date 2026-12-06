@@ -106,6 +106,9 @@ export interface GapRow {
   engine: EngineId;
   brand: string;
   promptId: string;
+  /** Samples of this question that name the brand, out of n. */
+  k: number;
+  n: number;
   rate: number;
   leaders: Array<{ brand: string; rate: number }>;
   domains: string[];
@@ -265,6 +268,8 @@ export function rollup(study: Study, all: AnalyzedAnswer[]): Rollup {
           engine,
           brand: b.name,
           promptId: pr.promptId,
+          k: pr.counts[b.name] ?? 0,
+          n,
           rate,
           leaders,
           domains: Object.entries(cited)

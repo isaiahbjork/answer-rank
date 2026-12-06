@@ -2,6 +2,7 @@
 # Twelve questions a shopper would type, each asked five times, because answers vary from one ask to the next.
 id: espresso-grinders
 name: Home espresso grinders
+headline: What Claude recommends when people ask which espresso grinder to buy
 samples: 5
 
 engines:
@@ -77,6 +78,7 @@ brands:
   - name: Turin
     case: true
     aliases: [DF54, DF64, DF64V, DF64 Gen 2, DF83, DF83V, MiiCoffee, G-Iota]
+    domains: [turingrinders.com]
   - name: Niche
     case: true
     aliases: [Niche Zero, Niche Duo]
