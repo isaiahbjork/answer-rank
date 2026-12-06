@@ -1,0 +1,2555 @@
+[
+  {
+    "url": "https://isaiahbjork.github.io/northpeak-roofing/",
+    "label": "Northpeak Roofing",
+    "auditedAt": "2026-12-06T19:49:22.650Z",
+    "status": 200,
+    "finalUrl": "https://isaiahbjork.github.io/northpeak-roofing/",
+    "ms": 352,
+    "bytes": 226982,
+    "facts": {
+      "title": "Roof Replacement in the Twin Cities | Northpeak Roofing & Exteriors",
+      "description": "Family-owned Twin Cities roofer since 2004. Roof replacement, storm and hail damage, repairs and gutters in Minneapolis, St. Paul, Edina and nearby. 25-year written warranty. Call (612) 555-0187.",
+      "lang": "en",
+      "canonical": "https://isaiahbjork.github.io/northpeak-roofing/",
+      "h1": [
+        "Twin Cities roof replacement, quoted from your attic, not the driveway."
+      ],
+      "metaRobots": "",
+      "words": 2715,
+      "emptyShell": false
+    },
+    "robots": {
+      "url": "https://isaiahbjork.github.io/robots.txt",
+      "status": 404,
+      "state": "missing",
+      "sitemaps": []
+    },
+    "bots": [
+      {
+        "token": "OAI-SearchBot",
+        "vendor": "OpenAI",
+        "purpose": "search",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "ChatGPT-User",
+        "vendor": "OpenAI",
+        "purpose": "user-request",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "GPTBot",
+        "vendor": "OpenAI",
+        "purpose": "training",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "Claude-SearchBot",
+        "vendor": "Anthropic",
+        "purpose": "search",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "Claude-User",
+        "vendor": "Anthropic",
+        "purpose": "user-request",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "ClaudeBot",
+        "vendor": "Anthropic",
+        "purpose": "training",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "PerplexityBot",
+        "vendor": "Perplexity",
+        "purpose": "search",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "Perplexity-User",
+        "vendor": "Perplexity",
+        "purpose": "user-request",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "Googlebot",
+        "vendor": "Google",
+        "purpose": "search+ai",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "Google-Extended",
+        "vendor": "Google",
+        "purpose": "training",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": null
+      },
+      {
+        "token": "Bingbot",
+        "vendor": "Microsoft",
+        "purpose": "search+ai",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      }
+    ],
+    "jsonld": {
+      "blocks": 2,
+      "types": [
+        "RoofingContractor",
+        "PostalAddress",
+        "City",
+        "AggregateRating",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "errors": [],
+      "claims": [
+        {
+          "path": "RoofingContractor.name",
+          "value": "Northpeak Roofing & Exteriors",
+          "kind": "text",
+          "found": true,
+          "how": "exact text"
+        },
+        {
+          "path": "RoofingContractor.telephone",
+          "value": "+1-612-555-0187",
+          "kind": "phone",
+          "found": true,
+          "how": "digits 6125550187"
+        },
+        {
+          "path": "RoofingContractor.address.PostalAddress.streetAddress",
+          "value": "2418 Snelling Ave N",
+          "kind": "text",
+          "found": true,
+          "how": "exact text"
+        },
+        {
+          "path": "RoofingContractor.address.PostalAddress.addressLocality",
+          "value": "Roseville",
+          "kind": "text",
+          "found": true,
+          "how": "exact text"
+        },
+        {
+          "path": "RoofingContractor.address.PostalAddress.postalCode",
+          "value": "55113",
+          "kind": "text",
+          "found": true,
+          "how": "exact text"
+        },
+        {
+          "path": "RoofingContractor.areaServed.City.name",
+          "value": "Minneapolis, MN",
+          "kind": "text",
+          "found": true,
+          "how": "each part (minneapolis)"
+        },
+        {
+          "path": "RoofingContractor.areaServed.City.name",
+          "value": "St. Paul, MN",
+          "kind": "text",
+          "found": true,
+          "how": "each part (st paul)"
+        },
+        {
+          "path": "RoofingContractor.areaServed.City.name",
+          "value": "Edina, MN",
+          "kind": "text",
+          "found": true,
+          "how": "each part (edina)"
+        },
+        {
+          "path": "RoofingContractor.areaServed.City.name",
+          "value": "Bloomington, MN",
+          "kind": "text",
+          "found": true,
+          "how": "each part (bloomington)"
+        },
+        {
+          "path": "RoofingContractor.areaServed.City.name",
+          "value": "Woodbury, MN",
+          "kind": "text",
+          "found": true,
+          "how": "each part (woodbury)"
+        },
+        {
+          "path": "RoofingContractor.areaServed.City.name",
+          "value": "Maple Grove, MN",
+          "kind": "text",
+          "found": true,
+          "how": "each part (maple grove)"
+        },
+        {
+          "path": "RoofingContractor.areaServed.City.name",
+          "value": "Eagan, MN",
+          "kind": "text",
+          "found": true,
+          "how": "each part (eagan)"
+        },
+        {
+          "path": "RoofingContractor.areaServed.City.name",
+          "value": "Plymouth, MN",
+          "kind": "text",
+          "found": true,
+          "how": "each part (plymouth)"
+        },
+        {
+          "path": "RoofingContractor.aggregateRating.AggregateRating.ratingValue",
+          "value": "4.9",
+          "kind": "number",
+          "found": true,
+          "how": "the number 4.9"
+        },
+        {
+          "path": "RoofingContractor.aggregateRating.AggregateRating.reviewCount",
+          "value": "612",
+          "kind": "number",
+          "found": true,
+          "how": "the number 612"
+        },
+        {
+          "path": "RoofingContractor.openingHours",
+          "value": "Mo-Fr 07:00-18:00",
+          "kind": "time",
+          "found": true,
+          "how": "times 07:00, 18:00"
+        },
+        {
+          "path": "RoofingContractor.openingHours",
+          "value": "Sa 08:00-13:00",
+          "kind": "time",
+          "found": true,
+          "how": "times 08:00, 13:00"
+        },
+        {
+          "path": "RoofingContractor.foundingDate",
+          "value": "2004",
+          "kind": "year",
+          "found": true,
+          "how": "the year 2004"
+        },
+        {
+          "path": "FAQPage.mainEntity.Question.name",
+          "value": "Will my homeowner's insurance pay for a new roof?",
+          "kind": "text",
+          "found": true,
+          "how": "exact text"
+        },
+        {
+          "path": "FAQPage.mainEntity.Question.acceptedAnswer.Answer.text",
+          "value": "If the damage came from hail or wind, often yes. We inspect for free, photograph every slope, and meet your adjuster on the roof. If the damage isn't there, we tell you, and we don't file anything. You only pay your deductible, and we never offer to \"cover\" it; that's illegal in Minnesota.",
+          "kind": "text",
+          "found": true,
+          "how": "exact text"
+        },
+        {
+          "path": "FAQPage.mainEntity.Question.name",
+          "value": "How long does a roof replacement take?",
+          "kind": "text",
+          "found": true,
+          "how": "exact text"
+        },
+        {
+          "path": "FAQPage.mainEntity.Question.acceptedAnswer.Answer.text",
+          "value": "Most Twin Cities homes take one to three days. Tear-off, deck repairs and dry-in happen on day one, so your home is never left open overnight. Big or complex roofs take up to five days.",
+          "kind": "text",
+          "found": true,
+          "how": "exact text"
+        },
+        {
+          "path": "FAQPage.mainEntity.Question.name",
+          "value": "Can you replace a roof in the winter?",
+          "kind": "text",
+          "found": true,
+          "how": "exact text"
+        },
+        {
+          "path": "FAQPage.mainEntity.Question.acceptedAnswer.Answer.text",
+          "value": "Yes, down to about 20°F. We hand-seal shingles in cold weather, store bundles warm, and only tear off what we can close up the same day. We're booking installs for about two weeks out right now.",
+          "kind": "text",
+          "found": true,
+          "how": "exact text"
+        },
+        {
+          "path": "FAQPage.mainEntity.Question.name",
+          "value": "What does the 25-year warranty actually cover?",
+          "kind": "text",
+          "found": true,
+          "how": "exact text"
+        },
+        {
+          "path": "FAQPage.mainEntity.Question.acceptedAnswer.Answer.text",
+          "value": "Our workmanship: flashing, nailing, ventilation, anything we installed. It's in writing, it transfers once if you sell, and it sits on top of the manufacturer's material warranty. If a leak comes from our work in year 19, we fix it free.",
+          "kind": "text",
+          "found": true,
+          "how": "exact text"
+        },
+        {
+          "path": "FAQPage.mainEntity.Question.name",
+          "value": "Do I need to be home during the job?",
+          "kind": "text",
+          "found": true,
+          "how": "exact text"
+        },
+        {
+          "path": "FAQPage.mainEntity.Question.acceptedAnswer.Answer.text",
+          "value": "No. We need the driveway clear and a working outdoor outlet. Your project lead texts you at the start and end of each day with photos.",
+          "kind": "text",
+          "found": true,
+          "how": "exact text"
+        },
+        {
+          "path": "FAQPage.mainEntity.Question.name",
+          "value": "How does financing work?",
+          "kind": "text",
+          "found": true,
+          "how": "exact text"
+        },
+        {
+          "path": "FAQPage.mainEntity.Question.acceptedAnswer.Answer.text",
+          "value": "0% interest for 18 months on approved credit, or fixed-rate terms up to 12 years for lower monthly payments. Applying takes about five minutes and doesn't affect your credit score until you accept an offer.",
+          "kind": "text",
+          "found": true,
+          "how": "exact text"
+        }
+      ],
+      "skipped": 8
+    },
+    "render": {
+      "renderedWords": 2223,
+      "coverage": 0.9540433053468846,
+      "missing": [
+        "jan",
+        "yr",
+        "yr",
+        "2m",
+        "liability",
+        "hr",
+        "also",
+        "91",
+        "star",
+        "star",
+        "star",
+        "week",
+        "900",
+        "hours",
+        "5",
+        "2",
+        "4",
+        "5",
+        "6",
+        "8",
+        "25",
+        "25",
+        "written",
+        "workmanship",
+        "written",
+        "000",
+        "richfield",
+        "white",
+        "bear",
+        "lake"
+      ]
+    },
+    "checks": [
+      {
+        "id": "robots",
+        "title": "AI crawlers allowed by robots.txt",
+        "label": "documented",
+        "status": "pass",
+        "summary": "No robots.txt at https://isaiahbjork.github.io/robots.txt (HTTP 404), so every crawler may fetch this page.",
+        "details": [
+          "isaiahbjork.github.io/northpeak-roofing/ is a GitHub Pages project site: crawlers read https://isaiahbjork.github.io/robots.txt, which only the isaiahbjork.github.io repository can publish.",
+          "OAI-SearchBot (OpenAI, search): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "ChatGPT-User (OpenAI, user-request): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "GPTBot (OpenAI, training): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Claude-SearchBot (Anthropic, search): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Claude-User (Anthropic, user-request): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "ClaudeBot (Anthropic, training): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "PerplexityBot (Perplexity, search): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Perplexity-User (Perplexity, user-request): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Googlebot (Google, search+ai): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Google-Extended (Google, training): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Bingbot (Microsoft, search+ai): allowed: no robots.txt (HTTP 404): everything is allowed"
+        ],
+        "source": "https://www.rfc-editor.org/rfc/rfc9309"
+      },
+      {
+        "id": "cdn",
+        "title": "Crawler user agents get the same page",
+        "label": "documented",
+        "status": "pass",
+        "summary": "Every crawler user agent got the same page as a browser (HTTP 200).",
+        "details": [
+          "OAI-SearchBot: HTTP 200, same page",
+          "ChatGPT-User: HTTP 200, same page",
+          "GPTBot: HTTP 200, same page",
+          "Claude-SearchBot: HTTP 200, same page",
+          "Claude-User: HTTP 200, same page",
+          "ClaudeBot: HTTP 200, same page",
+          "PerplexityBot: HTTP 200, same page",
+          "Perplexity-User: HTTP 200, same page",
+          "Googlebot: HTTP 200, same page",
+          "Bingbot: HTTP 200, same page",
+          "Checks the user agent only. Real crawlers also come from their vendors' published IP ranges, which a CDN can check and this can't reproduce."
+        ]
+      },
+      {
+        "id": "directives",
+        "title": "No noindex or nosnippet",
+        "label": "documented",
+        "status": "pass",
+        "summary": "No meta robots or X-Robots-Tag directive keeps the page out of search or snippets.",
+        "details": [
+          "meta robots: (none)",
+          "X-Robots-Tag: (none)"
+        ],
+        "source": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
+      },
+      {
+        "id": "sitemap",
+        "title": "Listed in a sitemap",
+        "label": "documented",
+        "status": "pass",
+        "summary": "https://isaiahbjork.github.io/northpeak-roofing/sitemap.xml lists this page (25 URLs).",
+        "details": [
+          "looked at: https://isaiahbjork.github.io/northpeak-roofing/sitemap.xml, https://isaiahbjork.github.io/sitemap.xml"
+        ],
+        "source": "https://www.sitemaps.org/protocol.html"
+      },
+      {
+        "id": "no-js",
+        "title": "Readable without JavaScript",
+        "label": "experiment",
+        "status": "pass",
+        "summary": "2,715 words are in the HTML; 95% of what a browser shows after JavaScript runs (2,223 words) is already there.",
+        "details": [
+          "Googlebot runs JavaScript (Google documents this). OpenAI, Anthropic and Perplexity don't document whether their crawlers do, so text that only appears after JavaScript is a risk, not a known failure.",
+          "words only after JavaScript: jan yr yr 2m liability hr also 91 star star star week 900 hours 5 2 4 5 6 8"
+        ]
+      },
+      {
+        "id": "basics",
+        "title": "Title, description, one h1, language",
+        "label": "documented",
+        "status": "pass",
+        "summary": "\"Roof Replacement in the Twin Cities | Northpeak Roofing & Exteriors\"",
+        "details": [
+          "description: Family-owned Twin Cities roofer since 2004. Roof replacement, storm and hail damage, repairs and gutters in Minneapolis, St. Paul, Edina and nearby. 25-year written warranty. Call (612) 555-0187.",
+          "h1: Twin Cities roof replacement, quoted from your attic, not the driveway.",
+          "lang: en"
+        ],
+        "source": "https://developers.google.com/search/docs/appearance/title-link"
+      },
+      {
+        "id": "jsonld",
+        "title": "JSON-LD matches the visible text",
+        "label": "documented",
+        "status": "pass",
+        "summary": "All 30 checkable claims (RoofingContractor, PostalAddress, City, AggregateRating, FAQPage, Question, Answer) appear in the visible text.",
+        "details": [
+          "found: RoofingContractor.name = Northpeak Roofing & Exteriors (exact text)",
+          "found: RoofingContractor.telephone = +1-612-555-0187 (digits 6125550187)",
+          "found: RoofingContractor.address.PostalAddress.streetAddress = 2418 Snelling Ave N (exact text)",
+          "found: RoofingContractor.address.PostalAddress.addressLocality = Roseville (exact text)",
+          "found: RoofingContractor.address.PostalAddress.postalCode = 55113 (exact text)",
+          "found: RoofingContractor.areaServed.City.name = Minneapolis, MN (each part (minneapolis))",
+          "found: RoofingContractor.areaServed.City.name = St. Paul, MN (each part (st paul))",
+          "found: RoofingContractor.areaServed.City.name = Edina, MN (each part (edina))",
+          "found: RoofingContractor.areaServed.City.name = Bloomington, MN (each part (bloomington))",
+          "found: RoofingContractor.areaServed.City.name = Woodbury, MN (each part (woodbury))",
+          "found: RoofingContractor.areaServed.City.name = Maple Grove, MN (each part (maple grove))",
+          "found: RoofingContractor.areaServed.City.name = Eagan, MN (each part (eagan))",
+          "found: RoofingContractor.areaServed.City.name = Plymouth, MN (each part (plymouth))",
+          "found: RoofingContractor.aggregateRating.AggregateRating.ratingValue = 4.9 (the number 4.9)",
+          "found: RoofingContractor.aggregateRating.AggregateRating.reviewCount = 612 (the number 612)",
+          "found: RoofingContractor.openingHours = Mo-Fr 07:00-18:00 (times 07:00, 18:00)",
+          "found: RoofingContractor.openingHours = Sa 08:00-13:00 (times 08:00, 13:00)",
+          "found: RoofingContractor.foundingDate = 2004 (the year 2004)",
+          "found: FAQPage.mainEntity.Question.name = Will my homeowner's insurance pay for a new roof? (exact text)",
+          "found: FAQPage.mainEntity.Question.acceptedAnswer.Answer.text = If the damage came from hail or wind, often yes. We inspect for free, photograph every slope, and meet your adjuster on  (exact text)",
+          "found: FAQPage.mainEntity.Question.name = How long does a roof replacement take? (exact text)",
+          "found: FAQPage.mainEntity.Question.acceptedAnswer.Answer.text = Most Twin Cities homes take one to three days. Tear-off, deck repairs and dry-in happen on day one, so your home is neve (exact text)",
+          "found: FAQPage.mainEntity.Question.name = Can you replace a roof in the winter? (exact text)",
+          "found: FAQPage.mainEntity.Question.acceptedAnswer.Answer.text = Yes, down to about 20°F. We hand-seal shingles in cold weather, store bundles warm, and only tear off what we can close  (exact text)",
+          "found: FAQPage.mainEntity.Question.name = What does the 25-year warranty actually cover? (exact text)",
+          "found: FAQPage.mainEntity.Question.acceptedAnswer.Answer.text = Our workmanship: flashing, nailing, ventilation, anything we installed. It's in writing, it transfers once if you sell,  (exact text)",
+          "found: FAQPage.mainEntity.Question.name = Do I need to be home during the job? (exact text)",
+          "found: FAQPage.mainEntity.Question.acceptedAnswer.Answer.text = No. We need the driveway clear and a working outdoor outlet. Your project lead texts you at the start and end of each da (exact text)",
+          "found: FAQPage.mainEntity.Question.name = How does financing work? (exact text)",
+          "found: FAQPage.mainEntity.Question.acceptedAnswer.Answer.text = 0% interest for 18 months on approved credit, or fixed-rate terms up to 12 years for lower monthly payments. Applying ta (exact text)"
+        ],
+        "source": "https://developers.google.com/search/docs/appearance/structured-data/sd-policies"
+      },
+      {
+        "id": "llms-txt",
+        "title": "llms.txt",
+        "label": "experiment",
+        "status": "info",
+        "summary": "No llms.txt. It's a proposal (llmstxt.org); no answer engine documents reading it.",
+        "details": [],
+        "source": "https://llmstxt.org"
+      }
+    ]
+  },
+  {
+    "url": "https://isaiahbjork.github.io/mareva/",
+    "label": "Mareva",
+    "auditedAt": "2026-12-06T19:49:29.825Z",
+    "status": 200,
+    "finalUrl": "https://isaiahbjork.github.io/mareva/",
+    "ms": 175,
+    "bytes": 75610,
+    "facts": {
+      "title": "Mareva · Seafood & natural wine on Upper King Street, Charleston",
+      "description": "Mareva is a 60-seat seafood restaurant and natural wine bar on Upper King Street, Charleston SC. The menu is rewritten every afternoon from whatever the boats brought in. Raw bar open 4 to 10.",
+      "lang": "en",
+      "canonical": "https://isaiahbjork.github.io/mareva/",
+      "h1": [
+        "Whatever the boats brought in."
+      ],
+      "metaRobots": "",
+      "words": 1351,
+      "emptyShell": false
+    },
+    "robots": {
+      "url": "https://isaiahbjork.github.io/robots.txt",
+      "status": 404,
+      "state": "missing",
+      "sitemaps": []
+    },
+    "bots": [
+      {
+        "token": "OAI-SearchBot",
+        "vendor": "OpenAI",
+        "purpose": "search",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "ChatGPT-User",
+        "vendor": "OpenAI",
+        "purpose": "user-request",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "GPTBot",
+        "vendor": "OpenAI",
+        "purpose": "training",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "Claude-SearchBot",
+        "vendor": "Anthropic",
+        "purpose": "search",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "Claude-User",
+        "vendor": "Anthropic",
+        "purpose": "user-request",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "ClaudeBot",
+        "vendor": "Anthropic",
+        "purpose": "training",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "PerplexityBot",
+        "vendor": "Perplexity",
+        "purpose": "search",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "Perplexity-User",
+        "vendor": "Perplexity",
+        "purpose": "user-request",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "Googlebot",
+        "vendor": "Google",
+        "purpose": "search+ai",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "Google-Extended",
+        "vendor": "Google",
+        "purpose": "training",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": null
+      },
+      {
+        "token": "Bingbot",
+        "vendor": "Microsoft",
+        "purpose": "search+ai",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      }
+    ],
+    "jsonld": {
+      "blocks": 1,
+      "types": [
+        "Restaurant",
+        "PostalAddress"
+      ],
+      "errors": [],
+      "claims": [
+        {
+          "path": "Restaurant.name",
+          "value": "Mareva",
+          "kind": "text",
+          "found": true,
+          "how": "exact text"
+        },
+        {
+          "path": "Restaurant.servesCuisine",
+          "value": "Seafood",
+          "kind": "text",
+          "found": true,
+          "how": "exact text"
+        },
+        {
+          "path": "Restaurant.servesCuisine",
+          "value": "Raw bar",
+          "kind": "text",
+          "found": true,
+          "how": "exact text"
+        },
+        {
+          "path": "Restaurant.address.PostalAddress.streetAddress",
+          "value": "571 King Street",
+          "kind": "text",
+          "found": true,
+          "how": "exact text"
+        },
+        {
+          "path": "Restaurant.address.PostalAddress.addressLocality",
+          "value": "Charleston",
+          "kind": "text",
+          "found": true,
+          "how": "exact text"
+        },
+        {
+          "path": "Restaurant.address.PostalAddress.postalCode",
+          "value": "29403",
+          "kind": "text",
+          "found": true,
+          "how": "exact text"
+        },
+        {
+          "path": "Restaurant.telephone",
+          "value": "+1-843-555-0187",
+          "kind": "phone",
+          "found": true,
+          "how": "digits 8435550187"
+        },
+        {
+          "path": "Restaurant.openingHours",
+          "value": "Tu-Th 16:00-22:00",
+          "kind": "time",
+          "found": true,
+          "how": "times 16:00, 22:00"
+        },
+        {
+          "path": "Restaurant.openingHours",
+          "value": "Fr-Sa 16:00-23:00",
+          "kind": "time",
+          "found": true,
+          "how": "times 16:00, 23:00"
+        },
+        {
+          "path": "Restaurant.openingHours",
+          "value": "Su 16:00-21:00",
+          "kind": "time",
+          "found": true,
+          "how": "times 16:00, 21:00"
+        }
+      ],
+      "skipped": 4
+    },
+    "render": {
+      "renderedWords": 1245,
+      "coverage": 0.9360189573459715,
+      "missing": [
+        "december",
+        "dec",
+        "yesterday",
+        "6",
+        "19",
+        "3",
+        "3",
+        "12a",
+        "luis",
+        "13a",
+        "14a",
+        "15a",
+        "shem",
+        "6",
+        "16a",
+        "where",
+        "marée",
+        "basse",
+        "2023",
+        "anjou",
+        "sal",
+        "2024",
+        "tenerife",
+        "kalk",
+        "2022",
+        "leithaberg",
+        "15",
+        "14",
+        "16",
+        "chenin"
+      ]
+    },
+    "checks": [
+      {
+        "id": "robots",
+        "title": "AI crawlers allowed by robots.txt",
+        "label": "documented",
+        "status": "pass",
+        "summary": "No robots.txt at https://isaiahbjork.github.io/robots.txt (HTTP 404), so every crawler may fetch this page.",
+        "details": [
+          "isaiahbjork.github.io/mareva/ is a GitHub Pages project site: crawlers read https://isaiahbjork.github.io/robots.txt, which only the isaiahbjork.github.io repository can publish.",
+          "OAI-SearchBot (OpenAI, search): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "ChatGPT-User (OpenAI, user-request): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "GPTBot (OpenAI, training): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Claude-SearchBot (Anthropic, search): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Claude-User (Anthropic, user-request): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "ClaudeBot (Anthropic, training): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "PerplexityBot (Perplexity, search): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Perplexity-User (Perplexity, user-request): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Googlebot (Google, search+ai): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Google-Extended (Google, training): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Bingbot (Microsoft, search+ai): allowed: no robots.txt (HTTP 404): everything is allowed"
+        ],
+        "source": "https://www.rfc-editor.org/rfc/rfc9309"
+      },
+      {
+        "id": "cdn",
+        "title": "Crawler user agents get the same page",
+        "label": "documented",
+        "status": "pass",
+        "summary": "Every crawler user agent got the same page as a browser (HTTP 200).",
+        "details": [
+          "OAI-SearchBot: HTTP 200, same page",
+          "ChatGPT-User: HTTP 200, same page",
+          "GPTBot: HTTP 200, same page",
+          "Claude-SearchBot: HTTP 200, same page",
+          "Claude-User: HTTP 200, same page",
+          "ClaudeBot: HTTP 200, same page",
+          "PerplexityBot: HTTP 200, same page",
+          "Perplexity-User: HTTP 200, same page",
+          "Googlebot: HTTP 200, same page",
+          "Bingbot: HTTP 200, same page",
+          "Checks the user agent only. Real crawlers also come from their vendors' published IP ranges, which a CDN can check and this can't reproduce."
+        ]
+      },
+      {
+        "id": "directives",
+        "title": "No noindex or nosnippet",
+        "label": "documented",
+        "status": "pass",
+        "summary": "No meta robots or X-Robots-Tag directive keeps the page out of search or snippets.",
+        "details": [
+          "meta robots: (none)",
+          "X-Robots-Tag: (none)"
+        ],
+        "source": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
+      },
+      {
+        "id": "sitemap",
+        "title": "Listed in a sitemap",
+        "label": "documented",
+        "status": "warn",
+        "summary": "No sitemap found in robots.txt, beside the page or at the root.",
+        "details": [
+          "looked at: https://isaiahbjork.github.io/mareva/sitemap.xml, https://isaiahbjork.github.io/sitemap.xml"
+        ],
+        "source": "https://www.sitemaps.org/protocol.html"
+      },
+      {
+        "id": "no-js",
+        "title": "Readable without JavaScript",
+        "label": "experiment",
+        "status": "pass",
+        "summary": "1,351 words are in the HTML; 94% of what a browser shows after JavaScript runs (1,245 words) is already there.",
+        "details": [
+          "Googlebot runs JavaScript (Google documents this). OpenAI, Anthropic and Perplexity don't document whether their crawlers do, so text that only appears after JavaScript is a risk, not a known failure.",
+          "words only after JavaScript: december dec yesterday 6 19 3 3 12a luis 13a 14a 15a shem 6 16a where marée basse 2023 anjou"
+        ]
+      },
+      {
+        "id": "basics",
+        "title": "Title, description, one h1, language",
+        "label": "documented",
+        "status": "pass",
+        "summary": "\"Mareva · Seafood & natural wine on Upper King Street, Charleston\"",
+        "details": [
+          "description: Mareva is a 60-seat seafood restaurant and natural wine bar on Upper King Street, Charleston SC. The menu is rewritten every afternoon from whatever the boats brought in. Raw bar open 4 to 10.",
+          "h1: Whatever the boats brought in.",
+          "lang: en"
+        ],
+        "source": "https://developers.google.com/search/docs/appearance/title-link"
+      },
+      {
+        "id": "jsonld",
+        "title": "JSON-LD matches the visible text",
+        "label": "documented",
+        "status": "pass",
+        "summary": "All 10 checkable claims (Restaurant, PostalAddress) appear in the visible text.",
+        "details": [
+          "found: Restaurant.name = Mareva (exact text)",
+          "found: Restaurant.servesCuisine = Seafood (exact text)",
+          "found: Restaurant.servesCuisine = Raw bar (exact text)",
+          "found: Restaurant.address.PostalAddress.streetAddress = 571 King Street (exact text)",
+          "found: Restaurant.address.PostalAddress.addressLocality = Charleston (exact text)",
+          "found: Restaurant.address.PostalAddress.postalCode = 29403 (exact text)",
+          "found: Restaurant.telephone = +1-843-555-0187 (digits 8435550187)",
+          "found: Restaurant.openingHours = Tu-Th 16:00-22:00 (times 16:00, 22:00)",
+          "found: Restaurant.openingHours = Fr-Sa 16:00-23:00 (times 16:00, 23:00)",
+          "found: Restaurant.openingHours = Su 16:00-21:00 (times 16:00, 21:00)"
+        ],
+        "source": "https://developers.google.com/search/docs/appearance/structured-data/sd-policies"
+      },
+      {
+        "id": "llms-txt",
+        "title": "llms.txt",
+        "label": "experiment",
+        "status": "info",
+        "summary": "No llms.txt. It's a proposal (llmstxt.org); no answer engine documents reading it.",
+        "details": [],
+        "source": "https://llmstxt.org"
+      }
+    ]
+  },
+  {
+    "url": "https://isaiahbjork.github.io/speed-audit/after/",
+    "label": "Hollis Flower Studio",
+    "auditedAt": "2026-12-06T19:49:35.806Z",
+    "status": 200,
+    "finalUrl": "https://isaiahbjork.github.io/speed-audit/after/",
+    "ms": 144,
+    "bytes": 70192,
+    "facts": {
+      "title": "Hollis Flower Studio | Seasonal flowers, subscriptions & weddings in Portland",
+      "description": "Seasonal arrangements, weekly flower subscriptions, weddings and workshops from our studio on SW Alder Street, Portland. Same-day delivery on orders by 1 pm.",
+      "lang": "en",
+      "canonical": "https://isaiahbjork.github.io/speed-audit/after/",
+      "h1": [
+        "Flowers with a sense of season."
+      ],
+      "metaRobots": "",
+      "words": 818,
+      "emptyShell": false
+    },
+    "robots": {
+      "url": "https://isaiahbjork.github.io/robots.txt",
+      "status": 404,
+      "state": "missing",
+      "sitemaps": []
+    },
+    "bots": [
+      {
+        "token": "OAI-SearchBot",
+        "vendor": "OpenAI",
+        "purpose": "search",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "ChatGPT-User",
+        "vendor": "OpenAI",
+        "purpose": "user-request",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "GPTBot",
+        "vendor": "OpenAI",
+        "purpose": "training",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "Claude-SearchBot",
+        "vendor": "Anthropic",
+        "purpose": "search",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "Claude-User",
+        "vendor": "Anthropic",
+        "purpose": "user-request",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "ClaudeBot",
+        "vendor": "Anthropic",
+        "purpose": "training",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "PerplexityBot",
+        "vendor": "Perplexity",
+        "purpose": "search",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "Perplexity-User",
+        "vendor": "Perplexity",
+        "purpose": "user-request",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "Googlebot",
+        "vendor": "Google",
+        "purpose": "search+ai",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "Google-Extended",
+        "vendor": "Google",
+        "purpose": "training",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": null
+      },
+      {
+        "token": "Bingbot",
+        "vendor": "Microsoft",
+        "purpose": "search+ai",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      }
+    ],
+    "jsonld": {
+      "blocks": 1,
+      "types": [
+        "Florist",
+        "PostalAddress",
+        "OpeningHoursSpecification"
+      ],
+      "errors": [],
+      "claims": [
+        {
+          "path": "Florist.name",
+          "value": "Hollis Flower Studio",
+          "kind": "text",
+          "found": true,
+          "how": "exact text"
+        },
+        {
+          "path": "Florist.telephone",
+          "value": "+1-503-555-0142",
+          "kind": "phone",
+          "found": true,
+          "how": "digits 5035550142"
+        },
+        {
+          "path": "Florist.address.PostalAddress.streetAddress",
+          "value": "1184 SW Alder Street",
+          "kind": "text",
+          "found": true,
+          "how": "exact text"
+        },
+        {
+          "path": "Florist.address.PostalAddress.addressLocality",
+          "value": "Portland",
+          "kind": "text",
+          "found": true,
+          "how": "exact text"
+        },
+        {
+          "path": "Florist.address.PostalAddress.postalCode",
+          "value": "97205",
+          "kind": "text",
+          "found": true,
+          "how": "exact text"
+        },
+        {
+          "path": "Florist.openingHoursSpecification.OpeningHoursSpecification.opens",
+          "value": "09:00",
+          "kind": "time",
+          "found": true,
+          "how": "times 09:00"
+        },
+        {
+          "path": "Florist.openingHoursSpecification.OpeningHoursSpecification.closes",
+          "value": "18:00",
+          "kind": "time",
+          "found": true,
+          "how": "times 18:00"
+        },
+        {
+          "path": "Florist.openingHoursSpecification.OpeningHoursSpecification.opens",
+          "value": "10:00",
+          "kind": "time",
+          "found": true,
+          "how": "times 10:00"
+        },
+        {
+          "path": "Florist.openingHoursSpecification.OpeningHoursSpecification.closes",
+          "value": "15:00",
+          "kind": "time",
+          "found": true,
+          "how": "times 15:00"
+        }
+      ],
+      "skipped": 12
+    },
+    "render": {
+      "renderedWords": 253,
+      "coverage": 0.9644268774703557,
+      "missing": [
+        "no",
+        "december",
+        "hillsboro",
+        "hellebore",
+        "canby",
+        "silverton",
+        "corvallis",
+        "canby",
+        "them"
+      ]
+    },
+    "checks": [
+      {
+        "id": "robots",
+        "title": "AI crawlers allowed by robots.txt",
+        "label": "documented",
+        "status": "pass",
+        "summary": "No robots.txt at https://isaiahbjork.github.io/robots.txt (HTTP 404), so every crawler may fetch this page.",
+        "details": [
+          "isaiahbjork.github.io/speed-audit/after/ is a GitHub Pages project site: crawlers read https://isaiahbjork.github.io/robots.txt, which only the isaiahbjork.github.io repository can publish.",
+          "OAI-SearchBot (OpenAI, search): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "ChatGPT-User (OpenAI, user-request): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "GPTBot (OpenAI, training): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Claude-SearchBot (Anthropic, search): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Claude-User (Anthropic, user-request): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "ClaudeBot (Anthropic, training): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "PerplexityBot (Perplexity, search): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Perplexity-User (Perplexity, user-request): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Googlebot (Google, search+ai): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Google-Extended (Google, training): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Bingbot (Microsoft, search+ai): allowed: no robots.txt (HTTP 404): everything is allowed"
+        ],
+        "source": "https://www.rfc-editor.org/rfc/rfc9309"
+      },
+      {
+        "id": "cdn",
+        "title": "Crawler user agents get the same page",
+        "label": "documented",
+        "status": "pass",
+        "summary": "Every crawler user agent got the same page as a browser (HTTP 200).",
+        "details": [
+          "OAI-SearchBot: HTTP 200, same page",
+          "ChatGPT-User: HTTP 200, same page",
+          "GPTBot: HTTP 200, same page",
+          "Claude-SearchBot: HTTP 200, same page",
+          "Claude-User: HTTP 200, same page",
+          "ClaudeBot: HTTP 200, same page",
+          "PerplexityBot: HTTP 200, same page",
+          "Perplexity-User: HTTP 200, same page",
+          "Googlebot: HTTP 200, same page",
+          "Bingbot: HTTP 200, same page",
+          "Checks the user agent only. Real crawlers also come from their vendors' published IP ranges, which a CDN can check and this can't reproduce."
+        ]
+      },
+      {
+        "id": "directives",
+        "title": "No noindex or nosnippet",
+        "label": "documented",
+        "status": "pass",
+        "summary": "No meta robots or X-Robots-Tag directive keeps the page out of search or snippets.",
+        "details": [
+          "meta robots: (none)",
+          "X-Robots-Tag: (none)"
+        ],
+        "source": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
+      },
+      {
+        "id": "sitemap",
+        "title": "Listed in a sitemap",
+        "label": "documented",
+        "status": "pass",
+        "summary": "https://isaiahbjork.github.io/speed-audit/after/sitemap.xml lists this page (1 URLs).",
+        "details": [
+          "looked at: https://isaiahbjork.github.io/speed-audit/after/sitemap.xml, https://isaiahbjork.github.io/sitemap.xml"
+        ],
+        "source": "https://www.sitemaps.org/protocol.html"
+      },
+      {
+        "id": "no-js",
+        "title": "Readable without JavaScript",
+        "label": "experiment",
+        "status": "pass",
+        "summary": "818 words are in the HTML; 96% of what a browser shows after JavaScript runs (253 words) is already there.",
+        "details": [
+          "Googlebot runs JavaScript (Google documents this). OpenAI, Anthropic and Perplexity don't document whether their crawlers do, so text that only appears after JavaScript is a risk, not a known failure.",
+          "words only after JavaScript: no december hillsboro hellebore canby silverton corvallis canby them"
+        ]
+      },
+      {
+        "id": "basics",
+        "title": "Title, description, one h1, language",
+        "label": "documented",
+        "status": "pass",
+        "summary": "\"Hollis Flower Studio | Seasonal flowers, subscriptions & weddings in Portland\"",
+        "details": [
+          "description: Seasonal arrangements, weekly flower subscriptions, weddings and workshops from our studio on SW Alder Street, Portland. Same-day delivery on orders by 1 pm.",
+          "h1: Flowers with a sense of season.",
+          "lang: en"
+        ],
+        "source": "https://developers.google.com/search/docs/appearance/title-link"
+      },
+      {
+        "id": "jsonld",
+        "title": "JSON-LD matches the visible text",
+        "label": "documented",
+        "status": "pass",
+        "summary": "All 9 checkable claims (Florist, PostalAddress, OpeningHoursSpecification) appear in the visible text.",
+        "details": [
+          "found: Florist.name = Hollis Flower Studio (exact text)",
+          "found: Florist.telephone = +1-503-555-0142 (digits 5035550142)",
+          "found: Florist.address.PostalAddress.streetAddress = 1184 SW Alder Street (exact text)",
+          "found: Florist.address.PostalAddress.addressLocality = Portland (exact text)",
+          "found: Florist.address.PostalAddress.postalCode = 97205 (exact text)",
+          "found: Florist.openingHoursSpecification.OpeningHoursSpecification.opens = 09:00 (times 09:00)",
+          "found: Florist.openingHoursSpecification.OpeningHoursSpecification.closes = 18:00 (times 18:00)",
+          "found: Florist.openingHoursSpecification.OpeningHoursSpecification.opens = 10:00 (times 10:00)",
+          "found: Florist.openingHoursSpecification.OpeningHoursSpecification.closes = 15:00 (times 15:00)"
+        ],
+        "source": "https://developers.google.com/search/docs/appearance/structured-data/sd-policies"
+      },
+      {
+        "id": "llms-txt",
+        "title": "llms.txt",
+        "label": "experiment",
+        "status": "info",
+        "summary": "No llms.txt. It's a proposal (llmstxt.org); no answer engine documents reading it.",
+        "details": [],
+        "source": "https://llmstxt.org"
+      }
+    ]
+  },
+  {
+    "url": "https://isaiahbjork.github.io/kestrel/",
+    "label": "Kestrel",
+    "auditedAt": "2026-12-06T19:49:42.748Z",
+    "status": 200,
+    "finalUrl": "https://isaiahbjork.github.io/kestrel/",
+    "ms": 153,
+    "bytes": 210294,
+    "facts": {
+      "title": "Kestrel: revenue forecasting your board can read",
+      "description": "Kestrel joins billing, CRM and bank data into one revenue forecast with a confidence band, so CFOs walk into the board meeting with numbers they can defend.",
+      "lang": "en",
+      "canonical": "",
+      "h1": [
+        "Forecast revenue the way your board will read it."
+      ],
+      "metaRobots": "",
+      "words": 1602,
+      "emptyShell": false
+    },
+    "robots": {
+      "url": "https://isaiahbjork.github.io/robots.txt",
+      "status": 404,
+      "state": "missing",
+      "sitemaps": []
+    },
+    "bots": [
+      {
+        "token": "OAI-SearchBot",
+        "vendor": "OpenAI",
+        "purpose": "search",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "ChatGPT-User",
+        "vendor": "OpenAI",
+        "purpose": "user-request",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "GPTBot",
+        "vendor": "OpenAI",
+        "purpose": "training",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "Claude-SearchBot",
+        "vendor": "Anthropic",
+        "purpose": "search",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "Claude-User",
+        "vendor": "Anthropic",
+        "purpose": "user-request",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "ClaudeBot",
+        "vendor": "Anthropic",
+        "purpose": "training",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "PerplexityBot",
+        "vendor": "Perplexity",
+        "purpose": "search",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "Perplexity-User",
+        "vendor": "Perplexity",
+        "purpose": "user-request",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "Googlebot",
+        "vendor": "Google",
+        "purpose": "search+ai",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "Google-Extended",
+        "vendor": "Google",
+        "purpose": "training",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": null
+      },
+      {
+        "token": "Bingbot",
+        "vendor": "Microsoft",
+        "purpose": "search+ai",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      }
+    ],
+    "jsonld": {
+      "blocks": 0,
+      "types": [],
+      "errors": [],
+      "claims": [],
+      "skipped": 0
+    },
+    "render": {
+      "renderedWords": 1853,
+      "coverage": 0.7903310562270099,
+      "missing": [
+        "scenarios",
+        "5.2m",
+        "4.8m",
+        "4.4m",
+        "4.0m",
+        "3.6m",
+        "jan",
+        "feb",
+        "mar",
+        "apr",
+        "may",
+        "jul",
+        "aug",
+        "oct",
+        "nov",
+        "4.70m",
+        "today",
+        "jun",
+        "movers",
+        "ent",
+        "mid",
+        "lowmoor",
+        "mid",
+        "mid",
+        "9k",
+        "pellam",
+        "smb",
+        "14k",
+        "smb",
+        "30k"
+      ]
+    },
+    "checks": [
+      {
+        "id": "robots",
+        "title": "AI crawlers allowed by robots.txt",
+        "label": "documented",
+        "status": "pass",
+        "summary": "No robots.txt at https://isaiahbjork.github.io/robots.txt (HTTP 404), so every crawler may fetch this page.",
+        "details": [
+          "isaiahbjork.github.io/kestrel/ is a GitHub Pages project site: crawlers read https://isaiahbjork.github.io/robots.txt, which only the isaiahbjork.github.io repository can publish.",
+          "OAI-SearchBot (OpenAI, search): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "ChatGPT-User (OpenAI, user-request): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "GPTBot (OpenAI, training): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Claude-SearchBot (Anthropic, search): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Claude-User (Anthropic, user-request): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "ClaudeBot (Anthropic, training): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "PerplexityBot (Perplexity, search): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Perplexity-User (Perplexity, user-request): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Googlebot (Google, search+ai): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Google-Extended (Google, training): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Bingbot (Microsoft, search+ai): allowed: no robots.txt (HTTP 404): everything is allowed"
+        ],
+        "source": "https://www.rfc-editor.org/rfc/rfc9309"
+      },
+      {
+        "id": "cdn",
+        "title": "Crawler user agents get the same page",
+        "label": "documented",
+        "status": "pass",
+        "summary": "Every crawler user agent got the same page as a browser (HTTP 200).",
+        "details": [
+          "OAI-SearchBot: HTTP 200, same page",
+          "ChatGPT-User: HTTP 200, same page",
+          "GPTBot: HTTP 200, same page",
+          "Claude-SearchBot: HTTP 200, same page",
+          "Claude-User: HTTP 200, same page",
+          "ClaudeBot: HTTP 200, same page",
+          "PerplexityBot: HTTP 200, same page",
+          "Perplexity-User: HTTP 200, same page",
+          "Googlebot: HTTP 200, same page",
+          "Bingbot: HTTP 200, same page",
+          "Checks the user agent only. Real crawlers also come from their vendors' published IP ranges, which a CDN can check and this can't reproduce."
+        ]
+      },
+      {
+        "id": "directives",
+        "title": "No noindex or nosnippet",
+        "label": "documented",
+        "status": "pass",
+        "summary": "No meta robots or X-Robots-Tag directive keeps the page out of search or snippets.",
+        "details": [
+          "meta robots: (none)",
+          "X-Robots-Tag: (none)"
+        ],
+        "source": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
+      },
+      {
+        "id": "sitemap",
+        "title": "Listed in a sitemap",
+        "label": "documented",
+        "status": "warn",
+        "summary": "No sitemap found in robots.txt, beside the page or at the root.",
+        "details": [
+          "looked at: https://isaiahbjork.github.io/kestrel/sitemap.xml, https://isaiahbjork.github.io/sitemap.xml"
+        ],
+        "source": "https://www.sitemaps.org/protocol.html"
+      },
+      {
+        "id": "no-js",
+        "title": "Readable without JavaScript",
+        "label": "experiment",
+        "status": "warn",
+        "summary": "1,602 words are in the HTML; 79% of what a browser shows after JavaScript runs (1,853 words) is already there.",
+        "details": [
+          "Googlebot runs JavaScript (Google documents this). OpenAI, Anthropic and Perplexity don't document whether their crawlers do, so text that only appears after JavaScript is a risk, not a known failure.",
+          "words only after JavaScript: scenarios 5.2m 4.8m 4.4m 4.0m 3.6m jan feb mar apr may jul aug oct nov 4.70m today jun movers ent"
+        ]
+      },
+      {
+        "id": "basics",
+        "title": "Title, description, one h1, language",
+        "label": "documented",
+        "status": "pass",
+        "summary": "\"Kestrel: revenue forecasting your board can read\"",
+        "details": [
+          "description: Kestrel joins billing, CRM and bank data into one revenue forecast with a confidence band, so CFOs walk into the board meeting with numbers they can defend.",
+          "h1: Forecast revenue the way your board will read it.",
+          "lang: en"
+        ],
+        "source": "https://developers.google.com/search/docs/appearance/title-link"
+      },
+      {
+        "id": "jsonld",
+        "title": "JSON-LD matches the visible text",
+        "label": "documented",
+        "status": "info",
+        "summary": "No JSON-LD on the page.",
+        "details": [],
+        "source": "https://developers.google.com/search/docs/appearance/structured-data/sd-policies"
+      },
+      {
+        "id": "llms-txt",
+        "title": "llms.txt",
+        "label": "experiment",
+        "status": "info",
+        "summary": "No llms.txt. It's a proposal (llmstxt.org); no answer engine documents reading it.",
+        "details": [],
+        "source": "https://llmstxt.org"
+      }
+    ]
+  },
+  {
+    "url": "https://isaiahbjork.github.io/dew-theory/",
+    "label": "Dew Theory",
+    "auditedAt": "2026-12-06T19:49:49.450Z",
+    "status": 200,
+    "finalUrl": "https://isaiahbjork.github.io/dew-theory/",
+    "ms": 125,
+    "bytes": 32514,
+    "facts": {
+      "title": "Dew Theory: barrier-repair skincare, three steps, fragrance-free",
+      "description": "Skincare for skin that's had enough. A three-step, fragrance-free routine with ceramides, niacinamide and squalane that rebuilds the skin barrier in 28 days.",
+      "lang": "en",
+      "canonical": "",
+      "h1": [
+        "Skincare for skin that’s had enough."
+      ],
+      "metaRobots": "",
+      "words": 757,
+      "emptyShell": false
+    },
+    "robots": {
+      "url": "https://isaiahbjork.github.io/robots.txt",
+      "status": 404,
+      "state": "missing",
+      "sitemaps": []
+    },
+    "bots": [
+      {
+        "token": "OAI-SearchBot",
+        "vendor": "OpenAI",
+        "purpose": "search",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "ChatGPT-User",
+        "vendor": "OpenAI",
+        "purpose": "user-request",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "GPTBot",
+        "vendor": "OpenAI",
+        "purpose": "training",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "Claude-SearchBot",
+        "vendor": "Anthropic",
+        "purpose": "search",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "Claude-User",
+        "vendor": "Anthropic",
+        "purpose": "user-request",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "ClaudeBot",
+        "vendor": "Anthropic",
+        "purpose": "training",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "PerplexityBot",
+        "vendor": "Perplexity",
+        "purpose": "search",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "Perplexity-User",
+        "vendor": "Perplexity",
+        "purpose": "user-request",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "Googlebot",
+        "vendor": "Google",
+        "purpose": "search+ai",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "Google-Extended",
+        "vendor": "Google",
+        "purpose": "training",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": null
+      },
+      {
+        "token": "Bingbot",
+        "vendor": "Microsoft",
+        "purpose": "search+ai",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      }
+    ],
+    "jsonld": {
+      "blocks": 0,
+      "types": [],
+      "errors": [],
+      "claims": [],
+      "skipped": 0
+    },
+    "render": {
+      "renderedWords": 717,
+      "coverage": 0.8409405255878285,
+      "missing": [
+        "days",
+        "bestseller",
+        "ratio",
+        "makes",
+        "calm",
+        "already",
+        "4.9",
+        "406",
+        "low-foam",
+        "leaves",
+        "was",
+        "812",
+        "cushiony",
+        "5",
+        "panthenol",
+        "film",
+        "4.8",
+        "921",
+        "add",
+        "stock",
+        "fluid",
+        "fluid",
+        "version",
+        "step",
+        "4.6",
+        "388",
+        "add",
+        "nights",
+        "place",
+        "5"
+      ]
+    },
+    "checks": [
+      {
+        "id": "robots",
+        "title": "AI crawlers allowed by robots.txt",
+        "label": "documented",
+        "status": "pass",
+        "summary": "No robots.txt at https://isaiahbjork.github.io/robots.txt (HTTP 404), so every crawler may fetch this page.",
+        "details": [
+          "isaiahbjork.github.io/dew-theory/ is a GitHub Pages project site: crawlers read https://isaiahbjork.github.io/robots.txt, which only the isaiahbjork.github.io repository can publish.",
+          "OAI-SearchBot (OpenAI, search): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "ChatGPT-User (OpenAI, user-request): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "GPTBot (OpenAI, training): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Claude-SearchBot (Anthropic, search): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Claude-User (Anthropic, user-request): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "ClaudeBot (Anthropic, training): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "PerplexityBot (Perplexity, search): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Perplexity-User (Perplexity, user-request): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Googlebot (Google, search+ai): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Google-Extended (Google, training): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Bingbot (Microsoft, search+ai): allowed: no robots.txt (HTTP 404): everything is allowed"
+        ],
+        "source": "https://www.rfc-editor.org/rfc/rfc9309"
+      },
+      {
+        "id": "cdn",
+        "title": "Crawler user agents get the same page",
+        "label": "documented",
+        "status": "pass",
+        "summary": "Every crawler user agent got the same page as a browser (HTTP 200).",
+        "details": [
+          "OAI-SearchBot: HTTP 200, same page",
+          "ChatGPT-User: HTTP 200, same page",
+          "GPTBot: HTTP 200, same page",
+          "Claude-SearchBot: HTTP 200, same page",
+          "Claude-User: HTTP 200, same page",
+          "ClaudeBot: HTTP 200, same page",
+          "PerplexityBot: HTTP 200, same page",
+          "Perplexity-User: HTTP 200, same page",
+          "Googlebot: HTTP 200, same page",
+          "Bingbot: HTTP 200, same page",
+          "Checks the user agent only. Real crawlers also come from their vendors' published IP ranges, which a CDN can check and this can't reproduce."
+        ]
+      },
+      {
+        "id": "directives",
+        "title": "No noindex or nosnippet",
+        "label": "documented",
+        "status": "pass",
+        "summary": "No meta robots or X-Robots-Tag directive keeps the page out of search or snippets.",
+        "details": [
+          "meta robots: (none)",
+          "X-Robots-Tag: (none)"
+        ],
+        "source": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
+      },
+      {
+        "id": "sitemap",
+        "title": "Listed in a sitemap",
+        "label": "documented",
+        "status": "warn",
+        "summary": "No sitemap found in robots.txt, beside the page or at the root.",
+        "details": [
+          "looked at: https://isaiahbjork.github.io/dew-theory/sitemap.xml, https://isaiahbjork.github.io/sitemap.xml"
+        ],
+        "source": "https://www.sitemaps.org/protocol.html"
+      },
+      {
+        "id": "no-js",
+        "title": "Readable without JavaScript",
+        "label": "experiment",
+        "status": "pass",
+        "summary": "757 words are in the HTML; 84% of what a browser shows after JavaScript runs (717 words) is already there.",
+        "details": [
+          "Googlebot runs JavaScript (Google documents this). OpenAI, Anthropic and Perplexity don't document whether their crawlers do, so text that only appears after JavaScript is a risk, not a known failure.",
+          "words only after JavaScript: days bestseller ratio makes calm already 4.9 406 low-foam leaves was 812 cushiony 5 panthenol film 4.8 921 add stock"
+        ]
+      },
+      {
+        "id": "basics",
+        "title": "Title, description, one h1, language",
+        "label": "documented",
+        "status": "pass",
+        "summary": "\"Dew Theory: barrier-repair skincare, three steps, fragrance-free\"",
+        "details": [
+          "description: Skincare for skin that's had enough. A three-step, fragrance-free routine with ceramides, niacinamide and squalane that rebuilds the skin barrier in 28 days.",
+          "h1: Skincare for skin that’s had enough.",
+          "lang: en"
+        ],
+        "source": "https://developers.google.com/search/docs/appearance/title-link"
+      },
+      {
+        "id": "jsonld",
+        "title": "JSON-LD matches the visible text",
+        "label": "documented",
+        "status": "info",
+        "summary": "No JSON-LD on the page.",
+        "details": [],
+        "source": "https://developers.google.com/search/docs/appearance/structured-data/sd-policies"
+      },
+      {
+        "id": "llms-txt",
+        "title": "llms.txt",
+        "label": "experiment",
+        "status": "info",
+        "summary": "No llms.txt. It's a proposal (llmstxt.org); no answer engine documents reading it.",
+        "details": [],
+        "source": "https://llmstxt.org"
+      }
+    ]
+  },
+  {
+    "url": "https://isaiahbjork.github.io/halftone-society/",
+    "label": "Halftone Society",
+    "auditedAt": "2026-12-06T19:49:55.997Z",
+    "status": 200,
+    "finalUrl": "https://isaiahbjork.github.io/halftone-society/",
+    "ms": 114,
+    "bytes": 65177,
+    "facts": {
+      "title": "Halftone Society: motion and brand studio, Mexico City",
+      "description": "Halftone Society is a six-person motion and brand studio in Mexico City. Motion identities, title sequences and launch films since 2016.",
+      "lang": "en",
+      "canonical": "",
+      "h1": [
+        "We\nmake\nbrands\nmove"
+      ],
+      "metaRobots": "",
+      "words": 797,
+      "emptyShell": false
+    },
+    "robots": {
+      "url": "https://isaiahbjork.github.io/robots.txt",
+      "status": 404,
+      "state": "missing",
+      "sitemaps": []
+    },
+    "bots": [
+      {
+        "token": "OAI-SearchBot",
+        "vendor": "OpenAI",
+        "purpose": "search",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "ChatGPT-User",
+        "vendor": "OpenAI",
+        "purpose": "user-request",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "GPTBot",
+        "vendor": "OpenAI",
+        "purpose": "training",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "Claude-SearchBot",
+        "vendor": "Anthropic",
+        "purpose": "search",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "Claude-User",
+        "vendor": "Anthropic",
+        "purpose": "user-request",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "ClaudeBot",
+        "vendor": "Anthropic",
+        "purpose": "training",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "PerplexityBot",
+        "vendor": "Perplexity",
+        "purpose": "search",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "Perplexity-User",
+        "vendor": "Perplexity",
+        "purpose": "user-request",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "Googlebot",
+        "vendor": "Google",
+        "purpose": "search+ai",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "Google-Extended",
+        "vendor": "Google",
+        "purpose": "training",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": null
+      },
+      {
+        "token": "Bingbot",
+        "vendor": "Microsoft",
+        "purpose": "search+ai",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      }
+    ],
+    "jsonld": {
+      "blocks": 0,
+      "types": [],
+      "errors": [],
+      "claims": [],
+      "skipped": 0
+    },
+    "render": {
+      "renderedWords": 806,
+      "coverage": 0.8895705521472392,
+      "missing": [
+        "099",
+        "cena",
+        "launch",
+        "motion",
+        "pico",
+        "title",
+        "motion",
+        "motion",
+        "fina",
+        "launch",
+        "fm",
+        "launch",
+        "negra",
+        "launch",
+        "roma",
+        "broadcast",
+        "outdoor",
+        "motion",
+        "launch",
+        "brisa",
+        "broadcast",
+        "cerro",
+        "launch",
+        "deportes",
+        "broadcast",
+        "selva",
+        "launch",
+        "libre",
+        "title",
+        "ciclo"
+      ]
+    },
+    "checks": [
+      {
+        "id": "robots",
+        "title": "AI crawlers allowed by robots.txt",
+        "label": "documented",
+        "status": "pass",
+        "summary": "No robots.txt at https://isaiahbjork.github.io/robots.txt (HTTP 404), so every crawler may fetch this page.",
+        "details": [
+          "isaiahbjork.github.io/halftone-society/ is a GitHub Pages project site: crawlers read https://isaiahbjork.github.io/robots.txt, which only the isaiahbjork.github.io repository can publish.",
+          "OAI-SearchBot (OpenAI, search): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "ChatGPT-User (OpenAI, user-request): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "GPTBot (OpenAI, training): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Claude-SearchBot (Anthropic, search): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Claude-User (Anthropic, user-request): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "ClaudeBot (Anthropic, training): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "PerplexityBot (Perplexity, search): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Perplexity-User (Perplexity, user-request): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Googlebot (Google, search+ai): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Google-Extended (Google, training): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Bingbot (Microsoft, search+ai): allowed: no robots.txt (HTTP 404): everything is allowed"
+        ],
+        "source": "https://www.rfc-editor.org/rfc/rfc9309"
+      },
+      {
+        "id": "cdn",
+        "title": "Crawler user agents get the same page",
+        "label": "documented",
+        "status": "pass",
+        "summary": "Every crawler user agent got the same page as a browser (HTTP 200).",
+        "details": [
+          "OAI-SearchBot: HTTP 200, same page",
+          "ChatGPT-User: HTTP 200, same page",
+          "GPTBot: HTTP 200, same page",
+          "Claude-SearchBot: HTTP 200, same page",
+          "Claude-User: HTTP 200, same page",
+          "ClaudeBot: HTTP 200, same page",
+          "PerplexityBot: HTTP 200, same page",
+          "Perplexity-User: HTTP 200, same page",
+          "Googlebot: HTTP 200, same page",
+          "Bingbot: HTTP 200, same page",
+          "Checks the user agent only. Real crawlers also come from their vendors' published IP ranges, which a CDN can check and this can't reproduce."
+        ]
+      },
+      {
+        "id": "directives",
+        "title": "No noindex or nosnippet",
+        "label": "documented",
+        "status": "pass",
+        "summary": "No meta robots or X-Robots-Tag directive keeps the page out of search or snippets.",
+        "details": [
+          "meta robots: (none)",
+          "X-Robots-Tag: (none)"
+        ],
+        "source": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
+      },
+      {
+        "id": "sitemap",
+        "title": "Listed in a sitemap",
+        "label": "documented",
+        "status": "warn",
+        "summary": "No sitemap found in robots.txt, beside the page or at the root.",
+        "details": [
+          "looked at: https://isaiahbjork.github.io/halftone-society/sitemap.xml, https://isaiahbjork.github.io/sitemap.xml"
+        ],
+        "source": "https://www.sitemaps.org/protocol.html"
+      },
+      {
+        "id": "no-js",
+        "title": "Readable without JavaScript",
+        "label": "experiment",
+        "status": "pass",
+        "summary": "797 words are in the HTML; 89% of what a browser shows after JavaScript runs (806 words) is already there.",
+        "details": [
+          "Googlebot runs JavaScript (Google documents this). OpenAI, Anthropic and Perplexity don't document whether their crawlers do, so text that only appears after JavaScript is a risk, not a known failure.",
+          "words only after JavaScript: 099 cena launch motion pico title motion motion fina launch fm launch negra launch roma broadcast outdoor motion launch brisa"
+        ]
+      },
+      {
+        "id": "basics",
+        "title": "Title, description, one h1, language",
+        "label": "documented",
+        "status": "pass",
+        "summary": "\"Halftone Society: motion and brand studio, Mexico City\"",
+        "details": [
+          "description: Halftone Society is a six-person motion and brand studio in Mexico City. Motion identities, title sequences and launch films since 2016.",
+          "h1: We\nmake\nbrands\nmove",
+          "lang: en"
+        ],
+        "source": "https://developers.google.com/search/docs/appearance/title-link"
+      },
+      {
+        "id": "jsonld",
+        "title": "JSON-LD matches the visible text",
+        "label": "documented",
+        "status": "info",
+        "summary": "No JSON-LD on the page.",
+        "details": [],
+        "source": "https://developers.google.com/search/docs/appearance/structured-data/sd-policies"
+      },
+      {
+        "id": "llms-txt",
+        "title": "llms.txt",
+        "label": "experiment",
+        "status": "info",
+        "summary": "No llms.txt. It's a proposal (llmstxt.org); no answer engine documents reading it.",
+        "details": [],
+        "source": "https://llmstxt.org"
+      }
+    ]
+  },
+  {
+    "url": "https://isaiahbjork.github.io/handrail/",
+    "label": "handrail console",
+    "auditedAt": "2026-12-06T19:50:02.544Z",
+    "status": 200,
+    "finalUrl": "https://isaiahbjork.github.io/handrail/",
+    "ms": 115,
+    "bytes": 2653,
+    "facts": {
+      "title": "handrail console",
+      "description": "An AI agent that acts with human approvals, a log of every decision and replayable evals. A month recorded with Claude: approvals inbox, run timeline, morning reports and an eval scoring 110 of 110.",
+      "lang": "en",
+      "canonical": "",
+      "h1": [],
+      "metaRobots": "",
+      "words": 0,
+      "emptyShell": true
+    },
+    "robots": {
+      "url": "https://isaiahbjork.github.io/robots.txt",
+      "status": 404,
+      "state": "missing",
+      "sitemaps": []
+    },
+    "bots": [
+      {
+        "token": "OAI-SearchBot",
+        "vendor": "OpenAI",
+        "purpose": "search",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "ChatGPT-User",
+        "vendor": "OpenAI",
+        "purpose": "user-request",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "GPTBot",
+        "vendor": "OpenAI",
+        "purpose": "training",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "Claude-SearchBot",
+        "vendor": "Anthropic",
+        "purpose": "search",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "Claude-User",
+        "vendor": "Anthropic",
+        "purpose": "user-request",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "ClaudeBot",
+        "vendor": "Anthropic",
+        "purpose": "training",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "PerplexityBot",
+        "vendor": "Perplexity",
+        "purpose": "search",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "Perplexity-User",
+        "vendor": "Perplexity",
+        "purpose": "user-request",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "Googlebot",
+        "vendor": "Google",
+        "purpose": "search+ai",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      },
+      {
+        "token": "Google-Extended",
+        "vendor": "Google",
+        "purpose": "training",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": null
+      },
+      {
+        "token": "Bingbot",
+        "vendor": "Microsoft",
+        "purpose": "search+ai",
+        "allowed": true,
+        "because": "no robots.txt (HTTP 404): everything is allowed",
+        "probe": {
+          "status": 200,
+          "blocked": false,
+          "note": "HTTP 200, same page"
+        }
+      }
+    ],
+    "jsonld": {
+      "blocks": 0,
+      "types": [],
+      "errors": [],
+      "claims": [],
+      "skipped": 0
+    },
+    "render": {
+      "renderedWords": 271,
+      "coverage": 0,
+      "missing": [
+        "handrail",
+        "late-orders",
+        "sample",
+        "data",
+        "recorded",
+        "claude",
+        "run",
+        "replayed",
+        "approvals1",
+        "run",
+        "timeline",
+        "morning",
+        "report",
+        "evals",
+        "19",
+        "oct",
+        "20",
+        "21",
+        "22",
+        "23",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "2",
+        "nov",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    "checks": [
+      {
+        "id": "robots",
+        "title": "AI crawlers allowed by robots.txt",
+        "label": "documented",
+        "status": "pass",
+        "summary": "No robots.txt at https://isaiahbjork.github.io/robots.txt (HTTP 404), so every crawler may fetch this page.",
+        "details": [
+          "isaiahbjork.github.io/handrail/ is a GitHub Pages project site: crawlers read https://isaiahbjork.github.io/robots.txt, which only the isaiahbjork.github.io repository can publish.",
+          "OAI-SearchBot (OpenAI, search): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "ChatGPT-User (OpenAI, user-request): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "GPTBot (OpenAI, training): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Claude-SearchBot (Anthropic, search): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Claude-User (Anthropic, user-request): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "ClaudeBot (Anthropic, training): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "PerplexityBot (Perplexity, search): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Perplexity-User (Perplexity, user-request): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Googlebot (Google, search+ai): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Google-Extended (Google, training): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "Bingbot (Microsoft, search+ai): allowed: no robots.txt (HTTP 404): everything is allowed"
+        ],
+        "source": "https://www.rfc-editor.org/rfc/rfc9309"
+      },
+      {
+        "id": "cdn",
+        "title": "Crawler user agents get the same page",
+        "label": "documented",
+        "status": "pass",
+        "summary": "Every crawler user agent got the same page as a browser (HTTP 200).",
+        "details": [
+          "OAI-SearchBot: HTTP 200, same page",
+          "ChatGPT-User: HTTP 200, same page",
+          "GPTBot: HTTP 200, same page",
+          "Claude-SearchBot: HTTP 200, same page",
+          "Claude-User: HTTP 200, same page",
+          "ClaudeBot: HTTP 200, same page",
+          "PerplexityBot: HTTP 200, same page",
+          "Perplexity-User: HTTP 200, same page",
+          "Googlebot: HTTP 200, same page",
+          "Bingbot: HTTP 200, same page",
+          "Checks the user agent only. Real crawlers also come from their vendors' published IP ranges, which a CDN can check and this can't reproduce."
+        ]
+      },
+      {
+        "id": "directives",
+        "title": "No noindex or nosnippet",
+        "label": "documented",
+        "status": "pass",
+        "summary": "No meta robots or X-Robots-Tag directive keeps the page out of search or snippets.",
+        "details": [
+          "meta robots: (none)",
+          "X-Robots-Tag: (none)"
+        ],
+        "source": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
+      },
+      {
+        "id": "sitemap",
+        "title": "Listed in a sitemap",
+        "label": "documented",
+        "status": "warn",
+        "summary": "No sitemap found in robots.txt, beside the page or at the root.",
+        "details": [
+          "looked at: https://isaiahbjork.github.io/handrail/sitemap.xml, https://isaiahbjork.github.io/sitemap.xml"
+        ],
+        "source": "https://www.sitemaps.org/protocol.html"
+      },
+      {
+        "id": "no-js",
+        "title": "Readable without JavaScript",
+        "label": "experiment",
+        "status": "fail",
+        "summary": "The HTML holds 0 words and an empty app mount point: a crawler that doesn't run JavaScript sees an empty page.",
+        "details": [
+          "Googlebot runs JavaScript (Google documents this). OpenAI, Anthropic and Perplexity don't document whether their crawlers do, so text that only appears after JavaScript is a risk, not a known failure.",
+          "words only after JavaScript: handrail late-orders sample data recorded claude run replayed approvals1 run timeline morning report evals 19 oct 20 21 22 23"
+        ]
+      },
+      {
+        "id": "basics",
+        "title": "Title, description, one h1, language",
+        "label": "documented",
+        "status": "warn",
+        "summary": "Missing an h1.",
+        "details": [
+          "description: An AI agent that acts with human approvals, a log of every decision and replayable evals. A month recorded with Claude: approvals inbox, run timeline, morning reports and an eval scoring 110 of 110.",
+          "h1: (none)",
+          "lang: en"
+        ],
+        "source": "https://developers.google.com/search/docs/appearance/title-link"
+      },
+      {
+        "id": "jsonld",
+        "title": "JSON-LD matches the visible text",
+        "label": "documented",
+        "status": "info",
+        "summary": "No JSON-LD on the page.",
+        "details": [],
+        "source": "https://developers.google.com/search/docs/appearance/structured-data/sd-policies"
+      },
+      {
+        "id": "llms-txt",
+        "title": "llms.txt",
+        "label": "experiment",
+        "status": "info",
+        "summary": "No llms.txt. It's a proposal (llmstxt.org); no answer engine documents reading it.",
+        "details": [],
+        "source": "https://llmstxt.org"
+      }
+    ]
+  }
+]
