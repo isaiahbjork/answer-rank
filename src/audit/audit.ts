@@ -257,7 +257,7 @@ export async function auditSite(url: string, label: string, opts: AuditOptions):
           : "warn"
         : "pass",
     summary: thin
-      ? `The HTML holds ${facts.words} words${facts.emptyShell ? " and an empty app mount point" : ""}: a crawler that doesn't run JavaScript sees an empty page.`
+      ? `The HTML holds ${facts.words} words${facts.emptyShell ? " and an empty app mount point" : ""}: a crawler that doesn't run JavaScript sees an empty page${render ? `, where a browser shows ${render.renderedWords.toLocaleString("en-US")} words` : ""}.`
       : render
         ? `${facts.words.toLocaleString("en-US")} words are in the HTML; ${Math.round(render.coverage * 100)}% of what a browser shows after JavaScript runs (${render.renderedWords.toLocaleString("en-US")} words) is already there.`
         : `${facts.words.toLocaleString("en-US")} words are in the HTML before any JavaScript runs.`,

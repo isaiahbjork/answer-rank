@@ -2,10 +2,10 @@
   {
     "url": "https://isaiahbjork.github.io/northpeak-roofing/",
     "label": "Northpeak Roofing",
-    "auditedAt": "2026-12-06T20:03:08.735Z",
+    "auditedAt": "2026-12-06T20:04:37.677Z",
     "status": 200,
     "finalUrl": "https://isaiahbjork.github.io/northpeak-roofing/",
-    "ms": 360,
+    "ms": 335,
     "bytes": 226982,
     "facts": {
       "title": "Roof Replacement in the Twin Cities | Northpeak Roofing & Exteriors",
@@ -562,10 +562,10 @@
   {
     "url": "https://isaiahbjork.github.io/mareva/",
     "label": "Mareva",
-    "auditedAt": "2026-12-06T20:03:16.516Z",
+    "auditedAt": "2026-12-06T20:04:44.865Z",
     "status": 200,
     "finalUrl": "https://isaiahbjork.github.io/mareva/",
-    "ms": 144,
+    "ms": 125,
     "bytes": 75610,
     "facts": {
       "title": "Mareva · Seafood & natural wine on Upper King Street, Charleston",
@@ -957,10 +957,10 @@
   {
     "url": "https://isaiahbjork.github.io/speed-audit/after/",
     "label": "Hollis Flower Studio",
-    "auditedAt": "2026-12-06T20:03:23.346Z",
+    "auditedAt": "2026-12-06T20:04:50.919Z",
     "status": 200,
     "finalUrl": "https://isaiahbjork.github.io/speed-audit/after/",
-    "ms": 181,
+    "ms": 172,
     "bytes": 70192,
     "facts": {
       "title": "Hollis Flower Studio | Seasonal flowers, subscriptions & weddings in Portland",
@@ -1326,10 +1326,10 @@
   {
     "url": "https://isaiahbjork.github.io/kestrel/",
     "label": "Kestrel",
-    "auditedAt": "2026-12-06T20:03:31.330Z",
+    "auditedAt": "2026-12-06T20:04:57.899Z",
     "status": 200,
     "finalUrl": "https://isaiahbjork.github.io/kestrel/",
-    "ms": 192,
+    "ms": 112,
     "bytes": 210294,
     "facts": {
       "title": "Kestrel: revenue forecasting your board can read",
@@ -1636,10 +1636,10 @@
   {
     "url": "https://isaiahbjork.github.io/dew-theory/",
     "label": "Dew Theory",
-    "auditedAt": "2026-12-06T20:03:38.476Z",
+    "auditedAt": "2026-12-06T20:05:04.711Z",
     "status": 200,
     "finalUrl": "https://isaiahbjork.github.io/dew-theory/",
-    "ms": 139,
+    "ms": 108,
     "bytes": 32514,
     "facts": {
       "title": "Dew Theory: barrier-repair skincare, three steps, fragrance-free",
@@ -1946,10 +1946,10 @@
   {
     "url": "https://isaiahbjork.github.io/halftone-society/",
     "label": "Halftone Society",
-    "auditedAt": "2026-12-06T20:03:46.897Z",
+    "auditedAt": "2026-12-06T20:05:11.139Z",
     "status": 200,
     "finalUrl": "https://isaiahbjork.github.io/halftone-society/",
-    "ms": 118,
+    "ms": 137,
     "bytes": 65177,
     "facts": {
       "title": "Halftone Society: motion and brand studio, Mexico City",
@@ -2110,7 +2110,7 @@
       "renderedWords": 806,
       "coverage": 0.8895705521472392,
       "missing": [
-        "100",
+        "098",
         "cena",
         "launch",
         "motion",
@@ -2217,7 +2217,7 @@
         "summary": "797 words are in the HTML; 89% of what a browser shows after JavaScript runs (806 words) is already there.",
         "details": [
           "Googlebot runs JavaScript (Google documents this). OpenAI, Anthropic and Perplexity don't document whether their crawlers do, so text that only appears after JavaScript is a risk, not a known failure.",
-          "words only after JavaScript: 100 cena launch motion pico title motion motion fina launch fm launch negra launch roma broadcast outdoor motion launch brisa"
+          "words only after JavaScript: 098 cena launch motion pico title motion motion fina launch fm launch negra launch roma broadcast outdoor motion launch brisa"
         ]
       },
       {
@@ -2256,10 +2256,10 @@
   {
     "url": "https://isaiahbjork.github.io/handrail/",
     "label": "handrail console",
-    "auditedAt": "2026-12-06T20:03:54.228Z",
+    "auditedAt": "2026-12-06T20:05:18.086Z",
     "status": 200,
     "finalUrl": "https://isaiahbjork.github.io/handrail/",
-    "ms": 129,
+    "ms": 212,
     "bytes": 2653,
     "facts": {
       "title": "handrail console",
@@ -2522,7 +2522,7 @@
         "title": "Readable without JavaScript",
         "label": "experiment",
         "status": "fail",
-        "summary": "The HTML holds 0 words and an empty app mount point: a crawler that doesn't run JavaScript sees an empty page.",
+        "summary": "The HTML holds 0 words and an empty app mount point: a crawler that doesn't run JavaScript sees an empty page, where a browser shows 271 words.",
         "details": [
           "Googlebot runs JavaScript (Google documents this). OpenAI, Anthropic and Perplexity don't document whether their crawlers do, so text that only appears after JavaScript is a risk, not a known failure.",
           "words only after JavaScript: handrail late-orders sample data recorded claude run replayed approvals1 run timeline morning report evals 19 oct 20 21 22 23"
