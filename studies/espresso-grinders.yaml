@@ -1,0 +1,117 @@
+# What Claude recommends when people ask which espresso grinder to buy.
+# Twelve questions a shopper would type, each asked five times, because answers vary from one ask to the next.
+id: espresso-grinders
+name: Home espresso grinders
+samples: 5
+
+engines:
+  claude:
+    model: claude-sonnet-5-5
+    max_searches: 5
+  # Bring your own key for these. They are optional, and none of them was run for the published snapshot.
+  openai:
+    model: gpt-5
+  gemini:
+    model: gemini-2.5-flash
+  perplexity:
+    model: sonar
+
+prompts:
+  - id: best-under-500
+    kind: discovery
+    text: What's the best espresso grinder under $500?
+  - id: first-grinder
+    kind: discovery
+    text: I'm buying my first espresso machine. Which grinder should I get with it?
+  - id: quiet-apartment
+    kind: discovery
+    text: What's a quiet grinder for espresso? I live in a small apartment.
+  - id: single-dose
+    kind: discovery
+    text: What's the best single-dose grinder for home espresso?
+  - id: espresso-and-filter
+    kind: discovery
+    text: I want one grinder for both espresso and pour-over. What should I buy?
+  - id: hand-grinder
+    kind: discovery
+    text: What's the best hand grinder for espresso?
+  - id: encore-vs-opus
+    kind: comparison
+    text: "Baratza Encore ESP or Fellow Opus for espresso: which should I get?"
+  - id: df64-vs-mignon
+    kind: comparison
+    text: DF64 or Eureka Mignon Specialita for home espresso?
+  - id: smart-grinder-pro
+    kind: comparison
+    text: Is the Breville Smart Grinder Pro good enough for espresso, or should I get something else?
+  - id: uk-under-400
+    kind: local
+    text: What's the best espresso grinder I can buy in the UK for under £400?
+    location: { country: GB, city: London }
+  - id: canada-under-600
+    kind: local
+    text: Which espresso grinder should I buy in Canada for under $600 CAD?
+    location: { country: CA, city: Toronto }
+  - id: australia-under-700
+    kind: local
+    text: What's the best espresso grinder in Australia for under $700?
+    location: { country: AU, city: Sydney }
+
+# A brand is counted when the answer names it or one of its aliases, in any role.
+# Names that are also ordinary words are matched case-sensitively (case: true).
+# The DF grinders are sold under several names (Turin in the US, MiiCoffee, G-Iota); they count as one brand.
+brands:
+  - name: Baratza
+    aliases: [Encore ESP, Sette, Vario, Forte, { text: Virtuoso, case: true }]
+    domains: [baratza.com]
+  - name: Fellow
+    case: true
+    aliases: [Fellow Opus, Fellow Ode, { text: Opus, case: true }, { text: Ode Gen, case: true }]
+    domains: [fellowproducts.com]
+  - name: Breville
+    aliases: [{ text: Sage, case: true }, Smart Grinder Pro]
+    domains: [breville.com, sageappliances.com]
+  - name: Eureka
+    case: true
+    aliases: [Mignon, Specialita, Specialità, Silenzio]
+  - name: Turin
+    case: true
+    aliases: [DF54, DF64, DF64V, DF64 Gen 2, DF83, DF83V, MiiCoffee, G-Iota]
+  - name: Niche
+    case: true
+    aliases: [Niche Zero, Niche Duo]
+    domains: [nichecoffee.co.uk]
+  - name: 1Zpresso
+    aliases: [J-Ultra, J-Max, JX-Pro, K-Ultra, K-Max, ZP6, X-Ultra]
+  - name: Kingrinder
+    aliases: []
+  - name: Timemore
+    aliases: [{ text: Sculptor, case: true }, { text: Chestnut, case: true }]
+  - name: Comandante
+    aliases: [C40]
+  - name: Lagom
+    case: true
+    aliases: [Option-O, Lagom P64, Lagom Mini]
+  - name: Mazzer
+    aliases: []
+  - name: Mahlkönig
+    aliases: [Mahlkonig, Mahlkoenig, X54, EK43]
+  - name: Rancilio
+    aliases: [{ text: Rocky, case: true }]
+  - name: De'Longhi
+    aliases: []
+  - name: Fiorenzato
+    aliases: [AllGround]
+  - name: Weber Workshops
+    aliases: [EG-1, { text: Key grinder, case: true }]
+  - name: Lelit
+    aliases: []
+  - name: Varia
+    case: true
+    aliases: []
+  - name: Wilfa
+    aliases: []
+  - name: Graef
+    aliases: []
+  - name: Ascaso
+    aliases: []
