@@ -4,7 +4,8 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { auditSite, type SiteAudit } from "../src/audit/audit.ts";
 import { httpFetcher } from "../src/audit/fetch.ts";
 
-const words = "Fresh seasonal flowers arranged by hand in Portland, delivered the same day across the city. ".repeat(8);
+const words =
+  "Fresh seasonal flowers arranged by hand in Portland, delivered the same day across the city. ".repeat(8);
 
 const shop = (origin: string) => `<!doctype html><html lang="en"><head><title>Hollis Flowers</title>
 <meta name="description" content="Florist in Portland">
@@ -31,13 +32,25 @@ beforeAll(async () => {
     };
     if (req.url === "/robots.txt")
       return robotsStatus === 200
-        ? send(200, `User-agent: GPTBot\nDisallow: /\n\nUser-agent: *\nDisallow: /private/\n\nSitemap: ${origin}/sitemap.xml\n`, "text/plain")
+        ? send(
+            200,
+            `User-agent: GPTBot\nDisallow: /\n\nUser-agent: *\nDisallow: /private/\n\nSitemap: ${origin}/sitemap.xml\n`,
+            "text/plain",
+          )
         : send(robotsStatus, "unavailable", "text/plain");
     if (req.url === "/sitemap.xml")
-      return send(200, `<?xml version="1.0"?><urlset><url><loc>${origin}/shop/</loc></url></urlset>`, "application/xml");
+      return send(
+        200,
+        `<?xml version="1.0"?><urlset><url><loc>${origin}/shop/</loc></url></urlset>`,
+        "application/xml",
+      );
     if (ua.includes("PerplexityBot")) return send(403, "<html><body>Forbidden</body></html>");
     if (req.url === "/shop/") return send(200, shop(origin));
-    if (req.url === "/app/") return send(200, `<html><head><title>App</title></head><body><div id="root"></div><script src="/a.js"></script></body></html>`);
+    if (req.url === "/app/")
+      return send(
+        200,
+        `<html><head><title>App</title></head><body><div id="root"></div><script src="/a.js"></script></body></html>`,
+      );
     send(404, "not found");
   });
   await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
@@ -53,7 +66,9 @@ describe("site audit against a local site", () => {
     const a = await run("/shop/");
     expect(check(a, "robots").status).toBe("pass");
     expect(check(a, "robots").summary).toContain("training crawlers (GPTBot) are blocked");
-    expect(a.bots.find((b) => b.token === "GPTBot")!.because).toBe("robots.txt line 2: Disallow: / (group GPTBot)");
+    expect(a.bots.find((b) => b.token === "GPTBot")!.because).toBe(
+      "robots.txt line 2: Disallow: / (group GPTBot)",
+    );
     expect(a.bots.find((b) => b.token === "OAI-SearchBot")!.allowed).toBe(true);
   });
 
@@ -61,7 +76,10 @@ describe("site audit against a local site", () => {
     const a = await run("/shop/");
     expect(check(a, "cdn").status).toBe("fail");
     expect(check(a, "cdn").summary).toContain("PerplexityBot");
-    expect(a.bots.find((b) => b.token === "PerplexityBot")!.probe).toMatchObject({ status: 403, blocked: true });
+    expect(a.bots.find((b) => b.token === "PerplexityBot")!.probe).toMatchObject({
+      status: 403,
+      blocked: true,
+    });
   });
 
   it("finds the page in the sitemap robots.txt names", async () => {

@@ -34,7 +34,10 @@ export function openaiRequest(settings: EngineSettings, prompt: Prompt) {
   };
 }
 
-export function openaiEngine(settings: EngineSettings, opts: { fetch?: Fetch; env?: NodeJS.ProcessEnv } = {}): Engine {
+export function openaiEngine(
+  settings: EngineSettings,
+  opts: { fetch?: Fetch; env?: NodeJS.ProcessEnv } = {},
+): Engine {
   return {
     id: "openai",
     model: settings.model,
@@ -63,10 +66,20 @@ interface OpenAIResponse {
     content?: Array<{
       type: string;
       text?: string;
-      annotations?: Array<{ type: string; url?: string; title?: string; start_index?: number; end_index?: number }>;
+      annotations?: Array<{
+        type: string;
+        url?: string;
+        title?: string;
+        start_index?: number;
+        end_index?: number;
+      }>;
     }>;
   }>;
-  usage?: { input_tokens?: number; output_tokens?: number; input_tokens_details?: { cached_tokens?: number } };
+  usage?: {
+    input_tokens?: number;
+    output_tokens?: number;
+    input_tokens_details?: { cached_tokens?: number };
+  };
 }
 
 export function parseOpenAI(exchanges: Exchange[]): Answer {
@@ -84,7 +97,11 @@ export function parseOpenAI(exchanges: Exchange[]): Answer {
       for (const s of item.action?.sources ?? []) {
         if (!s.url || seen.has(s.url)) continue;
         seen.add(s.url);
-        sources.push({ url: s.url, ...(s.title ? { title: s.title } : {}), domain: registrableDomain(s.url) });
+        sources.push({
+          url: s.url,
+          ...(s.title ? { title: s.title } : {}),
+          domain: registrableDomain(s.url),
+        });
       }
     } else if (item.type === "message") {
       for (const part of item.content ?? []) {
@@ -94,7 +111,9 @@ export function parseOpenAI(exchanges: Exchange[]): Answer {
         for (const a of part.annotations ?? []) {
           if (a.type !== "url_citation" || !a.url) continue;
           const cited =
-            a.start_index != null && a.end_index != null ? text.slice(offset + a.start_index, offset + a.end_index) : undefined;
+            a.start_index != null && a.end_index != null
+              ? text.slice(offset + a.start_index, offset + a.end_index)
+              : undefined;
           citations.push({
             url: a.url,
             ...(a.title ? { title: a.title } : {}),

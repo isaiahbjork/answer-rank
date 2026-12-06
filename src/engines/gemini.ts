@@ -19,7 +19,10 @@ export function geminiRequest(settings: EngineSettings, prompt: Prompt) {
   };
 }
 
-export function geminiEngine(settings: EngineSettings, opts: { fetch?: Fetch; env?: NodeJS.ProcessEnv } = {}): Engine {
+export function geminiEngine(
+  settings: EngineSettings,
+  opts: { fetch?: Fetch; env?: NodeJS.ProcessEnv } = {},
+): Engine {
   return {
     id: "gemini",
     model: settings.model,
@@ -79,7 +82,11 @@ export function parseGemini(exchanges: Exchange[]): Answer {
   const chunks = gm.groundingChunks ?? [];
   const sources: Source[] = chunks
     .filter((c) => c.web?.uri)
-    .map((c) => ({ url: c.web!.uri!, ...(c.web!.title ? { title: c.web!.title } : {}), domain: chunkDomain(c.web!) }));
+    .map((c) => ({
+      url: c.web!.uri!,
+      ...(c.web!.title ? { title: c.web!.title } : {}),
+      domain: chunkDomain(c.web!),
+    }));
   const citations: Citation[] = [];
   for (const s of gm.groundingSupports ?? []) {
     for (const i of s.groundingChunkIndices ?? []) {

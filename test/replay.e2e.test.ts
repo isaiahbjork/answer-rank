@@ -45,21 +45,28 @@ describe("the recorded Claude run", () => {
           positive: b.sentiment.positive,
         })),
       firstPicks: Object.fromEntries(r.rollup.prompts.map((p) => [p.promptId, p.topPicks.join(", ")])),
-      topDomains: r.rollup.domains.slice(0, 10).map((d) => `${d.domain} ${d.citedAnswers}/${d.retrievedAnswers}`),
+      topDomains: r.rollup.domains
+        .slice(0, 10)
+        .map((d) => `${d.domain} ${d.citedAnswers}/${d.retrievedAnswers}`),
     };
-    await expect(JSON.stringify(summary, null, 2) + "\n").toMatchFileSnapshot("baseline/espresso-grinders.json");
+    await expect(JSON.stringify(summary, null, 2) + "\n").toMatchFileSnapshot(
+      "baseline/espresso-grinders.json",
+    );
   });
 
   it("every sentiment label quotes a sentence that is in its answer", () => {
     for (const a of r.answers)
-      for (const b of a.brands.filter((x) => x.sentimentVerified)) expect(normalize(a.text)).toContain(normalize(b.quote!));
+      for (const b of a.brands.filter((x) => x.sentimentVerified))
+        expect(normalize(a.text)).toContain(normalize(b.quote!));
   });
 
   it("writes a SQLite file that answers share-of-voice questions in SQL", () => {
     expect(existsSync(db)).toBe(true);
     const conn = new Database(db, { readonly: true });
     const rows = conn
-      .prepare("SELECT brand, answers_mentioning FROM share_of_voice WHERE engine = 'claude' ORDER BY answers_mentioning DESC LIMIT 3")
+      .prepare(
+        "SELECT brand, answers_mentioning FROM share_of_voice WHERE engine = 'claude' ORDER BY answers_mentioning DESC LIMIT 3",
+      )
       .all() as Array<{ brand: string; answers_mentioning: number }>;
     const fromRollup = r.rollup.brands
       .filter((b) => b.engine === "claude")
@@ -73,13 +80,18 @@ describe("the recorded Claude run", () => {
 
   it("holds no credentials and none of the opaque encrypted blobs", () => {
     for (const run of loadRuns(dir)) {
-      const raw = readFileSync(join(run.dir, "answers.jsonl"), "utf8") + readFileSync(join(run.dir, "grades.jsonl"), "utf8");
+      const raw =
+        readFileSync(join(run.dir, "answers.jsonl"), "utf8") +
+        readFileSync(join(run.dir, "grades.jsonl"), "utf8");
       expect(raw).not.toMatch(/sk-ant-|x-api-key|authorization|encrypted_content|encrypted_index/i);
     }
   });
 
   it("refuses to re-score answers against a reworded question", () => {
-    const changed = { ...study, prompts: study.prompts.map((p, i) => (i === 0 ? { ...p, text: p.text + " Be brief." } : p)) };
+    const changed = {
+      ...study,
+      prompts: study.prompts.map((p, i) => (i === 0 ? { ...p, text: p.text + " Be brief." } : p)),
+    };
     expect(() => replay(changed, dir)).toThrow(/give the new wording a new id/);
   });
 });

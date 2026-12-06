@@ -3,14 +3,12 @@
  * an unlisted one (say, a .gov.xx domain) groups one level too high, which shows up as an odd
  * domain in the table rather than a wrong number elsewhere.
  */
-const TWO_LEVEL_SUFFIXES = new Set([
-  "co.uk", "org.uk", "ac.uk", "gov.uk", "me.uk",
-  "com.au", "net.au", "org.au", "edu.au",
-  "co.nz", "org.nz",
-  "co.jp", "ne.jp", "or.jp",
-  "com.br", "com.mx", "com.ar", "com.tr", "com.sg", "com.hk", "com.tw", "com.cn",
-  "co.in", "co.za", "co.kr", "co.il",
-]);
+const TWO_LEVEL_SUFFIXES = new Set(
+  (
+    "co.uk org.uk ac.uk gov.uk me.uk com.au net.au org.au edu.au co.nz org.nz co.jp ne.jp or.jp " +
+    "com.br com.mx com.ar com.tr com.sg com.hk com.tw com.cn co.in co.za co.kr co.il"
+  ).split(" "),
+);
 
 /** Hostname without "www.", lowercased; "" for anything that is not an http(s) URL. */
 export function hostOf(url: string): string {

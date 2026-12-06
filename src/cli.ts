@@ -47,7 +47,8 @@ function engineList(v: string | undefined, available: EngineId[]): EngineId[] {
   if (!v) return available;
   return v.split(",").map((s) => {
     const id = s.trim() as EngineId;
-    if (!ENGINE_IDS.includes(id)) throw new ConfigError(`unknown engine "${s}" (choose from ${ENGINE_IDS.join(", ")})`);
+    if (!ENGINE_IDS.includes(id))
+      throw new ConfigError(`unknown engine "${s}" (choose from ${ENGINE_IDS.join(", ")})`);
     return id;
   });
 }
@@ -73,7 +74,8 @@ async function main(argv: string[]): Promise<number> {
       },
     });
     const file = positionals[0];
-    if (!file) throw new ConfigError("run needs a study file: answer-rank run studies/espresso-grinders.yaml");
+    if (!file)
+      throw new ConfigError("run needs a study file: answer-rank run studies/espresso-grinders.yaml");
     const study = loadStudy(file);
     const maxUsd = money(values["max-usd"], Number(cap ?? 5));
     const engines = engineList(values.engines, Object.keys(study.engines) as EngineId[]);
@@ -86,7 +88,8 @@ async function main(argv: string[]): Promise<number> {
       ...(values.samples ? { samples: Number(values.samples) } : {}),
       ...(values.prompts ? { prompts: values.prompts.split(",") } : {}),
     });
-    if (values.grade) await gradeRun(join(outRoot, meta.id), study, { maxUsd: Math.max(0.5, maxUsd - meta.cost_usd), log });
+    if (values.grade)
+      await gradeRun(join(outRoot, meta.id), study, { maxUsd: Math.max(0.5, maxUsd - meta.cost_usd), log });
     console.log(textReport(replay(study, outRoot)));
     return meta.errors ? 1 : 0;
   }
@@ -97,7 +100,8 @@ async function main(argv: string[]): Promise<number> {
       allowPositionals: true,
       options: { study: { type: "string" }, "max-usd": { type: "string" } },
     });
-    if (!positionals[0] || !values.study) throw new ConfigError("grade needs a run folder and --study <study.yaml>");
+    if (!positionals[0] || !values.study)
+      throw new ConfigError("grade needs a run folder and --study <study.yaml>");
     const study = loadStudy(values.study);
     await gradeRun(positionals[0], study, { maxUsd: money(values["max-usd"], 1), log });
     return 0;
@@ -109,7 +113,8 @@ async function main(argv: string[]): Promise<number> {
       allowPositionals: true,
       options: { recordings: { type: "string" }, db: { type: "string" }, json: { type: "string" } },
     });
-    if (!positionals[0]) throw new ConfigError(`${cmd} needs a study file: answer-rank ${cmd} studies/espresso-grinders.yaml`);
+    if (!positionals[0])
+      throw new ConfigError(`${cmd} needs a study file: answer-rank ${cmd} studies/espresso-grinders.yaml`);
     const study = loadStudy(positionals[0]);
     const dir = values.recordings ?? join("recordings", study.id);
     const db = values.db ?? join("data", `${study.id}.db`);
@@ -141,10 +146,15 @@ async function main(argv: string[]): Promise<number> {
     try {
       for (const t of targets) {
         log(`auditing ${t.url}`);
-        const r = await auditSite(t.url, t.label, { fetcher: httpFetcher(), renderer, probe: !values["no-probe"] });
+        const r = await auditSite(t.url, t.label, {
+          fetcher: httpFetcher(),
+          renderer,
+          probe: !values["no-probe"],
+        });
         results.push(r);
         console.log(`\n${t.label}  ${t.url}`);
-        for (const c of r.checks) console.log(`  ${c.status.toUpperCase().padEnd(4)}  ${c.title} [${c.label}]: ${c.summary}`);
+        for (const c of r.checks)
+          console.log(`  ${c.status.toUpperCase().padEnd(4)}  ${c.title} [${c.label}]: ${c.summary}`);
       }
     } finally {
       await renderer?.close();

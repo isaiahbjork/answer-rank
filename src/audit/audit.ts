@@ -108,9 +108,10 @@ export async function auditSite(url: string, label: string, opts: AuditOptions):
     bots.push({ token: bot.token, vendor: bot.vendor, purpose: bot.purpose, allowed, because, probe: null });
   }
 
-  const pagesDisallowed = bots.filter((b) => !b.allowed && (b.purpose !== "training"));
+  const pagesDisallowed = bots.filter((b) => !b.allowed && b.purpose !== "training");
   const trainingDisallowed = bots.filter((b) => !b.allowed && b.purpose === "training");
-  const projectSite = base.hostname.endsWith(".github.io") && base.pathname.split("/").filter(Boolean).length > 0;
+  const projectSite =
+    base.hostname.endsWith(".github.io") && base.pathname.split("/").filter(Boolean).length > 0;
   checks.push({
     id: "robots",
     title: "AI crawlers allowed by robots.txt",
@@ -129,7 +130,9 @@ export async function auditSite(url: string, label: string, opts: AuditOptions):
             `${base.hostname}${base.pathname} is a GitHub Pages project site: crawlers read ${robotsUrl}, which only the ${base.hostname} repository can publish.`,
           ]
         : []),
-      ...bots.map((b) => `${b.token} (${b.vendor}, ${b.purpose}): ${b.allowed ? "allowed" : "BLOCKED"}: ${b.because}`),
+      ...bots.map(
+        (b) => `${b.token} (${b.vendor}, ${b.purpose}): ${b.allowed ? "allowed" : "BLOCKED"}: ${b.because}`,
+      ),
     ],
     source: "https://www.rfc-editor.org/rfc/rfc9309",
   });
@@ -143,8 +146,14 @@ export async function auditSite(url: string, label: string, opts: AuditOptions):
       await pause();
       const r = await get(page.finalUrl, bot.userAgent);
       const words = countWords(pageFacts(r.text).text);
-      const challenged = r.headers["cf-mitigated"] === "challenge" || (CHALLENGE.test(r.text) && !CHALLENGE.test(baseline.text));
-      const blocked = r.status !== baseline.status || r.status >= 400 || challenged || (baseWords > 50 && words < baseWords * 0.2);
+      const challenged =
+        r.headers["cf-mitigated"] === "challenge" ||
+        (CHALLENGE.test(r.text) && !CHALLENGE.test(baseline.text));
+      const blocked =
+        r.status !== baseline.status ||
+        r.status >= 400 ||
+        challenged ||
+        (baseWords > 50 && words < baseWords * 0.2);
       const note = blocked
         ? challenged
           ? `got a bot challenge (HTTP ${r.status})`
@@ -172,7 +181,9 @@ export async function auditSite(url: string, label: string, opts: AuditOptions):
   }
 
   const directives = [facts.metaRobots, page.headers["x-robots-tag"] ?? ""].join(",").toLowerCase();
-  const blocking = ["noindex", "none", "nosnippet"].filter((d) => new RegExp(`(^|[\\s,:])${d}([\\s,]|$)`).test(directives));
+  const blocking = ["noindex", "none", "nosnippet"].filter((d) =>
+    new RegExp(`(^|[\\s,:])${d}([\\s,]|$)`).test(directives),
+  );
   checks.push({
     id: "directives",
     title: "No noindex or nosnippet",
@@ -181,12 +192,17 @@ export async function auditSite(url: string, label: string, opts: AuditOptions):
     summary: blocking.length
       ? `The page says ${blocking.join(", ")} (meta robots or X-Robots-Tag): search engines drop it or won't quote it.`
       : "No meta robots or X-Robots-Tag directive keeps the page out of search or snippets.",
-    details: [`meta robots: ${facts.metaRobots || "(none)"}`, `X-Robots-Tag: ${page.headers["x-robots-tag"] ?? "(none)"}`],
+    details: [
+      `meta robots: ${facts.metaRobots || "(none)"}`,
+      `X-Robots-Tag: ${page.headers["x-robots-tag"] ?? "(none)"}`,
+    ],
     source: "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag",
   });
 
   // Sitemaps: the ones robots.txt names, then sitemap.xml beside the page and at the root.
-  const candidates = [...new Set([...robots.sitemaps, new URL("sitemap.xml", base).href, `${base.origin}/sitemap.xml`])];
+  const candidates = [
+    ...new Set([...robots.sitemaps, new URL("sitemap.xml", base).href, `${base.origin}/sitemap.xml`]),
+  ];
   let sitemapFound: { url: string; urls: string[] } | null = null;
   for (const c of candidates) {
     await pause();
@@ -196,7 +212,8 @@ export async function auditSite(url: string, label: string, opts: AuditOptions):
       break;
     }
   }
-  const pageListed = sitemapFound?.urls.some((u) => u.replace(/\/$/, "") === page.finalUrl.replace(/\/$/, "")) ?? false;
+  const pageListed =
+    sitemapFound?.urls.some((u) => u.replace(/\/$/, "") === page.finalUrl.replace(/\/$/, "")) ?? false;
   checks.push({
     id: "sitemap",
     title: "Listed in a sitemap",
@@ -223,7 +240,13 @@ export async function auditSite(url: string, label: string, opts: AuditOptions):
     id: "no-js",
     title: "Readable without JavaScript",
     label: "experiment",
-    status: thin ? "fail" : render && render.coverage < 0.8 ? (render.coverage < 0.5 ? "fail" : "warn") : "pass",
+    status: thin
+      ? "fail"
+      : render && render.coverage < 0.8
+        ? render.coverage < 0.5
+          ? "fail"
+          : "warn"
+        : "pass",
     summary: thin
       ? `The HTML holds ${facts.words} words${facts.emptyShell ? " and an empty app mount point" : ""}: a crawler that doesn't run JavaScript sees an empty page.`
       : render
@@ -231,7 +254,9 @@ export async function auditSite(url: string, label: string, opts: AuditOptions):
         : `${facts.words.toLocaleString("en-US")} words are in the HTML before any JavaScript runs.`,
     details: [
       "Googlebot runs JavaScript (Google documents this). OpenAI, Anthropic and Perplexity don't document whether their crawlers do, so text that only appears after JavaScript is a risk, not a known failure.",
-      ...(render && render.missing.length ? [`words only after JavaScript: ${render.missing.slice(0, 20).join(" ")}`] : []),
+      ...(render && render.missing.length
+        ? [`words only after JavaScript: ${render.missing.slice(0, 20).join(" ")}`]
+        : []),
     ],
   });
 
@@ -247,7 +272,11 @@ export async function auditSite(url: string, label: string, opts: AuditOptions):
     label: "documented",
     status: basicsMissing.length ? "warn" : "pass",
     summary: basicsMissing.length ? `Missing ${basicsMissing.join(", ")}.` : `"${facts.title}"`,
-    details: [`description: ${facts.description || "(none)"}`, `h1: ${facts.h1.join(" | ") || "(none)"}`, `lang: ${facts.lang || "(none)"}`],
+    details: [
+      `description: ${facts.description || "(none)"}`,
+      `h1: ${facts.h1.join(" | ") || "(none)"}`,
+      `lang: ${facts.lang || "(none)"}`,
+    ],
     source: "https://developers.google.com/search/docs/appearance/title-link",
   });
 
@@ -266,10 +295,15 @@ export async function auditSite(url: string, label: string, opts: AuditOptions):
           : missing.length
             ? `${missing.length} of ${jsonld.claims.length} claims in the markup aren't on the page: ${missing
                 .slice(0, 3)
-                .map((c) => `${c.path.split(".").slice(-2).join(".")} "${c.value.length > 40 ? c.value.slice(0, 40) + "…" : c.value}"`)
+                .map(
+                  (c) =>
+                    `${c.path.split(".").slice(-2).join(".")} "${c.value.length > 40 ? c.value.slice(0, 40) + "…" : c.value}"`,
+                )
                 .join(", ")}${missing.length > 3 ? "…" : ""}.`
             : `All ${jsonld.claims.length} checkable claims (${jsonld.types.join(", ")}) appear in the visible text.`,
-    details: jsonld.claims.map((c) => `${c.found ? "found" : "MISSING"}: ${c.path} = ${c.value.slice(0, 120)} (${c.how})`),
+    details: jsonld.claims.map(
+      (c) => `${c.found ? "found" : "MISSING"}: ${c.path} = ${c.value.slice(0, 120)} (${c.how})`,
+    ),
     source: "https://developers.google.com/search/docs/appearance/structured-data/sd-policies",
   });
 
@@ -284,7 +318,9 @@ export async function auditSite(url: string, label: string, opts: AuditOptions):
     title: "llms.txt",
     label: "experiment",
     status: "info",
-    summary: llms.length ? `Found ${llms.join(", ")}.` : "No llms.txt. It's a proposal (llmstxt.org); no answer engine documents reading it.",
+    summary: llms.length
+      ? `Found ${llms.join(", ")}.`
+      : "No llms.txt. It's a proposal (llmstxt.org); no answer engine documents reading it.",
     details: [],
     source: "https://llmstxt.org",
   });

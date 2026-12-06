@@ -8,7 +8,12 @@ import { openaiEngine, openaiRequest, parseOpenAI } from "../src/engines/openai.
 import { parsePerplexity, perplexityEngine, perplexityRequest } from "../src/engines/perplexity.ts";
 import { exchange, fixture } from "./helpers.ts";
 
-const uk: Prompt = { id: "uk", kind: "local", text: "Best grinder in the UK?", location: { country: "GB", city: "London" } };
+const uk: Prompt = {
+  id: "uk",
+  kind: "local",
+  text: "Best grinder in the UK?",
+  location: { country: "GB", city: "London" },
+};
 const plain: Prompt = { id: "p", kind: "discovery", text: "Best grinder?" };
 
 function fakeFetch(body: unknown, seen: Array<{ url: string; init: RequestInit }> = [], status = 200) {
@@ -73,7 +78,10 @@ describe("Claude (Messages API, web search)", () => {
     const engine = claudeEngine({ model: "claude-sonnet-5-5" }, { client });
     const exchanges = await engine.ask(plain);
     expect(exchanges).toHaveLength(2);
-    expect((bodies[1] as { messages: Array<{ role: string }> }).messages.map((m) => m.role)).toEqual(["user", "assistant"]);
+    expect((bodies[1] as { messages: Array<{ role: string }> }).messages.map((m) => m.role)).toEqual([
+      "user",
+      "assistant",
+    ]);
     expect(engine.parse(exchanges).usage.searches).toBe(2);
   });
 });
@@ -83,7 +91,10 @@ describe("OpenAI (Responses API, web_search) on a fixture built from the docs", 
     const seen: Array<{ url: string; init: RequestInit }> = [];
     const engine = openaiEngine(
       { model: "gpt-5" },
-      { fetch: fakeFetch(fixture("engines/openai-responses-web-search.json"), seen), env: { OPENAI_API_KEY: "sk-test" } },
+      {
+        fetch: fakeFetch(fixture("engines/openai-responses-web-search.json"), seen),
+        env: { OPENAI_API_KEY: "sk-test" },
+      },
     );
     const [ex] = await engine.ask(uk);
     expect(seen[0]!.url).toBe("https://api.openai.com/v1/responses");
@@ -113,7 +124,10 @@ describe("Gemini (Grounding with Google Search) on a fixture built from the docs
     const seen: Array<{ url: string; init: RequestInit }> = [];
     const engine = geminiEngine(
       { model: "gemini-2.5-flash" },
-      { fetch: fakeFetch(fixture("engines/gemini-google-search.json"), seen), env: { GEMINI_API_KEY: "g-test" } },
+      {
+        fetch: fakeFetch(fixture("engines/gemini-google-search.json"), seen),
+        env: { GEMINI_API_KEY: "g-test" },
+      },
     );
     await engine.ask(plain);
     expect(seen[0]!.url).toBe(
@@ -126,7 +140,11 @@ describe("Gemini (Grounding with Google Search) on a fixture built from the docs
   it("takes each source's domain from the chunk title, not the redirect URI", () => {
     const a = parseGemini([exchange(fixture("engines/gemini-google-search.json"))]);
     expect(a.sources.map((s) => s.domain)).toEqual(["example-reviews.com", "baratza.com"]);
-    expect(a.citations.map((c) => c.domain)).toEqual(["example-reviews.com", "example-reviews.com", "baratza.com"]);
+    expect(a.citations.map((c) => c.domain)).toEqual([
+      "example-reviews.com",
+      "example-reviews.com",
+      "baratza.com",
+    ]);
     expect(a.searches).toHaveLength(2);
     expect(a.usage.inputTokens).toBe(14 + 512);
   });
@@ -146,7 +164,11 @@ describe("Perplexity (Sonar) on a fixture built from the docs", () => {
       { fetch: fakeFetch(fixture("engines/perplexity-sonar.json")), env: { PERPLEXITY_API_KEY: "p-test" } },
     );
     const a = parsePerplexity(await engine.ask(plain));
-    expect(a.citations.map((c) => c.domain)).toEqual(["example.com.au", "example-reviews.com", "example.com.au"]);
+    expect(a.citations.map((c) => c.domain)).toEqual([
+      "example.com.au",
+      "example-reviews.com",
+      "example.com.au",
+    ]);
     expect(a.citations[0]!.citedText).toBe("The DF64 is the best value under $700 in Australia");
     expect(a.sources.map((s) => s.domain)).toEqual(["example-reviews.com", "example.com.au", "example.org"]);
     expect(a.usage.costUsd).toBe(0.0052);
@@ -176,11 +198,18 @@ describe("HTTP errors", () => {
 
   it("says what the provider said, and what to check", async () => {
     await expect(
-      postJson("https://api.example.com", {}, {}, {
-        provider: "OpenAI",
-        fetch: fakeFetch({ error: { message: "Incorrect API key provided" } }, [], 401),
-      }),
-    ).rejects.toThrow("OpenAI returned HTTP 401: Incorrect API key provided. Check the API key for this engine.");
+      postJson(
+        "https://api.example.com",
+        {},
+        {},
+        {
+          provider: "OpenAI",
+          fetch: fakeFetch({ error: { message: "Incorrect API key provided" } }, [], 401),
+        },
+      ),
+    ).rejects.toThrow(
+      "OpenAI returned HTTP 401: Incorrect API key provided. Check the API key for this engine.",
+    );
   });
 
   it("fails before any request when the key is missing", async () => {

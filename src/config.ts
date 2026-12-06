@@ -14,7 +14,9 @@ const Brand = z
     /** Match the name itself case-sensitively (for names that are also ordinary words: "Fellow", "Niche"). */
     case: z.literal(true).optional(),
     aliases: z.array(Alias).default([]),
-    domains: z.array(z.string().regex(/^[a-z0-9.-]+\.[a-z]{2,}$/, "a bare domain like baratza.com")).default([]),
+    domains: z
+      .array(z.string().regex(/^[a-z0-9.-]+\.[a-z]{2,}$/, "a bare domain like baratza.com"))
+      .default([]),
   })
   .strict();
 
@@ -68,7 +70,12 @@ const Study = z
   .superRefine((s, ctx) => {
     const seen = new Set<string>();
     for (const [i, p] of s.prompts.entries()) {
-      if (seen.has(p.id)) ctx.addIssue({ code: "custom", path: ["prompts", i, "id"], message: `duplicate prompt id "${p.id}"` });
+      if (seen.has(p.id))
+        ctx.addIssue({
+          code: "custom",
+          path: ["prompts", i, "id"],
+          message: `duplicate prompt id "${p.id}"`,
+        });
       seen.add(p.id);
     }
     const names = new Set<string>();
@@ -78,7 +85,11 @@ const Study = z
       names.add(b.name.toLowerCase());
     }
     if (s.focus && !names.has(s.focus.toLowerCase()))
-      ctx.addIssue({ code: "custom", path: ["focus"], message: `focus "${s.focus}" is not one of the brands` });
+      ctx.addIssue({
+        code: "custom",
+        path: ["focus"],
+        message: `focus "${s.focus}" is not one of the brands`,
+      });
     if (Object.keys(s.engines).length === 0)
       ctx.addIssue({ code: "custom", path: ["engines"], message: "name at least one engine" });
   });

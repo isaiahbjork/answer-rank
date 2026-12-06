@@ -38,7 +38,9 @@ describe("study config", () => {
 
   it("rejects a location that isn't a country code", () => {
     expect(() =>
-      smallStudy({ prompts: [{ id: "uk", kind: "local", text: "Best grinder in the UK?", location: { country: "UK1" } }] }),
+      smallStudy({
+        prompts: [{ id: "uk", kind: "local", text: "Best grinder in the UK?", location: { country: "UK1" } }],
+      }),
     ).toThrow(/two-letter ISO country code/);
   });
 });

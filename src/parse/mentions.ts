@@ -50,7 +50,9 @@ export interface BrandMatcher {
 export function brandMatcher(brands: Brand[]): BrandMatcher {
   const compiled = brands.map((b) => ({
     name: b.name,
-    patterns: [b.case ? { text: b.name, case: true as const } : b.name, ...b.aliases].map((a) => aliasRegex(a)),
+    patterns: [b.case ? { text: b.name, case: true as const } : b.name, ...b.aliases].map((a) =>
+      aliasRegex(a),
+    ),
   }));
   function find(text: string): Mention[] {
     const masked = maskUrls(text);

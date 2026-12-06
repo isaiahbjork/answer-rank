@@ -17,7 +17,9 @@ beforeAll(async () => {
     const path = (req.url ?? "/").split("?")[0]!.replace(/\/$/, "/index.html");
     try {
       const body = readFileSync(join(out, path));
-      const type = { ".html": "text/html", ".json": "application/json", ".xml": "application/xml" }[extname(path)] ?? "application/octet-stream";
+      const type =
+        { ".html": "text/html", ".json": "application/json", ".xml": "application/xml" }[extname(path)] ??
+        "application/octet-stream";
       res.writeHead(200, { "content-type": type }).end(body);
     } catch {
       res.writeHead(404).end("not found");
@@ -25,7 +27,13 @@ beforeAll(async () => {
   });
   await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
   base = `http://127.0.0.1:${(server.address() as AddressInfo).port}/`;
-  buildSite({ study: "studies/espresso-grinders.yaml", audits: "audits", out, pagesUrl: base, repoUrl: "https://github.com/isaiahbjork/answer-rank" });
+  buildSite({
+    study: "studies/espresso-grinders.yaml",
+    audits: "audits",
+    out,
+    pagesUrl: base,
+    repoUrl: "https://github.com/isaiahbjork/answer-rank",
+  });
 });
 afterAll(() => new Promise<void>((r) => server.close(() => r())));
 
@@ -42,7 +50,13 @@ describe("the dashboard", () => {
   it("passes its own audit: readable without JavaScript, JSON-LD matching the page, in the sitemap", async () => {
     const a = await auditSite(base, "dashboard", { fetcher: httpFetcher(), delayMs: 0, probe: false });
     const status = Object.fromEntries(a.checks.map((c) => [c.id, c.status]));
-    expect(status).toMatchObject({ "no-js": "pass", jsonld: "pass", basics: "pass", sitemap: "pass", directives: "pass" });
+    expect(status).toMatchObject({
+      "no-js": "pass",
+      jsonld: "pass",
+      basics: "pass",
+      sitemap: "pass",
+      directives: "pass",
+    });
     expect(a.facts.words).toBeGreaterThan(5000);
   });
 
@@ -52,9 +66,19 @@ describe("the dashboard", () => {
     const second = join(rec, "2026-12-13-1944z");
     cpSync(join(rec, "2026-12-06-1944z"), second, { recursive: true });
     const meta = JSON.parse(readFileSync(join(second, "run.json"), "utf8"));
-    writeFileSync(join(second, "run.json"), JSON.stringify({ ...meta, id: "2026-12-13-1944z", started_at: "2026-12-13T19:44:10.156Z" }));
+    writeFileSync(
+      join(second, "run.json"),
+      JSON.stringify({ ...meta, id: "2026-12-13-1944z", started_at: "2026-12-13T19:44:10.156Z" }),
+    );
     const site = mkdtempSync(join(tmpdir(), "answer-rank-site2-"));
-    const { html } = buildSite({ study: "studies/espresso-grinders.yaml", recordings: rec, audits: "audits", out: site, pagesUrl: base, repoUrl: "x" });
+    const { html } = buildSite({
+      study: "studies/espresso-grinders.yaml",
+      recordings: rec,
+      audits: "audits",
+      out: site,
+      pagesUrl: base,
+      repoUrl: "x",
+    });
     expect(html).toContain('id="trend"');
     expect(html).toContain("2026-12-13");
     expect(html).not.toContain("One run so far");

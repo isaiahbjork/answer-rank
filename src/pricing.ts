@@ -20,6 +20,7 @@ export function claudeCostUsd(
 ): number | null {
   const p = CLAUDE[model];
   if (!p) return null;
-  const tokens = (u.input * p.input + u.output * p.output + u.cacheRead * p.cacheRead + u.cacheWrite * p.cacheWrite) / 1e6;
+  const tokens =
+    (u.input * p.input + u.output * p.output + u.cacheRead * p.cacheRead + u.cacheWrite * p.cacheWrite) / 1e6;
   return tokens + u.searches * WEB_SEARCH_USD;
 }

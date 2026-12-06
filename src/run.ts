@@ -86,7 +86,9 @@ export async function runStudy(study: Study, studyYaml: string, opts: RunOptions
   };
   const dir = join(opts.outRoot, meta.id);
   startRun(dir, meta, studyYaml);
-  log(`run ${meta.id}: ${prompts.length} questions x ${samples} samples x ${engines.length} engine(s), cap $${opts.maxUsd}`);
+  log(
+    `run ${meta.id}: ${prompts.length} questions x ${samples} samples x ${engines.length} engine(s), cap $${opts.maxUsd}`,
+  );
 
   const tasks: Array<{ engine: Engine; prompt: Prompt; sample: number }> = [];
   for (let s = 1; s <= samples; s++)
@@ -133,7 +135,9 @@ export async function runStudy(study: Study, studyYaml: string, opts: RunOptions
   meta.finished_at = now().toISOString();
   meta.cost_usd = Math.round(spent * 1e6) / 1e6;
   writeMeta(dir, meta);
-  log(`run ${meta.id} ${meta.status}: ${meta.answers} answers, ${meta.errors} errors, $${meta.cost_usd.toFixed(4)}`);
+  log(
+    `run ${meta.id} ${meta.status}: ${meta.answers} answers, ${meta.errors} errors, $${meta.cost_usd.toFixed(4)}`,
+  );
   return meta;
 }
 

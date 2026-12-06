@@ -24,8 +24,14 @@ export function buildSite(o: BuildOptions): { html: string; answers: number; aud
   const here = import.meta.dirname;
   const study = loadStudy(o.study);
   const replayed = replay(study, o.recordings ?? join("recordings", study.id));
-  const files = existsSync(o.audits) ? readdirSync(o.audits).filter((f) => f.endsWith(".json")).sort() : [];
-  const audits: SiteAudit[] = files.length ? JSON.parse(readFileSync(join(o.audits, files[files.length - 1]!), "utf8")) : [];
+  const files = existsSync(o.audits)
+    ? readdirSync(o.audits)
+        .filter((f) => f.endsWith(".json"))
+        .sort()
+    : [];
+  const audits: SiteAudit[] = files.length
+    ? JSON.parse(readFileSync(join(o.audits, files[files.length - 1]!), "utf8"))
+    : [];
 
   rmSync(o.out, { recursive: true, force: true });
   mkdirSync(join(o.out, "data"), { recursive: true });
@@ -68,5 +74,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     pagesUrl: values["pages-url"],
     repoUrl: values["repo-url"],
   });
-  console.log(`wrote ${values.out}/index.html (${(r.html.length / 1024).toFixed(0)} KB) from ${r.answers} answers and ${r.audits} audited sites`);
+  console.log(
+    `wrote ${values.out}/index.html (${(r.html.length / 1024).toFixed(0)} KB) from ${r.answers} answers and ${r.audits} audited sites`,
+  );
 }

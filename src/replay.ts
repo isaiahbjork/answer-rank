@@ -30,6 +30,12 @@ export function replay(study: Study, recordingsDir: string, dbFile?: string): Re
     }
   }
   const answers = analyzeRuns(runs, study);
-  if (dbFile) writeDatabase(dbFile, study, runs.map((r) => r.meta), answers);
+  if (dbFile)
+    writeDatabase(
+      dbFile,
+      study,
+      runs.map((r) => r.meta),
+      answers,
+    );
   return { study, runs, answers, rollup: rollup(study, answers) };
 }

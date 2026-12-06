@@ -25,7 +25,12 @@ const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? o
 const KIND: Record<string, string> = { discovery: "discovery", comparison: "comparison", local: "local" };
 
 function day(iso: string): string {
-  return new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+  return new Date(iso).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
 }
 
 /** An interval bar: the rate as a filled bar, the 90% interval as a thin whisker. */
@@ -175,7 +180,9 @@ function answerCard(a: AnalyzedAnswer, p: PromptRow): string {
   const order = a.brands
     .map((b) => {
       const k = p.counts[b.brand] ?? 0;
-      const s = b.sentiment ? `<i class="dot s-${b.sentiment}" title="${b.sentiment}: ${esc(b.quote ?? "")}"></i>` : "";
+      const s = b.sentiment
+        ? `<i class="dot s-${b.sentiment}" title="${b.sentiment}: ${esc(b.quote ?? "")}"></i>`
+        : "";
       return `<li class="${k === n ? "" : "varies"}" title="${esc(`named in ${k} of ${n} samples`)}">${s}${esc(b.brand)}${k === n ? "" : `<span class="k">${k}/${n}</span>`}</li>`;
     })
     .join("");
@@ -191,7 +198,9 @@ ${a.searches.length ? `<p class="small muted">Searched: ${a.searches.map((q) => 
 function answersSection(r: Replayed): string {
   const items = r.rollup.prompts
     .map((p) => {
-      const answers = r.answers.filter((a) => a.promptId === p.promptId && a.engine === p.engine && !a.error).sort((x, y) => x.sample - y.sample);
+      const answers = r.answers
+        .filter((a) => a.promptId === p.promptId && a.engine === p.engine && !a.error)
+        .sort((x, y) => x.sample - y.sample);
       const always = Object.entries(p.counts).filter(([, k]) => k === answers.length).length;
       const sometimes = Object.entries(p.counts).filter(([, k]) => k < answers.length).length;
       return `<details class="question" id="q-${esc(p.promptId)}"><summary><span class="q">${esc(p.text)}</span><span class="tag">${KIND[p.kind]}</span><span class="muted small">${always} named every time · ${sometimes} only sometimes</span></summary>
@@ -216,7 +225,9 @@ function domainsSection(r: Replayed): string {
   const body = rows
     .slice(0, 30)
     .map(
-      (d) => `<tr><th scope="row">${esc(d.domain)}${d.ownedBy ? ` <span class="tag own">${esc(d.ownedBy)}</span>` : ""}</th>
+      (
+        d,
+      ) => `<tr><th scope="row">${esc(d.domain)}${d.ownedBy ? ` <span class="tag own">${esc(d.ownedBy)}</span>` : ""}</th>
 <td class="barcell"><svg class="bar" viewBox="0 0 120 14" width="120" height="14" aria-hidden="true"><rect x="0" y="3" width="${((d.citedAnswers / maxCited) * 120).toFixed(1)}" height="8" rx="2" class="fill"/></svg><span class="num">${d.citedAnswers}</span></td>
 <td class="num">${d.citations}</td><td class="num">${d.retrievedAnswers}</td>
 <td class="small muted">${esc(d.prompts.join(", "))}</td></tr>`,
@@ -300,33 +311,47 @@ function auditSection(input: SiteInput): string {
   const date = day(first.auditedAt);
   const empty = audits.filter((a) => a.checks.find((c) => c.id === "no-js")?.status === "fail");
   const noSitemap = audits.filter((a) => a.checks.find((c) => c.id === "sitemap")?.status !== "pass");
-  const open = audits.every((a) => a.checks.filter((c) => c.id === "robots" || c.id === "cdn").every((c) => c.status === "pass"));
+  const open = audits.every((a) =>
+    a.checks.filter((c) => c.id === "robots" || c.id === "cdn").every((c) => c.status === "pass"),
+  );
   const missingRobots = audits.every((a) => a.robots.state === "missing");
   const robotsLine = open
     ? `Every AI crawler checked may fetch all of them${missingRobots ? " (there is no robots.txt at the root, which allows everything)" : ""}, and no server rule treats a crawler's user agent differently from a browser.`
-    : `${audits.filter((a) => !a.checks.filter((c) => c.id === "robots" || c.id === "cdn").every((c) => c.status === "pass")).map((a) => a.label).join(", ")} block at least one AI crawler.`;
+    : `${audits
+        .filter(
+          (a) =>
+            !a.checks.filter((c) => c.id === "robots" || c.id === "cdn").every((c) => c.status === "pass"),
+        )
+        .map((a) => a.label)
+        .join(", ")} block at least one AI crawler.`;
   const matrix = audits
     .map(
-      (a) => `<tr><th scope="row"><a href="${esc(a.url)}">${esc(a.label)}</a></th>${cols
-        .map((col) => {
-          const c = a.checks.find((x) => x.id === col.id);
-          return `<td>${c ? status(c.status, c.summary) : ""}</td>`;
-        })
-        .join("")}</tr>`,
+      (a) =>
+        `<tr><th scope="row"><a href="${esc(a.url)}">${esc(a.label)}</a></th>${cols
+          .map((col) => {
+            const c = a.checks.find((x) => x.id === col.id);
+            return `<td>${c ? status(c.status, c.summary) : ""}</td>`;
+          })
+          .join("")}</tr>`,
     )
     .join("\n");
   const details = audits
     .map(
-      (a) => `<details class="site"><summary>${esc(a.label)} <span class="muted small">${esc(a.url)}</span></summary>
+      (
+        a,
+      ) => `<details class="site"><summary>${esc(a.label)} <span class="muted small">${esc(a.url)}</span></summary>
 <ul class="checks">${a.checks
         .map(
-          (c) => `<li>${status(c.status)}<div><strong>${esc(c.title)}</strong> <span class="label l-${c.label}">${c.label}</span>
+          (
+            c,
+          ) => `<li>${status(c.status)}<div><strong>${esc(c.title)}</strong> <span class="label l-${c.label}">${c.label}</span>
 <p>${esc(c.summary)}</p>${c.details.length ? `<details class="more"><summary>Details</summary><ul>${c.details.map((d) => `<li>${esc(d)}</li>`).join("")}</ul></details>` : ""}${c.source ? `<p class="small"><a href="${esc(c.source)}">Source</a></p>` : ""}</div></li>`,
         )
         .join("")}</ul>
 <div class="scroll"><table class="bots"><thead><tr><th scope="col">Crawler</th><th scope="col">For</th><th scope="col">robots.txt</th><th scope="col">Server, by user agent</th></tr></thead><tbody>${a.bots
         .map(
-          (b) => `<tr><th scope="row">${esc(b.token)} <span class="muted small">${esc(b.vendor)}</span></th><td>${esc(b.purpose)}</td><td>${status(b.allowed ? "pass" : "fail")} <span class="small muted">${esc(b.because)}</span></td><td>${b.probe ? `${status(b.probe.blocked ? "fail" : "pass")} <span class="small muted">${esc(b.probe.note)}</span>` : `<span class="small muted">robots.txt token only</span>`}</td></tr>`,
+          (b) =>
+            `<tr><th scope="row">${esc(b.token)} <span class="muted small">${esc(b.vendor)}</span></th><td>${esc(b.purpose)}</td><td>${status(b.allowed ? "pass" : "fail")} <span class="small muted">${esc(b.because)}</span></td><td>${b.probe ? `${status(b.probe.blocked ? "fail" : "pass")} <span class="small muted">${esc(b.probe.note)}</span>` : `<span class="small muted">robots.txt token only</span>`}</td></tr>`,
         )
         .join("")}</tbody></table></div></details>`,
     )
@@ -345,7 +370,13 @@ ${details}
 /** Unprompted mention rate per run, for the brands named most. Shown once there are two or more runs. */
 function trendSection(r: Replayed): string {
   if (r.runs.length < 2) return "";
-  const perRun = r.runs.map((run) => ({ run: run.meta, rows: rollup(r.study, r.answers.filter((a) => a.runId === run.meta.id)).brands }));
+  const perRun = r.runs.map((run) => ({
+    run: run.meta,
+    rows: rollup(
+      r.study,
+      r.answers.filter((a) => a.runId === run.meta.id),
+    ).brands,
+  }));
   const brands = r.rollup.brands
     .filter((b) => b.mentioned > 0)
     .sort((a, b) => b.unpromptedRate - a.unpromptedRate)
@@ -356,7 +387,10 @@ function trendSection(r: Replayed): string {
   const rows = brands
     .map((brand) => {
       const rates = perRun.map((p) => p.rows.find((x) => x.brand === brand)?.unpromptedRate ?? 0);
-      const pts = rates.map((v, i) => `${((i / (rates.length - 1)) * (w - 8) + 4).toFixed(1)},${(h - 4 - v * (h - 8)).toFixed(1)}`);
+      const pts = rates.map(
+        (v, i) =>
+          `${((i / (rates.length - 1)) * (w - 8) + 4).toFixed(1)},${(h - 4 - v * (h - 8)).toFixed(1)}`,
+      );
       const delta = rates[rates.length - 1]! - rates[0]!;
       return `<tr><th scope="row">${esc(brand)}</th><td><svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(`${brand}: ${rates.map(pct).join(", ")}`)}"><polyline points="${pts.join(" ")}" class="spark"/>${pts.map((p) => `<circle cx="${p.split(",")[0]}" cy="${p.split(",")[1]}" r="2.5" class="spark-dot"/>`).join("")}</svg></td>${rates.map((v) => `<td class="num">${pct(v)}</td>`).join("")}<td class="num">${delta >= 0 ? "+" : "−"}${Math.abs(Math.round(delta * 100))} pts</td></tr>`;
     })

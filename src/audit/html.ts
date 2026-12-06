@@ -20,12 +20,13 @@ export interface PageFacts {
   emptyShell: boolean;
 }
 
-const SKIP = new Set(["script", "style", "noscript", "template", "svg", "head", "iframe", "object", "canvas"]);
-const BLOCK = new Set([
-  "p", "div", "section", "article", "header", "footer", "main", "aside", "nav", "li", "ul", "ol", "h1", "h2", "h3",
-  "h4", "h5", "h6", "tr", "td", "th", "table", "br", "blockquote", "figcaption", "dt", "dd", "summary", "details",
-  "button", "label", "option",
-]);
+const SKIP = new Set("script style noscript template svg head iframe object canvas".split(" "));
+const BLOCK = new Set(
+  (
+    "p div section article header footer main aside nav li ul ol h1 h2 h3 h4 h5 h6 tr td th table br " +
+    "blockquote figcaption dt dd summary details button label option"
+  ).split(" "),
+);
 
 const attr = (el: Element, name: string) => el.attrs.find((a) => a.name === name)?.value;
 
@@ -93,7 +94,8 @@ export function pageFacts(html: string): PageFacts {
         break;
       }
       case "link":
-        if ((attr(el, "rel") ?? "").toLowerCase().split(/\s+/).includes("canonical")) canonical = attr(el, "href") ?? "";
+        if ((attr(el, "rel") ?? "").toLowerCase().split(/\s+/).includes("canonical"))
+          canonical = attr(el, "href") ?? "";
         break;
       case "script":
         if ((attr(el, "type") ?? "").toLowerCase() === "application/ld+json")

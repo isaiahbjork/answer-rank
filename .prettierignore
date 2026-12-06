@@ -5,3 +5,6 @@ _site/
 data/
 package-lock.json
 test/fixtures/
+src/site/signature.svg
+src/site/public/
+audits/

@@ -86,6 +86,7 @@ export async function postJson(
 
 export function requireKey(name: string, env: NodeJS.ProcessEnv = process.env): string {
   const key = env[name]?.trim();
-  if (!key) throw new EngineError(`${name} is not set. Put it in .env or the environment to use this engine.`);
+  if (!key)
+    throw new EngineError(`${name} is not set. Put it in .env or the environment to use this engine.`);
   return key;
 }

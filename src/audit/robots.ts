@@ -59,7 +59,10 @@ export function parseRobots(text: string): Robots {
 }
 
 /** The rules that apply to a product token: every group naming it, else every "*" group. */
-export function rulesFor(robots: Robots, token: string): { rules: RobotsRule[]; matchedAgent: string | null } {
+export function rulesFor(
+  robots: Robots,
+  token: string,
+): { rules: RobotsRule[]; matchedAgent: string | null } {
   const t = token.toLowerCase();
   const named = robots.groups.filter((g) => g.agents.includes(t));
   if (named.length) return { rules: named.flatMap((g) => g.rules), matchedAgent: token };
@@ -70,7 +73,9 @@ export function rulesFor(robots: Robots, token: string): { rules: RobotsRule[]; 
 
 function normalizePath(p: string): string {
   // Compare percent-encodings case-insensitively and encode what a browser would.
-  return p.replace(/%[0-9a-f]{2}/gi, (m) => m.toUpperCase()).replace(/[^\x21-\x7e]/g, (c) => encodeURIComponent(c));
+  return p
+    .replace(/%[0-9a-f]{2}/gi, (m) => m.toUpperCase())
+    .replace(/[^\x21-\x7e]/g, (c) => encodeURIComponent(c));
 }
 
 function patternRegex(pattern: string): RegExp {

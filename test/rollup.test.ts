@@ -21,7 +21,14 @@ function ans(promptId: string, sample: number, brands: string[], cited: string[]
     error: null,
     stopReason: "end_turn",
     ms: 1,
-    usage: { inputTokens: 1, outputTokens: 1, cacheReadTokens: 0, cacheWriteTokens: 0, searches: 1, costUsd: 0.05 },
+    usage: {
+      inputTokens: 1,
+      outputTokens: 1,
+      cacheReadTokens: 0,
+      cacheWriteTokens: 0,
+      searches: 1,
+      costUsd: 0.05,
+    },
     brands: brands.map((b, i) => ({
       brand: b,
       position: i + 1,

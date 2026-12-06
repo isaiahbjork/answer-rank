@@ -19,7 +19,11 @@ function mulberry32(seed: number) {
  * A 90% interval for a rate measured over prompts that each got several samples. Samples of one
  * prompt are not independent (they share the question), so the bootstrap resamples whole prompts.
  */
-export function clusterInterval(clusters: Array<{ k: number; n: number }>, resamples = 2000, seed = 7): [number, number] {
+export function clusterInterval(
+  clusters: Array<{ k: number; n: number }>,
+  resamples = 2000,
+  seed = 7,
+): [number, number] {
   const use = clusters.filter((c) => c.n > 0);
   if (use.length === 0) return [0, 0];
   const rand = mulberry32(seed);
@@ -175,17 +179,24 @@ export function rollup(study: Study, all: AnalyzedAnswer[]): Rollup {
         unpromptedRate: unprompted.length ? unpromptedHit.length / unprompted.length : 0,
         unpromptedInterval: clusterInterval(clusters),
         shareOfVoice: unpromptedTotal ? unpromptedHit.length / unpromptedTotal : 0,
-        avgPosition: mentioned.length ? mentioned.reduce((t, a) => t + named(a)!.position, 0) / mentioned.length : null,
-        firstRate: answers.length ? answers.filter((a) => a.brands[0]?.brand === b.name).length / answers.length : 0,
+        avgPosition: mentioned.length
+          ? mentioned.reduce((t, a) => t + named(a)!.position, 0) / mentioned.length
+          : null,
+        firstRate: answers.length
+          ? answers.filter((a) => a.brands[0]?.brand === b.name).length / answers.length
+          : 0,
         sentiment,
         ownSiteCited: owned.length
-          ? answers.filter((a) => a.citations.some((c) => owned.some((d) => domainMatches(c.domain, d)))).length
+          ? answers.filter((a) => a.citations.some((c) => owned.some((d) => domainMatches(c.domain, d))))
+              .length
           : 0,
       });
     }
 
     for (const p of study.prompts) {
-      const group = all.filter((a) => a.engine === engine && a.promptId === p.id).sort((x, y) => x.sample - y.sample);
+      const group = all
+        .filter((a) => a.engine === engine && a.promptId === p.id)
+        .sort((x, y) => x.sample - y.sample);
       if (group.length === 0) continue;
       const good = group.filter((a) => !a.error);
       const counts: Record<string, number> = {};
@@ -221,7 +232,10 @@ export function rollup(study: Study, all: AnalyzedAnswer[]): Rollup {
       });
     }
 
-    const byDomain = new Map<string, { cited: Set<string>; n: number; retrieved: Set<string>; prompts: Set<string> }>();
+    const byDomain = new Map<
+      string,
+      { cited: Set<string>; n: number; retrieved: Set<string>; prompts: Set<string> }
+    >();
     const entry = (d: string) => {
       let e = byDomain.get(d);
       if (!e) byDomain.set(d, (e = { cited: new Set(), n: 0, retrieved: new Set(), prompts: new Set() }));
@@ -262,7 +276,9 @@ export function rollup(study: Study, all: AnalyzedAnswer[]): Rollup {
           .sort((x, y) => y.rate - x.rate || x.brand.localeCompare(y.brand));
         if (leaders.length === 0) continue;
         const cited = tally(
-          answers.filter((a) => a.promptId === pr.promptId).flatMap((a) => [...new Set(a.citations.map((c) => c.domain))]),
+          answers
+            .filter((a) => a.promptId === pr.promptId)
+            .flatMap((a) => [...new Set(a.citations.map((c) => c.domain))]),
         );
         gaps.push({
           engine,
@@ -281,7 +297,12 @@ export function rollup(study: Study, all: AnalyzedAnswer[]): Rollup {
     }
   }
 
-  domains.sort((a, b) => b.citedAnswers - a.citedAnswers || b.retrievedAnswers - a.retrievedAnswers || a.domain.localeCompare(b.domain));
+  domains.sort(
+    (a, b) =>
+      b.citedAnswers - a.citedAnswers ||
+      b.retrievedAnswers - a.retrievedAnswers ||
+      a.domain.localeCompare(b.domain),
+  );
   const untrackedCounts = tally(ok.flatMap((a) => [...new Set(a.untracked)]));
   return {
     answers: all.length,
@@ -297,9 +318,11 @@ export function rollup(study: Study, all: AnalyzedAnswer[]): Rollup {
     untracked: Object.entries(untrackedCounts)
       .map(([name, answers]) => ({ name, answers }))
       .sort((a, b) => b.answers - a.answers || a.name.localeCompare(b.name)),
-    sentimentUnverified: ok.reduce((t, a) => t + a.brands.filter((b) => a.graded && !b.sentimentVerified).length, 0),
+    sentimentUnverified: ok.reduce(
+      (t, a) => t + a.brands.filter((b) => a.graded && !b.sentimentVerified).length,
+      0,
+    ),
   };
-
 }
 
 function tally(xs: string[]): Record<string, number> {

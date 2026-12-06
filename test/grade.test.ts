@@ -19,7 +19,11 @@ describe("sentiment grading", () => {
       {
         brands: [
           { name: "DF64", sentiment: "positive", quote: "Best overall: the DF64." },
-          { name: "Encore ESP", sentiment: "mixed", quote: "The Encore ESP is easier for beginners, but its static is annoying." },
+          {
+            name: "Encore ESP",
+            sentiment: "mixed",
+            quote: "The Encore ESP is easier for beginners, but its static is annoying.",
+          },
           { name: "Fellow", sentiment: "negative", quote: "Fellow grinders are overpriced." },
         ],
       },
@@ -72,7 +76,12 @@ describe("sentiment grading", () => {
         type: "message",
         model: "claude-haiku-5-5",
         stop_reason: "end_turn",
-        content: [{ type: "text", text: '{"brands":[{"name":"DF64","sentiment":"positive","quote":"Best overall: the DF64."}]}' }],
+        content: [
+          {
+            type: "text",
+            text: '{"brands":[{"name":"DF64","sentiment":"positive","quote":"Best overall: the DF64."}]}',
+          },
+        ],
         usage: { input_tokens: 1000, output_tokens: 100 },
       }),
     );

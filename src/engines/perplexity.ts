@@ -12,7 +12,9 @@ export function perplexityRequest(settings: EngineSettings, prompt: Prompt) {
   return {
     model: settings.model,
     messages: [{ role: "user", content: prompt.text }],
-    ...(prompt.location ? { web_search_options: { user_location: { country: prompt.location.country } } } : {}),
+    ...(prompt.location
+      ? { web_search_options: { user_location: { country: prompt.location.country } } }
+      : {}),
     ...(settings.max_tokens ? { max_tokens: settings.max_tokens } : {}),
   };
 }
@@ -59,17 +61,28 @@ export function parsePerplexity(exchanges: Exchange[]): Answer {
     throw new EngineError("recorded Perplexity exchange has no message content");
   const text = choice.message.content;
   const urls = r.citations ?? r.search_results?.flatMap((s) => (s.url ? [s.url] : [])) ?? [];
-  const titleOf = new Map((r.search_results ?? []).flatMap((s) => (s.url && s.title ? [[s.url, s.title] as const] : [])));
-  const sources: Source[] = [...new Set([...urls, ...(r.search_results ?? []).flatMap((s) => (s.url ? [s.url] : []))])].map(
-    (url) => ({ url, ...(titleOf.get(url) ? { title: titleOf.get(url)! } : {}), domain: registrableDomain(url) }),
+  const titleOf = new Map(
+    (r.search_results ?? []).flatMap((s) => (s.url && s.title ? [[s.url, s.title] as const] : [])),
   );
+  const sources: Source[] = [
+    ...new Set([...urls, ...(r.search_results ?? []).flatMap((s) => (s.url ? [s.url] : []))]),
+  ].map((url) => ({
+    url,
+    ...(titleOf.get(url) ? { title: titleOf.get(url)! } : {}),
+    domain: registrableDomain(url),
+  }));
   const citations: Citation[] = [];
   for (const m of text.matchAll(/\[(\d{1,3})\]/g)) {
     const url = urls[Number(m[1]) - 1];
     if (!url) continue;
     // The cited text is the sentence the marker closes (markers can stack: "quieter [1][2]").
     const before = text.slice(0, m.index).replace(/(\s*\[\d{1,3}\])+\s*$/, "");
-    const stops = [before.lastIndexOf(". "), before.lastIndexOf("? "), before.lastIndexOf("! "), before.lastIndexOf("\n")];
+    const stops = [
+      before.lastIndexOf(". "),
+      before.lastIndexOf("? "),
+      before.lastIndexOf("! "),
+      before.lastIndexOf("\n"),
+    ];
     const start = Math.max(...stops.map((i) => (i < 0 ? 0 : i + 1)));
     citations.push({
       url,

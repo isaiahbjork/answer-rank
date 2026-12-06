@@ -30,15 +30,15 @@ describe("brand matching", () => {
 
   it("keeps ordinary words out when the alias is case-sensitive", () => {
     expect(m.brandsIn("A fellow coffee lover gave sage advice about a niche hobby.")).toEqual([]);
-    expect(m.brandsIn("Sage sells it in the UK; Fellow makes the Ode; the Niche Zero is discontinued.")).toEqual([
-      "Breville",
-      "Fellow",
-      "Niche",
-    ]);
+    expect(
+      m.brandsIn("Sage sells it in the UK; Fellow makes the Ode; the Niche Zero is discontinued."),
+    ).toEqual(["Breville", "Fellow", "Niche"]);
   });
 
   it("matches on word boundaries only", () => {
-    expect(m.brandsIn("The DF64V is new; the DF640 doesn't exist; Opuses are not a thing.")).toEqual(["Turin"]);
+    expect(m.brandsIn("The DF64V is new; the DF640 doesn't exist; Opuses are not a thing.")).toEqual([
+      "Turin",
+    ]);
     expect(m.find("The DF64V is new")[0]!.matched).toBe("DF64V");
   });
 
@@ -50,7 +50,9 @@ describe("brand matching", () => {
   });
 
   it("does not count brand names inside links", () => {
-    expect(m.brandsIn("See [this review](https://www.baratza.com/encore-esp) or https://sage.com/df64")).toEqual([]);
+    expect(
+      m.brandsIn("See [this review](https://www.baratza.com/encore-esp) or https://sage.com/df64"),
+    ).toEqual([]);
   });
 
   it("counts overlapping aliases of one brand once", () => {

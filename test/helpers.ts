@@ -6,7 +6,12 @@ import type { Exchange } from "../src/engines/types.ts";
 export const fixture = (name: string): unknown =>
   JSON.parse(readFileSync(join(import.meta.dirname, "fixtures", name), "utf8"));
 
-export const exchange = (response: unknown, request: unknown = {}): Exchange => ({ request, response, status: 200, ms: 1 });
+export const exchange = (response: unknown, request: unknown = {}): Exchange => ({
+  request,
+  response,
+  status: 200,
+  ms: 1,
+});
 
 export function smallStudy(over: Partial<Record<string, unknown>> = {}): Study {
   return parseStudy({

@@ -29,24 +29,35 @@ export interface JsonLdResult {
   skipped: number;
 }
 
-const TEXT_KEYS = new Set([
-  "name", "headline", "alternateName", "description", "streetAddress", "addressLocality", "postalCode",
-  "text", "servesCuisine", "jobTitle", "award", "slogan", "brand", "author", "category", "model",
-]);
-const NUMBER_KEYS = new Set(["ratingValue", "reviewCount", "ratingCount", "price", "lowPrice", "highPrice", "bestRating"]);
-const SKIP_KEYS = new Set([
-  "@context", "@id", "url", "image", "logo", "sameAs", "addressCountry", "addressRegion", "priceRange",
-  "priceCurrency", "acceptsReservations", "availability", "itemCondition", "dateModified", "datePublished",
-  "inLanguage", "contentUrl", "thumbnailUrl", "embedUrl", "hasMap", "geo", "latitude", "longitude", "dayOfWeek",
-  "worstRating", "isAccessibleForFree", "mainEntityOfPage", "potentialAction", "target",
-]);
+const TEXT_KEYS = new Set(
+  (
+    "name headline alternateName description streetAddress addressLocality postalCode text " +
+    "servesCuisine jobTitle award slogan brand author category model"
+  ).split(" "),
+);
+const NUMBER_KEYS = new Set(
+  "ratingValue reviewCount ratingCount price lowPrice highPrice bestRating".split(" "),
+);
+const SKIP_KEYS = new Set(
+  (
+    "@context @id url image logo sameAs addressCountry addressRegion priceRange priceCurrency " +
+    "acceptsReservations availability itemCondition dateModified datePublished inLanguage contentUrl " +
+    "thumbnailUrl embedUrl hasMap geo latitude longitude dayOfWeek worstRating isAccessibleForFree " +
+    "mainEntityOfPage potentialAction target"
+  ).split(" "),
+);
 
 function typeName(node: Record<string, unknown>): string {
   const t = node["@type"];
   return Array.isArray(t) ? String(t[0]) : typeof t === "string" ? t : "Thing";
 }
 
-export function extractClaims(blocks: string[]): { claims: Claim[]; types: string[]; errors: string[]; skipped: number } {
+export function extractClaims(blocks: string[]): {
+  claims: Claim[];
+  types: string[];
+  errors: string[];
+  skipped: number;
+} {
   const claims: Claim[] = [];
   const types = new Set<string>();
   const errors: string[] = [];
@@ -79,8 +90,10 @@ export function extractClaims(blocks: string[]): { claims: Claim[]; types: strin
     }
     if (key === "telephone" || key === "faxNumber") claims.push({ path, value: s, kind: "phone" });
     else if (NUMBER_KEYS.has(key)) claims.push({ path, value: s, kind: "number" });
-    else if (key === "openingHours" || key === "opens" || key === "closes") claims.push({ path, value: s, kind: "time" });
-    else if (key === "foundingDate" || key === "copyrightYear") claims.push({ path, value: s.slice(0, 4), kind: "year" });
+    else if (key === "openingHours" || key === "opens" || key === "closes")
+      claims.push({ path, value: s, kind: "time" });
+    else if (key === "foundingDate" || key === "copyrightYear")
+      claims.push({ path, value: s.slice(0, 4), kind: "year" });
     else if (TEXT_KEYS.has(key)) claims.push({ path, value: s, kind: "text" });
     else skipped++;
   }
@@ -116,7 +129,12 @@ function timeForms(hhmm: string): string[] {
     min = m[2]!;
   const h12 = h % 12 === 0 ? 12 : h % 12;
   const ampm = h < 12 ? "am" : "pm";
-  const forms = [`${h}:${min}`, `${String(h).padStart(2, "0")}:${min}`, `${h12}:${min} ${ampm}`, `${h12}:${min}${ampm}`];
+  const forms = [
+    `${h}:${min}`,
+    `${String(h).padStart(2, "0")}:${min}`,
+    `${h12}:${min} ${ampm}`,
+    `${h12}:${min}${ampm}`,
+  ];
   if (min === "00") forms.push(`${h12}${ampm}`, `${h12} ${ampm}`, `${h12} ${ampm[0]}.m.`, `${h12}${ampm[0]}`);
   if (h === 12 && min === "00") forms.push("noon");
   return forms;
@@ -134,7 +152,9 @@ export function checkClaim(claim: Claim, visibleText: string): ClaimResult {
     case "number": {
       const n = Number(claim.value);
       const forms = Number.isFinite(n) ? [claim.value, n.toLocaleString("en-US"), String(n)] : [claim.value];
-      const found = forms.some((f) => new RegExp(`(^|[^\\d.,])${f.replace(/[.,]/g, "\\$&")}(?![\\d]|[.,]\\d)`).test(text));
+      const found = forms.some((f) =>
+        new RegExp(`(^|[^\\d.,])${f.replace(/[.,]/g, "\\$&")}(?![\\d]|[.,]\\d)`).test(text),
+      );
       return { ...claim, found, how: `the number ${claim.value}` };
     }
     case "year": {
@@ -146,7 +166,11 @@ export function checkClaim(claim: Claim, visibleText: string): ClaimResult {
       if (times.length === 0) return { ...claim, found: false, how: "a time" };
       const compact = text.replace(/\s+/g, " ");
       const missing = times.filter((t) => !timeForms(t).some((f) => compact.includes(f)));
-      return { ...claim, found: missing.length === 0, how: missing.length ? `times ${missing.join(", ")}` : `times ${times.join(", ")}` };
+      return {
+        ...claim,
+        found: missing.length === 0,
+        how: missing.length ? `times ${missing.join(", ")}` : `times ${times.join(", ")}`,
+      };
     }
     case "text": {
       const want = plain(claim.value);
@@ -154,7 +178,10 @@ export function checkClaim(claim: Claim, visibleText: string): ClaimResult {
       if (!want) return { ...claim, found: true, how: "empty" };
       if (have.includes(want)) return { ...claim, found: true, how: "exact text" };
       // "Minneapolis, MN": a place written with its region code. Each part of three letters or more must appear.
-      const parts = claim.value.split(/,\s*/).map(plain).filter((p) => p.length >= 3);
+      const parts = claim.value
+        .split(/,\s*/)
+        .map(plain)
+        .filter((p) => p.length >= 3);
       if (claim.value.includes(",") && parts.length && claim.value.length < 60) {
         const all = parts.every((p) => have.includes(p));
         return { ...claim, found: all, how: `each part (${parts.join(" / ")})` };
@@ -173,5 +200,11 @@ export function checkClaim(claim: Claim, visibleText: string): ClaimResult {
 
 export function checkJsonLd(blocks: string[], visibleText: string): JsonLdResult {
   const { claims, types, errors, skipped } = extractClaims(blocks);
-  return { blocks: blocks.length, types, errors, claims: claims.map((c) => checkClaim(c, visibleText)), skipped };
+  return {
+    blocks: blocks.length,
+    types,
+    errors,
+    claims: claims.map((c) => checkClaim(c, visibleText)),
+    skipped,
+  };
 }

@@ -72,7 +72,8 @@ export function writeDatabase(file: string, study: Study, runs: RunMeta[], answe
         });
       const prompt = db.prepare("INSERT INTO prompts VALUES (?, ?, ?, ?, ?)");
       for (const p of study.prompts) prompt.run(study.id, p.id, p.kind, p.text, p.location?.country ?? null);
-      const ans = db.prepare(`INSERT INTO answers VALUES (@id, @run_id, @engine, @model, @prompt_id, @prompt_kind, @sample,
+      const ans =
+        db.prepare(`INSERT INTO answers VALUES (@id, @run_id, @engine, @model, @prompt_id, @prompt_kind, @sample,
         @started_at, @text, @error, @stop_reason, @ms, @input_tokens, @output_tokens, @cache_read_tokens,
         @cache_write_tokens, @searches, @cost_usd, @graded, @grade_cost_usd)`);
       const men = db.prepare("INSERT INTO mentions VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
@@ -115,7 +116,9 @@ export function writeDatabase(file: string, study: Study, runs: RunMeta[], answe
             b.sentimentVerified ? 1 : 0,
             b.quote,
           );
-        a.citations.forEach((c, i) => cit.run(a.id, i, c.url, c.domain, c.title ?? null, c.citedText ?? null));
+        a.citations.forEach((c, i) =>
+          cit.run(a.id, i, c.url, c.domain, c.title ?? null, c.citedText ?? null),
+        );
         a.sources.forEach((s, i) => src.run(a.id, i, s.url, s.domain, s.title ?? null));
         a.searches.forEach((q, i) => sq.run(a.id, i, q));
         for (const n of a.untracked) un.run(a.id, n);

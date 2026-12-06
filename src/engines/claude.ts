@@ -35,7 +35,10 @@ export function webSearchTool(settings: EngineSettings, prompt: Prompt): Anthrop
  * The question goes in exactly as a person would type it: no system prompt, default sampling,
  * default thinking and effort. What is measured is what the API answers by default.
  */
-export function claudeRequest(settings: EngineSettings, prompt: Prompt): Anthropic.MessageCreateParamsNonStreaming {
+export function claudeRequest(
+  settings: EngineSettings,
+  prompt: Prompt,
+): Anthropic.MessageCreateParamsNonStreaming {
   return {
     model: settings.model,
     max_tokens: settings.max_tokens ?? 16_000,
@@ -74,8 +77,16 @@ export function claudeEngine(settings: EngineSettings, opts: { client?: Anthropi
           response = await client.messages.create(request);
         } catch (e) {
           if (e instanceof Anthropic.APIError) {
-            const hint = e.status === 401 ? " Check ANTHROPIC_API_KEY." : e.status === 404 ? " Check the model name." : "";
-            throw new EngineError(`Claude returned HTTP ${e.status ?? "error"}: ${e.message}.${hint}`, e.status);
+            const hint =
+              e.status === 401
+                ? " Check ANTHROPIC_API_KEY."
+                : e.status === 404
+                  ? " Check the model name."
+                  : "";
+            throw new EngineError(
+              `Claude returned HTTP ${e.status ?? "error"}: ${e.message}.${hint}`,
+              e.status,
+            );
           }
           throw e;
         }

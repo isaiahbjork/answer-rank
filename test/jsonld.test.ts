@@ -10,7 +10,12 @@ const markup = JSON.stringify({
       name: "Northpeak Roofing & Exteriors",
       telephone: "+1-612-555-0187",
       url: "https://example.com/",
-      address: { "@type": "PostalAddress", streetAddress: "2418 Snelling Ave N", addressLocality: "Roseville", addressRegion: "MN" },
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "2418 Snelling Ave N",
+        addressLocality: "Roseville",
+        addressRegion: "MN",
+      },
       areaServed: [{ "@type": "City", name: "St. Paul, MN" }],
       aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: 1240 },
       openingHours: ["Mo-Fr 07:00-18:00"],
@@ -22,7 +27,10 @@ const markup = JSON.stringify({
         {
           "@type": "Question",
           name: "Can you replace a roof in winter?",
-          acceptedAnswer: { "@type": "Answer", text: "Yes, down to about 20°F, and we only tear off what we can close up the same day." },
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes, down to about 20°F, and we only tear off what we can close up the same day.",
+          },
         },
       ],
     },
@@ -37,13 +45,36 @@ describe("JSON-LD against the visible text", () => {
   it("finds every claim a reader can check, in whatever format the page writes it", () => {
     const r = checkJsonLd([markup], page);
     expect(r.errors).toEqual([]);
-    expect(r.types).toEqual(["RoofingContractor", "PostalAddress", "City", "AggregateRating", "FAQPage", "Question", "Answer"]);
+    expect(r.types).toEqual([
+      "RoofingContractor",
+      "PostalAddress",
+      "City",
+      "AggregateRating",
+      "FAQPage",
+      "Question",
+      "Answer",
+    ]);
     expect(r.claims.filter((c) => !c.found)).toEqual([]);
-    expect(r.claims.map((c) => c.kind)).toEqual(["text", "phone", "text", "text", "text", "number", "number", "time", "year", "text", "text"]);
+    expect(r.claims.map((c) => c.kind)).toEqual([
+      "text",
+      "phone",
+      "text",
+      "text",
+      "text",
+      "number",
+      "number",
+      "time",
+      "year",
+      "text",
+      "text",
+    ]);
   });
 
   it("flags markup that says something the page doesn't", () => {
-    const r = checkJsonLd([markup], page.replace("1,240 reviews", "1,204 reviews").replace("(612) 555-0187", "(612) 555-0100"));
+    const r = checkJsonLd(
+      [markup],
+      page.replace("1,240 reviews", "1,204 reviews").replace("(612) 555-0187", "(612) 555-0100"),
+    );
     expect(r.claims.filter((c) => !c.found).map((c) => c.path)).toEqual([
       "RoofingContractor.telephone",
       "RoofingContractor.aggregateRating.AggregateRating.reviewCount",

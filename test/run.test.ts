@@ -41,7 +41,17 @@ describe("runner", () => {
       makeEngine: () => engine,
       now: () => new Date("2026-12-06T10:00:00Z"),
     });
-    expect(engine.asked).toEqual(["best", "quiet", "encore-vs-opus", "best", "quiet", "encore-vs-opus", "best", "quiet", "encore-vs-opus"]);
+    expect(engine.asked).toEqual([
+      "best",
+      "quiet",
+      "encore-vs-opus",
+      "best",
+      "quiet",
+      "encore-vs-opus",
+      "best",
+      "quiet",
+      "encore-vs-opus",
+    ]);
     expect(meta).toMatchObject({ id: "2026-12-06-1000z", status: "complete", answers: 9, errors: 0 });
     expect(meta.cost_usd).toBeCloseTo(9 * 0.039, 6);
     const [run] = loadRuns(out);

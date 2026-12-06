@@ -6,7 +6,9 @@ const pct = (x: number) => `${Math.round(x * 100)}%`;
 function table(rows: string[][], align: Array<"l" | "r">): string {
   const widths = rows[0]!.map((_, i) => Math.max(...rows.map((r) => r[i]!.length)));
   return rows
-    .map((r) => r.map((c, i) => (align[i] === "r" ? c.padStart(widths[i]!) : c.padEnd(widths[i]!))).join("  "))
+    .map((r) =>
+      r.map((c, i) => (align[i] === "r" ? c.padStart(widths[i]!) : c.padEnd(widths[i]!))).join("  "),
+    )
     .join("\n");
 }
 
@@ -14,16 +16,29 @@ function table(rows: string[][], align: Array<"l" | "r">): string {
 export function textReport(r: Replayed): string {
   const { rollup: ru, study, runs } = r;
   const out: string[] = [];
-  out.push(`${study.name}: ${ru.answers} answers from ${runs.length} run(s), ${ru.errors} errors, $${(ru.costUsd + ru.gradeCostUsd).toFixed(2)}`);
+  out.push(
+    `${study.name}: ${ru.answers} answers from ${runs.length} run(s), ${ru.errors} errors, $${(ru.costUsd + ru.gradeCostUsd).toFixed(2)}`,
+  );
   for (const engine of [...new Set(ru.brands.map((b) => b.engine))]) {
-    out.push("", `${ENGINE_LABEL[engine]}: share of voice (unprompted mentions; questions that name a brand don't count for it)`);
+    out.push(
+      "",
+      `${ENGINE_LABEL[engine]}: share of voice (unprompted mentions; questions that name a brand don't count for it)`,
+    );
     const rows = ru.brands
       .filter((b) => b.engine === engine && b.mentioned > 0)
       .sort((a, b) => b.shareOfVoice - a.shareOfVoice || b.mentioned - a.mentioned);
     out.push(
       table(
         [
-          ["brand", "share", "named when not asked", "90% interval", "avg position", "named first", "positive"],
+          [
+            "brand",
+            "share",
+            "named when not asked",
+            "90% interval",
+            "avg position",
+            "named first",
+            "positive",
+          ],
           ...rows.map((b) => [
             b.brand,
             pct(b.shareOfVoice),
@@ -61,13 +76,24 @@ export function textReport(r: Replayed): string {
           ...ru.domains
             .filter((d) => d.engine === engine)
             .slice(0, 15)
-            .map((d) => [d.domain + (d.ownedBy ? ` (${d.ownedBy})` : ""), String(d.citedAnswers), String(d.citations), String(d.retrievedAnswers)]),
+            .map((d) => [
+              d.domain + (d.ownedBy ? ` (${d.ownedBy})` : ""),
+              String(d.citedAnswers),
+              String(d.citations),
+              String(d.retrievedAnswers),
+            ]),
         ],
         ["l", "r", "r", "r"],
       ),
     );
   }
   if (ru.untracked.length)
-    out.push("", `Named but not tracked (add them to the study if they matter): ${ru.untracked.slice(0, 15).map((u) => `${u.name} (${u.answers})`).join(", ")}`);
+    out.push(
+      "",
+      `Named but not tracked (add them to the study if they matter): ${ru.untracked
+        .slice(0, 15)
+        .map((u) => `${u.name} (${u.answers})`)
+        .join(", ")}`,
+    );
   return out.join("\n");
 }

@@ -21,7 +21,9 @@ export async function chromeRenderer(): Promise<Renderer> {
     try {
       browser = await pw.chromium.launch({ headless: true });
     } catch (e) {
-      throw new Error(`--render could not start Chrome: install Google Chrome, or run "npx playwright-core install chromium". (${(e as Error).message.split("\n")[0]})`);
+      throw new Error(
+        `--render could not start Chrome: install Google Chrome, or run "npx playwright-core install chromium". (${(e as Error).message.split("\n")[0]})`,
+      );
     }
   }
   return {
