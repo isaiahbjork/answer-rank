@@ -4,8 +4,9 @@ import { postJson, requireKey, type Fetch } from "./http.ts";
 import { EngineError, type Answer, type Citation, type Engine, type Exchange, type Source } from "./types.ts";
 
 /**
- * Perplexity Sonar (chat completions). Bring your own key: written against Perplexity's documented
- * shapes and tested on fixtures built from those docs, not run live in this repo.
+ * Perplexity Sonar at POST /v1/sonar (Perplexity ended Sonar's Chat Completions support on 2026-09-27).
+ * Bring your own key: written against Perplexity's documented shapes and tested on fixtures built from
+ * those docs, not run live in this repo.
  * Answers mark sources as [1], [2]...; a marker n points at citations[n-1].
  */
 export function perplexityRequest(settings: EngineSettings, prompt: Prompt) {
@@ -38,7 +39,7 @@ export function perplexityEngine(
     async ask(prompt) {
       const key = requireKey("PERPLEXITY_API_KEY", opts.env);
       const ex = await postJson(
-        "https://api.perplexity.ai/chat/completions",
+        "https://api.perplexity.ai/v1/sonar",
         { authorization: `Bearer ${key}` },
         perplexityRequest(settings, prompt),
         { provider: "Perplexity", ...(opts.fetch ? { fetch: opts.fetch } : {}) },

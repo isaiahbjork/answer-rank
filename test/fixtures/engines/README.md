@@ -9,7 +9,7 @@ the tests. They check that each adapter reads what the docs say the API returns.
 - `gemini-google-search.json`: Gemini `generateContent` with Grounding with Google Search
   (`groundingMetadata.webSearchQueries`, `groundingChunks` with redirect URIs and domain titles,
   `groundingSupports` linking text segments to chunks).
-- `perplexity-sonar.json`: Perplexity Sonar chat completion (`citations`, `search_results`, `[n]` markers,
+- `perplexity-sonar.json`: Perplexity Sonar at `/v1/sonar` (`citations`, `search_results`, `[n]` markers,
   `usage.cost`).
 - `claude-web-search.json`: Claude Messages API with `web_search_20250305` (a `server_tool_use` block, a
   `web_search_tool_result` block, and text blocks carrying `web_search_result_location` citations).

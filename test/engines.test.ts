@@ -90,7 +90,7 @@ describe("OpenAI (Responses API, web_search) on a fixture built from the docs", 
   it("sends the documented request without the key in the body", async () => {
     const seen: Array<{ url: string; init: RequestInit }> = [];
     const engine = openaiEngine(
-      { model: "gpt-5" },
+      { model: "gpt-6.2-astra" },
       {
         fetch: fakeFetch(fixture("engines/openai-responses-web-search.json"), seen),
         env: { OPENAI_API_KEY: "sk-test" },
@@ -100,7 +100,7 @@ describe("OpenAI (Responses API, web_search) on a fixture built from the docs", 
     expect(seen[0]!.url).toBe("https://api.openai.com/v1/responses");
     expect((seen[0]!.init.headers as Record<string, string>).authorization).toBe("Bearer sk-test");
     expect(JSON.stringify(ex!.request)).not.toContain("sk-test");
-    expect(openaiRequest({ model: "gpt-5" }, uk).tools[0]).toEqual({
+    expect(openaiRequest({ model: "gpt-6.2-astra" }, uk).tools[0]).toEqual({
       type: "web_search",
       user_location: { type: "approximate", country: "GB", city: "London" },
     });
@@ -123,7 +123,7 @@ describe("Gemini (Grounding with Google Search) on a fixture built from the docs
   it("puts the key in a header and sends the google_search tool", async () => {
     const seen: Array<{ url: string; init: RequestInit }> = [];
     const engine = geminiEngine(
-      { model: "gemini-2.5-flash" },
+      { model: "gemini-3.8-flash" },
       {
         fetch: fakeFetch(fixture("engines/gemini-google-search.json"), seen),
         env: { GEMINI_API_KEY: "g-test" },
@@ -131,7 +131,7 @@ describe("Gemini (Grounding with Google Search) on a fixture built from the docs
     );
     await engine.ask(plain);
     expect(seen[0]!.url).toBe(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
     );
     expect((seen[0]!.init.headers as Record<string, string>)["x-goog-api-key"]).toBe("g-test");
     expect(geminiRequest({ model: "m" }, plain).tools).toEqual([{ google_search: {} }]);
@@ -159,11 +159,16 @@ describe("Perplexity (Sonar) on a fixture built from the docs", () => {
   });
 
   it("resolves [n] markers to the citations list and keeps the reported cost", async () => {
+    const seen: Array<{ url: string; init: RequestInit }> = [];
     const engine = perplexityEngine(
       { model: "sonar" },
-      { fetch: fakeFetch(fixture("engines/perplexity-sonar.json")), env: { PERPLEXITY_API_KEY: "p-test" } },
+      {
+        fetch: fakeFetch(fixture("engines/perplexity-sonar.json"), seen),
+        env: { PERPLEXITY_API_KEY: "p-test" },
+      },
     );
     const a = parsePerplexity(await engine.ask(plain));
+    expect(seen[0]!.url).toBe("https://api.perplexity.ai/v1/sonar");
     expect(a.citations.map((c) => c.domain)).toEqual([
       "example.com.au",
       "example-reviews.com",

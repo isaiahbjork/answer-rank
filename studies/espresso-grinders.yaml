@@ -11,9 +11,9 @@ engines:
     max_searches: 5
   # Bring your own key for these. They are optional, and none of them was run for the published snapshot.
   openai:
-    model: gpt-5
+    model: gpt-6.2-astra
   gemini:
-    model: gemini-2.5-flash
+    model: gemini-3.8-flash
   perplexity:
     model: sonar
 

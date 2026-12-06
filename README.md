@@ -127,7 +127,7 @@ The vendors' own docs disagree about user-triggered fetches: OpenAI says robots.
 | Claude     | Messages API with the web search tool                     | Yes: `claude-sonnet-5-5`, 60 answers               |
 | ChatGPT    | OpenAI Responses API, `web_search` tool, sources included | No: adapter tested on fixtures built from the docs |
 | Gemini     | `generateContent` with `google_search` grounding          | No: adapter tested on fixtures built from the docs |
-| Perplexity | Sonar chat completions with `web_search_options`          | No: adapter tested on fixtures built from the docs |
+| Perplexity | Sonar (`/v1/sonar`) with `web_search_options`             | No: adapter tested on fixtures built from the docs |
 
 Each adapter reads what that API exposes. Gemini's grounding chunks link through redirect URLs and name the site in their title, so the domain comes from the title; Perplexity marks sources as `[n]` against a citations list and reports its own cost; OpenAI annotates the cited span of the text. Gemini's search tool takes no location, so a local question there has to say where in its words. Models are set per study, and only Claude is priced in code; the others report tokens, and Perplexity's own cost when it returns one.
 
