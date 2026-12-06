@@ -1,9 +1,12 @@
+import { readFileSync } from "node:fs";
 import Anthropic from "@anthropic-ai/sdk";
 import { describe, expect, it } from "vitest";
 import type { Prompt } from "../src/config.ts";
 import { claudeEngine, claudeRequest, parseClaude } from "../src/engines/claude.ts";
 import { geminiEngine, geminiRequest, parseGemini } from "../src/engines/gemini.ts";
 import { postJson } from "../src/engines/http.ts";
+import { unfinished } from "../src/engines/index.ts";
+import type { Answer, Exchange } from "../src/engines/types.ts";
 import { openaiEngine, openaiRequest, parseOpenAI } from "../src/engines/openai.ts";
 import { parsePerplexity, perplexityEngine, perplexityRequest } from "../src/engines/perplexity.ts";
 import { exchange, fixture } from "./helpers.ts";
@@ -221,5 +224,33 @@ describe("HTTP errors", () => {
     await expect(perplexityEngine({ model: "sonar" }, { env: {} }).ask(plain)).rejects.toThrow(
       "PERPLEXITY_API_KEY is not set",
     );
+  });
+});
+
+describe("Claude's two search tools, recorded", () => {
+  const read = (f: string) =>
+    JSON.parse(readFileSync(`recordings/search-tool-comparison/${f}`, "utf8")) as Exchange[];
+
+  it("the dynamic-filtering tool's answer cites nothing; the basic tool's cites its sources", () => {
+    const dynamic = parseClaude(read("dynamic-web_search_20260209.json"));
+    const basic = parseClaude(read("basic-web_search_20250305.json"));
+    expect(dynamic.text.length).toBeGreaterThan(500);
+    expect(dynamic.citations).toHaveLength(0);
+    expect(basic.citations).toHaveLength(10);
+  });
+});
+
+describe("answers that didn't finish", () => {
+  const answer = (text: string, stopReason: string | null) => ({ text, stopReason }) as Answer;
+
+  it("are not scored as answers that named nobody", () => {
+    expect(unfinished("claude", answer("Partial list: the DF64", "max_tokens"))).toMatch(/max_tokens/);
+    expect(unfinished("claude", answer("", "refusal"))).toMatch(/refusal/);
+    expect(unfinished("gemini", answer("text", "SAFETY"))).toMatch(/SAFETY/);
+    expect(unfinished("openai", answer("text", "incomplete"))).toMatch(/incomplete/);
+    expect(unfinished("perplexity", answer("text", "length"))).toMatch(/length/);
+    expect(unfinished("gemini", answer("", "STOP"))).toBe("the answer has no text");
+    expect(unfinished("claude", answer("The DF64.", "end_turn"))).toBeNull();
+    expect(unfinished("openai", answer("The DF64.", "completed"))).toBeNull();
   });
 });
