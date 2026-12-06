@@ -88,8 +88,11 @@ async function main(argv: string[]): Promise<number> {
       ...(values.samples ? { samples: Number(values.samples) } : {}),
       ...(values.prompts ? { prompts: values.prompts.split(",") } : {}),
     });
-    if (values.grade)
-      await gradeRun(join(outRoot, meta.id), study, { maxUsd: Math.max(0.5, maxUsd - meta.cost_usd), log });
+    if (values.grade) {
+      const left = maxUsd - meta.cost_usd;
+      if (left > 0) await gradeRun(join(outRoot, meta.id), study, { maxUsd: left, log });
+      else log(`not grading: the run used the whole $${maxUsd} cap (grade it later with answer-rank grade)`);
+    }
     console.log(textReport(replay(study, outRoot)));
     return meta.errors ? 1 : 0;
   }

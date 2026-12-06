@@ -31,6 +31,8 @@ export function webSearchTool(settings: EngineSettings, prompt: Prompt): Anthrop
     : { type: "web_search_20250305", ...common };
 }
 
+const DEFAULT_MAX_TOKENS = 16_000;
+
 /**
  * The question goes in exactly as a person would type it: no system prompt, default sampling,
  * default thinking and effort. What is measured is what the API answers by default.
@@ -41,22 +43,29 @@ export function claudeRequest(
 ): Anthropic.MessageCreateParamsNonStreaming {
   return {
     model: settings.model,
-    max_tokens: settings.max_tokens ?? 16_000,
+    max_tokens: settings.max_tokens ?? DEFAULT_MAX_TOKENS,
     messages: [{ role: "user", content: prompt.text }],
     tools: [webSearchTool(settings, prompt)],
   };
 }
 
-const MAX_CONTINUATIONS = 3;
+const MAX_CONTINUATIONS = 2;
+/** Tokens one search adds to the context, at the high end of what the recorded run saw. */
+const TOKENS_PER_SEARCH = 20_000;
 
 /**
- * A ceiling for one answer, used by the spending cap: every allowed search used, each adding about
- * 20K tokens of results to the context, plus 4K tokens of output. Recorded answers cost a quarter of it.
+ * The estimate the spending cap checks before an answer starts: on the first request and on every
+ * allowed continuation, every search used and the full max_tokens of output (thinking is billed as
+ * output). It is an estimate, not a guarantee: a search that returns unusually long pages costs more.
+ * The recorded run's answers averaged about a twentieth of it.
  */
 export function claudeWorstCaseUsd(settings: EngineSettings): number {
   const p = claudePrice(settings.model) ?? { input: 5, output: 25 };
   const searches = settings.max_searches ?? 5;
-  return ((searches * 20_000 + 5_000) * p.input + 4_000 * p.output) / 1e6 + searches * WEB_SEARCH_USD;
+  const output = settings.max_tokens ?? DEFAULT_MAX_TOKENS;
+  const turn =
+    ((searches * TOKENS_PER_SEARCH + 5_000) * p.input + output * p.output) / 1e6 + searches * WEB_SEARCH_USD;
+  return turn * (1 + MAX_CONTINUATIONS);
 }
 
 export function claudeEngine(settings: EngineSettings, opts: { client?: Anthropic } = {}): Engine {
@@ -83,10 +92,17 @@ export function claudeEngine(settings: EngineSettings, opts: { client?: Anthropi
                 : e.status === 404
                   ? " Check the model name."
                   : "";
-            throw new EngineError(
+            const err = new EngineError(
               `Claude returned HTTP ${e.status ?? "error"}: ${e.message}.${hint}`,
               e.status,
             );
+            err.exchanges = exchanges;
+            throw err;
+          }
+          if (exchanges.length) {
+            const err = new EngineError(`Claude: ${(e as Error).message}`);
+            err.exchanges = exchanges;
+            throw err;
           }
           throw e;
         }

@@ -50,7 +50,7 @@ export interface Engine {
   ask(prompt: Prompt): Promise<Exchange[]>;
   /** Pure: reduce recorded exchanges to an Answer. Replay calls this without a network. */
   parse(exchanges: Exchange[]): Answer;
-  /** A deliberately high per-answer cost, used to stop a run before it can pass its cap. */
+  /** A deliberately high estimate of one answer's cost, checked against the run's cap before it starts. */
   worstCaseUsd: number;
 }
 
@@ -58,9 +58,15 @@ export class EngineError extends Error {
   override name = "EngineError";
   readonly status: number | undefined;
   readonly retryable: boolean;
+  /** Requests that completed before the failure: they were billed, so the run still records them. */
+  exchanges: Exchange[] = [];
   constructor(message: string, status?: number, retryable = false) {
     super(message);
     this.status = status;
     this.retryable = retryable;
+  }
+  /** Bad key, no access, unknown model: every later request would fail the same way. */
+  get fatal(): boolean {
+    return this.status === 401 || this.status === 403 || this.status === 404;
   }
 }

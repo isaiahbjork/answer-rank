@@ -36,7 +36,7 @@ export interface RunMeta {
   finished_at: string | null;
   engines: Partial<Record<EngineId, string>>;
   samples: number;
-  status: "complete" | "stopped_at_cap" | "running";
+  status: "complete" | "stopped_at_cap" | "stopped_on_error" | "running";
   answers: number;
   errors: number;
   cost_usd: number;
@@ -60,6 +60,7 @@ export function runDir(studyDir: string, runId: string): string {
 }
 
 export function startRun(dir: string, meta: RunMeta, studyYaml: string): void {
+  if (existsSync(dir)) throw new Error(`${dir} already exists: a run with this id was recorded already`);
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "study.yaml"), studyYaml);
   writeMeta(dir, meta);
