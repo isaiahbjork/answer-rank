@@ -1,4 +1,4 @@
-import { EngineError, type Exchange } from "./types.ts";
+import { EngineError, isAccountProblem, type Exchange } from "./types.ts";
 
 export type Fetch = typeof fetch;
 
@@ -64,12 +64,12 @@ export async function postJson(
       json = { non_json_body: text.slice(0, 500) };
     }
     if (res.ok) return { request: body, response: json, status: res.status, ms: Date.now() - started };
-    if (RETRYABLE.has(res.status) && attempt < retries) {
+    const said = providerMessage(json);
+    if (RETRYABLE.has(res.status) && attempt < retries && !isAccountProblem(said ?? "")) {
       const after = Number(res.headers.get("retry-after"));
       await sleep(Number.isFinite(after) && after > 0 ? Math.min(after, 60) * 1000 : 2 ** attempt * 1000);
       continue;
     }
-    const said = providerMessage(json);
     const hint =
       res.status === 401 || res.status === 403
         ? " Check the API key for this engine."
@@ -87,6 +87,11 @@ export async function postJson(
 export function requireKey(name: string, env: NodeJS.ProcessEnv = process.env): string {
   const key = env[name]?.trim();
   if (!key)
-    throw new EngineError(`${name} is not set. Put it in .env or the environment to use this engine.`);
+    throw new EngineError(
+      `${name} is not set. Put it in .env or the environment to use this engine.`,
+      undefined,
+      false,
+      true,
+    );
   return key;
 }

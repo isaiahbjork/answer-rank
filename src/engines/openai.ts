@@ -42,6 +42,9 @@ export function openaiEngine(
     id: "openai",
     model: settings.model,
     worstCaseUsd: 0.4,
+    ready() {
+      requireKey("OPENAI_API_KEY", opts.env);
+    },
     async ask(prompt) {
       const key = requireKey("OPENAI_API_KEY", opts.env);
       const ex = await postJson(

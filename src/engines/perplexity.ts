@@ -36,6 +36,9 @@ export function perplexityEngine(
     id: "perplexity",
     model: settings.model,
     worstCaseUsd: 0.4,
+    ready() {
+      requireKey("PERPLEXITY_API_KEY", opts.env);
+    },
     async ask(prompt) {
       const key = requireKey("PERPLEXITY_API_KEY", opts.env);
       const ex = await postJson(

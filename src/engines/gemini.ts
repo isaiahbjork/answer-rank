@@ -27,6 +27,9 @@ export function geminiEngine(
     id: "gemini",
     model: settings.model,
     worstCaseUsd: 0.4,
+    ready() {
+      requireKey("GEMINI_API_KEY", opts.env);
+    },
     async ask(prompt) {
       const key = requireKey("GEMINI_API_KEY", opts.env);
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(settings.model)}:generateContent`;

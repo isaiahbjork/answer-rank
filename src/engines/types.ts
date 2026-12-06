@@ -46,6 +46,8 @@ export interface Exchange {
 export interface Engine {
   id: EngineId;
   model: string;
+  /** Throws an EngineError if the engine can't run at all (its key isn't set). Checked before a run starts. */
+  ready?(): void;
   /** Ask one question once. Returns every exchange it took (a paused turn is continued). */
   ask(prompt: Prompt): Promise<Exchange[]>;
   /** Pure: reduce recorded exchanges to an Answer. Replay calls this without a network. */
@@ -54,19 +56,28 @@ export interface Engine {
   worstCaseUsd: number;
 }
 
+/** Provider messages that mean the account can't pay: out of credit or over quota. Retrying won't help. */
+export function isAccountProblem(message: string): boolean {
+  return /credit balance|insufficient_quota|exceeded your current quota|billing|payment required/i.test(
+    message,
+  );
+}
+
 export class EngineError extends Error {
   override name = "EngineError";
   readonly status: number | undefined;
   readonly retryable: boolean;
+  /**
+   * No key, a bad key, no access, an unknown model, no credit: every later request would fail the same
+   * way, so the run stops instead of recording the same error for every question.
+   */
+  readonly fatal: boolean;
   /** Requests that completed before the failure: they were billed, so the run still records them. */
   exchanges: Exchange[] = [];
-  constructor(message: string, status?: number, retryable = false) {
+  constructor(message: string, status?: number, retryable = false, fatal?: boolean) {
     super(message);
     this.status = status;
     this.retryable = retryable;
-  }
-  /** Bad key, no access, unknown model: every later request would fail the same way. */
-  get fatal(): boolean {
-    return this.status === 401 || this.status === 403 || this.status === 404;
+    this.fatal = fatal ?? ([401, 402, 403, 404].includes(status ?? 0) || isAccountProblem(message));
   }
 }

@@ -105,6 +105,9 @@ export async function runStudy(study: Study, studyYaml: string, opts: RunOptions
       })
     : study.prompts;
 
+  // A missing key fails here, before anything is recorded.
+  for (const engine of engines) engine.ready?.();
+
   const started = now();
   const meta: RunMeta = {
     id: runId(started),

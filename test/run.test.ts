@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -107,6 +107,20 @@ describe("runner", () => {
     await runStudy(smallStudy({ samples: 1 }), "", opts);
     await expect(runStudy(smallStudy({ samples: 1 }), "", opts)).rejects.toThrow("already exists");
     expect(loadRuns(out)[0]!.answers).toHaveLength(3);
+  });
+
+  it("records nothing when an engine's key isn't set", async () => {
+    const out = mkdtempSync(join(tmpdir(), "answer-rank-"));
+    const engine = {
+      ...stubEngine(),
+      ready() {
+        throw new EngineError("ANTHROPIC_API_KEY is not set.", undefined, false, true);
+      },
+    };
+    await expect(
+      runStudy(smallStudy(), "", { engines: ["claude"], maxUsd: 5, outRoot: out, makeEngine: () => engine }),
+    ).rejects.toThrow("ANTHROPIC_API_KEY is not set");
+    expect(readdirSync(out)).toEqual([]);
   });
 
   it("stops at the first answer when the key or model is wrong", async () => {

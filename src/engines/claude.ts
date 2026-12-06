@@ -74,10 +74,15 @@ export function claudeEngine(settings: EngineSettings, opts: { client?: Anthropi
     id: "claude",
     model: settings.model,
     worstCaseUsd: claudeWorstCaseUsd(settings),
+    ready() {
+      if (!client) requireKey("ANTHROPIC_API_KEY");
+    },
     async ask(prompt) {
       client ??= new Anthropic({ apiKey: requireKey("ANTHROPIC_API_KEY"), maxRetries: 4, timeout: 300_000 });
       const first = claudeRequest(settings, prompt);
       const exchanges: Exchange[] = [];
+      // The assistant turn so far: each continuation returns only its new blocks, so they are added up.
+      const turnSoFar: Anthropic.ContentBlockParam[] = [];
       let request = first;
       for (let turn = 0; ; turn++) {
         const started = Date.now();
@@ -109,9 +114,10 @@ export function claudeEngine(settings: EngineSettings, opts: { client?: Anthropi
         exchanges.push({ request, response, status: 200, ms: Date.now() - started });
         // A long server-side search loop can pause; sending the turn back resumes it.
         if (response.stop_reason !== "pause_turn" || turn >= MAX_CONTINUATIONS) break;
+        turnSoFar.push(...(response.content as Anthropic.ContentBlockParam[]));
         request = {
           ...first,
-          messages: [first.messages[0]!, { role: "assistant", content: response.content }],
+          messages: [first.messages[0]!, { role: "assistant", content: [...turnSoFar] }],
         };
       }
       return exchanges;

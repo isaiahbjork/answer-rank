@@ -6,7 +6,7 @@ import { claudeEngine, claudeRequest, parseClaude } from "../src/engines/claude.
 import { geminiEngine, geminiRequest, parseGemini } from "../src/engines/gemini.ts";
 import { postJson } from "../src/engines/http.ts";
 import { unfinished } from "../src/engines/index.ts";
-import type { Answer, Exchange } from "../src/engines/types.ts";
+import { EngineError, type Answer, type Exchange } from "../src/engines/types.ts";
 import { openaiEngine, openaiRequest, parseOpenAI } from "../src/engines/openai.ts";
 import { parsePerplexity, perplexityEngine, perplexityRequest } from "../src/engines/perplexity.ts";
 import { exchange, fixture } from "./helpers.ts";
@@ -19,7 +19,7 @@ const uk: Prompt = {
 };
 const plain: Prompt = { id: "p", kind: "discovery", text: "Best grinder?" };
 
-function fakeFetch(body: unknown, seen: Array<{ url: string; init: RequestInit }> = [], status = 200) {
+function stubFetch(body: unknown, seen: Array<{ url: string; init: RequestInit }> = [], status = 200) {
   return (async (url: string | URL | Request, init?: RequestInit) => {
     seen.push({ url: String(url), init: init ?? {} });
     return new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
@@ -87,6 +87,28 @@ describe("Claude (Messages API, web search)", () => {
     ]);
     expect(engine.parse(exchanges).usage.searches).toBe(2);
   });
+
+  it("sends back the whole assistant turn so far when a continuation pauses again", async () => {
+    const paused = { ...(fixture("engines/claude-web-search.json") as object), stop_reason: "pause_turn" };
+    const done = fixture("engines/claude-web-search.json");
+    const bodies: Array<{ messages: Array<{ content: unknown[] }> }> = [];
+    const client = new Anthropic({
+      apiKey: "test-key",
+      maxRetries: 0,
+      fetch: (async (_url: string | URL | Request, init?: RequestInit) => {
+        bodies.push(JSON.parse(String(init?.body)));
+        return new Response(JSON.stringify(bodies.length < 3 ? paused : done), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        });
+      }) as typeof fetch,
+    });
+    const exchanges = await claudeEngine({ model: "claude-sonnet-5-5" }, { client }).ask(plain);
+    expect(exchanges).toHaveLength(3);
+    const blocks = (paused as unknown as { content: unknown[] }).content.length;
+    expect(bodies[1]!.messages[1]!.content).toHaveLength(blocks);
+    expect(bodies[2]!.messages[1]!.content).toHaveLength(2 * blocks);
+  });
 });
 
 describe("OpenAI (Responses API, web_search) on a fixture built from the docs", () => {
@@ -95,7 +117,7 @@ describe("OpenAI (Responses API, web_search) on a fixture built from the docs", 
     const engine = openaiEngine(
       { model: "gpt-6.2-astra" },
       {
-        fetch: fakeFetch(fixture("engines/openai-responses-web-search.json"), seen),
+        fetch: stubFetch(fixture("engines/openai-responses-web-search.json"), seen),
         env: { OPENAI_API_KEY: "sk-test" },
       },
     );
@@ -128,7 +150,7 @@ describe("Gemini (Grounding with Google Search) on a fixture built from the docs
     const engine = geminiEngine(
       { model: "gemini-3.8-flash" },
       {
-        fetch: fakeFetch(fixture("engines/gemini-google-search.json"), seen),
+        fetch: stubFetch(fixture("engines/gemini-google-search.json"), seen),
         env: { GEMINI_API_KEY: "g-test" },
       },
     );
@@ -166,7 +188,7 @@ describe("Perplexity (Sonar) on a fixture built from the docs", () => {
     const engine = perplexityEngine(
       { model: "sonar" },
       {
-        fetch: fakeFetch(fixture("engines/perplexity-sonar.json"), seen),
+        fetch: stubFetch(fixture("engines/perplexity-sonar.json"), seen),
         env: { PERPLEXITY_API_KEY: "p-test" },
       },
     );
@@ -212,7 +234,7 @@ describe("HTTP errors", () => {
         {},
         {
           provider: "OpenAI",
-          fetch: fakeFetch({ error: { message: "Incorrect API key provided" } }, [], 401),
+          fetch: stubFetch({ error: { message: "Incorrect API key provided" } }, [], 401),
         },
       ),
     ).rejects.toThrow(
@@ -220,10 +242,46 @@ describe("HTTP errors", () => {
     );
   });
 
-  it("fails before any request when the key is missing", async () => {
+  it("fails before any request when the key is missing, and the run treats that as fatal", async () => {
     await expect(perplexityEngine({ model: "sonar" }, { env: {} }).ask(plain)).rejects.toThrow(
       "PERPLEXITY_API_KEY is not set",
     );
+    const missing = (() => {
+      try {
+        perplexityEngine({ model: "sonar" }, { env: {} }).ready!();
+      } catch (e) {
+        return e as EngineError;
+      }
+    })();
+    expect(missing?.fatal).toBe(true);
+    expect(() =>
+      perplexityEngine({ model: "sonar" }, { env: { PERPLEXITY_API_KEY: "p" } }).ready!(),
+    ).not.toThrow();
+  });
+
+  it("doesn't retry an account that is out of credit or quota, and stops the run on it", async () => {
+    let calls = 0;
+    const err = await postJson(
+      "https://api.example.com",
+      {},
+      {},
+      {
+        provider: "OpenAI",
+        sleep: async () => {},
+        fetch: (async () => {
+          calls++;
+          return new Response(JSON.stringify({ error: { message: "You exceeded your current quota." } }), {
+            status: 429,
+          });
+        }) as unknown as typeof fetch,
+      },
+    ).catch((e: EngineError) => e);
+    expect(calls).toBe(1);
+    expect(err).toMatchObject({ fatal: true, status: 429 });
+    expect(new EngineError("Claude returned HTTP 400: Your credit balance is too low.", 400).fatal).toBe(
+      true,
+    );
+    expect(new EngineError("Claude returned HTTP 529: Overloaded.", 529, true).fatal).toBe(false);
   });
 });
 

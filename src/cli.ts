@@ -77,7 +77,7 @@ async function main(argv: string[]): Promise<number> {
     if (!file)
       throw new ConfigError("run needs a study file: answer-rank run studies/espresso-grinders.yaml");
     const study = loadStudy(file);
-    const maxUsd = money(values["max-usd"], Number(cap ?? 5));
+    const maxUsd = money(values["max-usd"], Number(cap ?? 6));
     const engines = engineList(values.engines, Object.keys(study.engines) as EngineId[]);
     const outRoot = values.out ?? join("recordings", study.id);
     const meta = await runStudy(study, readFileSync(file, "utf8"), {
