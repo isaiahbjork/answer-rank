@@ -41,11 +41,11 @@ CREATE TABLE untracked (answer_id TEXT NOT NULL REFERENCES answers(id), name TEX
 -- The dashboard's share of voice, in SQL: only answers to questions that don't name the brand count.
 CREATE VIEW share_of_voice AS
   SELECT a.engine, m.brand,
-         sum(m.in_prompt = 0) AS unprompted_answers,
+         sum(m.in_prompt = 0) AS named_when_not_asked,
          round(1.0 * sum(m.in_prompt = 0) / sum(sum(m.in_prompt = 0)) OVER (PARTITION BY a.engine), 4)
            AS share_of_voice,
          round(avg(m.unprompted_position), 2) AS avg_position,
-         count(*) AS all_answers
+         count(*) AS named_in_any_answer
   FROM mentions m JOIN answers a ON a.id = m.answer_id
   GROUP BY a.engine, m.brand;
 `;

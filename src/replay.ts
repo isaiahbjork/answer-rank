@@ -39,3 +39,25 @@ export function replay(study: Study, recordingsDir: string, dbFile?: string): Re
     );
   return { study, runs, answers, rollup: rollup(study, answers) };
 }
+
+/** Only the runs with at least one scored answer: a run that recorded nothing but errors measured nothing. */
+export function usableRuns(r: Replayed): Replayed {
+  const scored = new Set(r.answers.filter((a) => !a.error).map((a) => a.runId));
+  if (r.runs.every((run) => scored.has(run.meta.id))) return r;
+  const runs = r.runs.filter((run) => scored.has(run.meta.id));
+  const answers = r.answers.filter((a) => scored.has(a.runId));
+  return { ...r, runs, answers, rollup: rollup(r.study, answers) };
+}
+
+/**
+ * The newest run with a scored answer, on its own. The report and the dashboard describe this run;
+ * older runs feed only the trend, so week four's numbers are week four's, not a four-week average.
+ */
+export function latestRun(r: Replayed): Replayed {
+  const u = usableRuns(r);
+  const last = u.runs[u.runs.length - 1];
+  if (!last) throw new Error("no recorded run has a scored answer (every answer is an error)");
+  if (u.runs.length === 1) return u;
+  const answers = u.answers.filter((a) => a.runId === last.meta.id);
+  return { ...u, runs: [last], answers, rollup: rollup(u.study, answers) };
+}

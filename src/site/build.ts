@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import type { SiteAudit } from "../audit/audit.ts";
 import { loadSitesFile, loadStudy } from "../config.ts";
-import { replay } from "../replay.ts";
+import { latestRun, replay } from "../replay.ts";
 import { renderPage } from "./page.ts";
 
 export interface BuildOptions {
@@ -26,6 +26,7 @@ export function buildSite(o: BuildOptions): { html: string; answers: number; aud
   const here = import.meta.dirname;
   const study = loadStudy(o.study);
   const replayed = replay(study, o.recordings ?? join("recordings", study.id));
+  const current = latestRun(replayed);
   const files = existsSync(o.audits)
     ? readdirSync(o.audits)
         .filter((f) => f.endsWith(".json"))
@@ -54,14 +55,23 @@ export function buildSite(o: BuildOptions): { html: string; answers: number; aud
   writeFileSync(join(o.out, "index.html"), html);
   writeFileSync(
     join(o.out, "data", "rollup.json"),
-    JSON.stringify({ study: study.id, runs: replayed.runs.map((r) => r.meta), ...replayed.rollup }, null, 2),
+    JSON.stringify(
+      {
+        study: study.id,
+        runs: replayed.runs.map((r) => r.meta),
+        latest: current.runs[0]!.meta.id,
+        ...current.rollup,
+      },
+      null,
+      2,
+    ),
   );
-  const last = replayed.runs[replayed.runs.length - 1]!.meta.started_at.slice(0, 10);
+  const last = current.runs[0]!.meta.started_at.slice(0, 10);
   writeFileSync(
     join(o.out, "sitemap.xml"),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${o.pagesUrl}</loc><lastmod>${last}</lastmod></url>\n</urlset>\n`,
   );
-  return { html, answers: replayed.answers.length, audits: audits.length };
+  return { html, answers: current.answers.length, audits: audits.length };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

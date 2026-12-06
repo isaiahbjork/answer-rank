@@ -1,4 +1,4 @@
-import { cpSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
@@ -45,7 +45,7 @@ describe("the dashboard", () => {
   it("states what the run is, and isn't", () => {
     const html = readFileSync(join(out, "index.html"), "utf8");
     expect(html).toContain("A recorded run: Claude only.");
-    expect(html).toContain("The ChatGPT (OpenAI API), Gemini and Perplexity adapters are built");
+    expect(html).toContain("The ChatGPT (OpenAI API), Gemini and Perplexity adapters are written against");
     expect(html).toContain("against client-style sites I built on GitHub Pages");
     expect(html).toContain("API answers can differ from what the consumer apps show");
     expect(html).toMatch(/<meta property="og:image" content="http:\/\/127\.0\.0\.1:\d+\/og\.png">/);
@@ -88,6 +88,54 @@ describe("the dashboard", () => {
     expect(html).toContain('id="trend"');
     expect(html).toContain("2026-12-13");
     expect(html).not.toContain("One run so far");
+    // Everything but the trend describes the latest run alone, not both weeks blended.
+    expect(html).toContain("<div><dt>Answers</dt><dd>60</dd></div>");
+    expect(html).toContain("the latest of 2 runs");
+    expect(html).toContain("Asked five times");
+    expect(html).toContain("All 60 answers, side by side");
+  });
+
+  it("leaves a run that recorded only errors out of the page and the trend", () => {
+    const rec = mkdtempSync(join(tmpdir(), "answer-rank-rec-"));
+    cpSync("recordings/espresso-grinders", rec, { recursive: true });
+    const failed = join(rec, "2026-12-13-150000z");
+    mkdirSync(failed);
+    const meta = JSON.parse(readFileSync(join(rec, "2026-12-06-1944z", "run.json"), "utf8"));
+    writeFileSync(
+      join(failed, "run.json"),
+      JSON.stringify({
+        ...meta,
+        id: "2026-12-13-150000z",
+        started_at: "2026-12-13T15:00:00.000Z",
+        status: "stopped_on_error",
+      }),
+    );
+    cpSync(join(rec, "2026-12-06-1944z", "study.yaml"), join(failed, "study.yaml"));
+    writeFileSync(
+      join(failed, "answers.jsonl"),
+      JSON.stringify({
+        id: "2026-12-13-150000z/claude/best-under-500/1",
+        engine: "claude",
+        model: "claude-sonnet-5-5",
+        prompt_id: "best-under-500",
+        sample: 1,
+        started_at: "2026-12-13T15:00:00.000Z",
+        exchanges: [],
+        error: "Claude returned HTTP 401: invalid x-api-key.",
+      }) + "\n",
+    );
+    const site = mkdtempSync(join(tmpdir(), "answer-rank-site3-"));
+    const { html } = buildSite({
+      study: "studies/espresso-grinders.yaml",
+      recordings: rec,
+      audits: "audits",
+      out: site,
+      pagesUrl: base,
+      repoUrl: "x",
+    });
+    expect(html).not.toContain('id="trend"');
+    expect(html).toContain("2026-12-06 19:44 UTC");
+    expect(html).toContain("One run so far");
   });
 
   it("gives each engine its own sections, labelled, with no duplicate ids", () => {

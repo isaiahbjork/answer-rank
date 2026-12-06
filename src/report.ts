@@ -1,5 +1,5 @@
 import { ENGINE_LABEL } from "./engines/index.ts";
-import type { Replayed } from "./replay.ts";
+import { latestRun, usableRuns, type Replayed } from "./replay.ts";
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 
@@ -13,11 +13,13 @@ function table(rows: string[][], align: Array<"l" | "r">): string {
 }
 
 /** The plain-text summary `answer-rank report` prints. */
-export function textReport(r: Replayed): string {
+export function textReport(all: Replayed): string {
+  const r = latestRun(all);
   const { rollup: ru, study, runs } = r;
+  const count = usableRuns(all).runs.length;
   const out: string[] = [];
   out.push(
-    `${study.name}: ${ru.answers} answers from ${runs.length} run(s), ${ru.errors} errors, $${(ru.costUsd + ru.gradeCostUsd).toFixed(2)}`,
+    `${study.name}: run ${runs[0]!.meta.id}${count > 1 ? ` (the latest of ${count})` : ""}, ${ru.answers} answers, ${ru.errors} errors, $${(ru.costUsd + ru.gradeCostUsd).toFixed(2)}${ru.unpriced ? ` plus ${ru.unpriced} unpriced answers` : ""}`,
   );
   for (const engine of [...new Set(ru.brands.map((b) => b.engine))]) {
     out.push(

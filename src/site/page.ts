@@ -2,7 +2,7 @@ import { studyOfRun, type AnalyzedAnswer } from "../analyze.ts";
 import type { SiteAudit, Status } from "../audit/audit.ts";
 import { ENGINE_IDS, type EngineId } from "../config.ts";
 import { ENGINE_LABEL } from "../engines/index.ts";
-import type { Replayed } from "../replay.ts";
+import { latestRun, usableRuns, type Replayed } from "../replay.ts";
 import { rollup, type BrandRow, type PromptRow } from "../rollup.ts";
 import { brandMatcher } from "../parse/mentions.ts";
 import { esc, markdown } from "./markdown.ts";
@@ -93,7 +93,7 @@ function modelsOf(r: Replayed, engine: EngineId): string[] {
   return [...new Set(r.answers.filter((a) => a.engine === engine && a.model).map((a) => a.model))];
 }
 
-function header(input: SiteInput, title: string, lede: string): string {
+function header(input: SiteInput, title: string, lede: string, runCount: number): string {
   const { replayed: r } = input;
   const run = r.runs[r.runs.length - 1]!.meta;
   const inRun = enginesOf(r);
@@ -102,7 +102,7 @@ function header(input: SiteInput, title: string, lede: string): string {
     .flatMap((e) => modelsOf(r, e).map((m) => `<code>${esc(m)}</code> + web search`))
     .join("<br>");
   const scope = notRun.length
-    ? `<strong>A recorded run: ${esc(listOf(inRun.map((e) => ENGINE_LABEL[e])))} only.</strong> The ${esc(listOf(notRun))} ${notRun.length === 1 ? "adapter is" : "adapters are"} built and tested against the documented APIs and ${notRun.length === 1 ? "runs" : "run"} with your own keys; ${notRun.length === 1 ? "it isn't" : "none of them is"} in this snapshot. `
+    ? `<strong>A recorded run: ${esc(listOf(inRun.map((e) => ENGINE_LABEL[e])))} only.</strong> The ${esc(listOf(notRun))} ${notRun.length === 1 ? "adapter is" : "adapters are"} written against the provider's documented API and tested on fixtures built from those docs; ${notRun.length === 1 ? "it runs" : "they run"} with your own keys and ${notRun.length === 1 ? "hasn't" : "haven't"} been run live for this snapshot. `
     : "<strong>A recorded run.</strong> ";
   return `<header class="top"><div class="wrap">
 <nav class="crumbs" aria-label="Sections"><a class="name" href="${esc(input.repoUrl)}">answer-rank</a>
@@ -114,8 +114,8 @@ ${inRun.length > 1 ? inRun.map((e) => `<a href="#engine-${e}">${esc(ENGINE_LABEL
 <div><dt>Questions</dt><dd>${r.study.prompts.length} × ${run.samples} samples</dd></div>
 <div><dt>${inRun.length === 1 ? "Engine" : "Engines"}</dt><dd>${engines}</dd></div>
 <div><dt>Searches</dt><dd>${r.rollup.searches}</dd></div>
-<div><dt>Cost</dt><dd>${usd(r.rollup.costUsd)} + ${usd(r.rollup.gradeCostUsd)} sentiment</dd></div>
-<div><dt>Recorded</dt><dd>${esc(run.started_at.slice(0, 16).replace("T", " "))} UTC</dd></div>
+<div><dt>Cost</dt><dd>${usd(r.rollup.costUsd)} + ${usd(r.rollup.gradeCostUsd)} sentiment${r.rollup.unpriced ? `<br>${plural(r.rollup.unpriced, "answer")} not priced` : ""}</dd></div>
+<div><dt>Recorded</dt><dd>${esc(run.started_at.slice(0, 16).replace("T", " "))} UTC${runCount > 1 ? `<br>the latest of ${runCount} runs; the trend shows all` : ""}</dd></div>
 </dl>
 <p class="note">${scope}API answers can differ from what the consumer apps show, which add their own instructions, models and search settings.</p>
 </div></header>`;
@@ -227,7 +227,7 @@ function answerCard(a: AnalyzedAnswer, p: PromptRow): string {
     })
     .join("");
   return `<article class="card">
-<p class="meta"><strong>Sample ${a.sample}</strong> · ${plural(a.usage.searches, "search", "searches")} · ${usd(a.usage.costUsd ?? 0)} · ${(a.ms / 1000).toFixed(0)} s</p>
+<p class="meta"><strong>Sample ${a.sample}</strong> · ${plural(a.usage.searches, "search", "searches")} · ${a.usage.costUsd === null ? "not priced" : usd(a.usage.costUsd)} · ${(a.ms / 1000).toFixed(0)} s</p>
 <ol class="order">${order || "<li>No tracked brand</li>"}</ol>
 <p class="cites">${domains.length ? `Cited: ${domains.map((d) => `<span>${esc(d)}</span>`).join(" ")}` : `<span class="muted">No citations</span>`}</p>
 <details class="read"><summary>Read the answer</summary><div class="md">${markdown(a.text)}</div>
@@ -399,7 +399,7 @@ function auditSection(input: SiteInput): string {
   return `<section id="audit"><div class="wrap">
 <p class="kicker">Site audit</p>
 <h2>${audits.length} sites, checked the way an AI crawler sees them</h2>
-<p class="sub">Run on ${esc(date)}${input.sitesAbout ? ` against ${esc(input.sitesAbout)}` : ""}. ${robotsLine} ${noSitemap.length} of ${audits.length} have no sitemap that lists the page. ${empty.length ? `${empty.map((a) => a.label).join(", ")} renders nothing without JavaScript.` : ""} "Documented" checks follow a standard or the engines' own docs; "experiment" checks are reasonable precautions no answer engine documents.</p>
+<p class="sub">Run on ${esc(date)}${input.sitesAbout ? ` against ${esc(input.sitesAbout)}` : ""}. ${robotsLine} ${noSitemap.length} of ${audits.length} have no sitemap that lists the page. ${empty.length ? `Without JavaScript, ${listOf(empty.map((a) => a.label))} ${empty.length === 1 ? "shows" : "show"} nothing.` : ""} "Documented" checks follow a standard or the engines' own docs; "experiment" checks are reasonable precautions no answer engine documents.</p>
 <div class="scroll"><table class="matrix">
 <thead><tr><th scope="col">Site</th>${cols.map((c) => `<th scope="col">${esc(c.title)}<span class="label l-${c.label}">${c.label}</span></th>`).join("")}</tr></thead>
 <tbody>${matrix}</tbody></table></div>
@@ -407,16 +407,16 @@ ${details}
 </div></section>`;
 }
 
-/** Unprompted mention rate per run, for the brands named most. Shown once there are two or more runs. */
-function trendSection(r: Replayed, sfx: string): string {
-  if (r.runs.length < 2) return "";
-  const perRun = r.runs.map((run) => ({
-    run: run.meta,
-    rows: rollup(
-      r.study,
-      r.answers.filter((a) => a.runId === run.meta.id),
-    ).brands,
-  }));
+/**
+ * Unprompted mention rate per run, for the brands the latest run named most. Shown once this engine has
+ * two or more runs with scored answers.
+ */
+function trendSection(all: Replayed, r: Replayed, sfx: string): string {
+  const perRun = all.runs
+    .map((run) => ({ run: run.meta, answers: all.answers.filter((a) => a.runId === run.meta.id) }))
+    .filter((x) => x.answers.some((a) => !a.error))
+    .map((x) => ({ run: x.run, rows: rollup(all.study, x.answers).brands }));
+  if (perRun.length < 2) return "";
   const brands = r.rollup.brands
     .filter((b) => b.mentioned > 0)
     .sort((a, b) => b.unpromptedRate - a.unpromptedRate)
@@ -443,7 +443,7 @@ function trendSection(r: Replayed, sfx: string): string {
 </div></section>`;
 }
 
-function methodSection(input: SiteInput): string {
+function methodSection(input: SiteInput, runCount: number): string {
   const r = input.replayed;
   const matcher = brandMatcher(r.study.brands);
   const asks = r.study.prompts
@@ -462,7 +462,7 @@ function methodSection(input: SiteInput): string {
 <li><strong>Answers that didn't finish are errors.</strong> An answer cut off at the token limit, refused or filtered is not counted as one that named nobody.</li>
 <li><strong>Sentiment is a model's label, checked.</strong> <code>claude-haiku-5-5</code> labels each brand an answer names and quotes the sentence it judged. A label counts only if that sentence is in the answer and is about that brand: it names the brand, or the last brand named before it is that brand.${mentions ? ` ${l.verified} of ${mentions} brand mentions got a label that passed; ${l.noLabel} got none, ${l.notInAnswer} quoted a sentence that isn't in the answer, and ${l.otherBrand} quoted one about another brand.` : ""}</li>
 <li><strong>Everything replays.</strong> Every request and response is in <a href="${esc(input.repoUrl)}/tree/main/recordings/${esc(r.study.id)}">recordings/</a>. This page is rebuilt from them on every push, with no API key, and a test pins the numbers.</li>
-${r.runs.length < 2 ? `<li><strong>One run so far.</strong> Each new run (<code>npm run record</code>) adds a point per brand, and the page then shows the trend.</li>` : ""}
+${runCount < 2 ? `<li><strong>One run so far.</strong> Each new run (<code>npm run record</code>) adds a point per brand, and the page then shows the trend.</li>` : ""}
 </ul>
 <pre><code>git clone ${esc(input.repoUrl)} && cd answer-rank && npm install
 npm run replay        # re-scores the recorded answers, no key
@@ -470,13 +470,17 @@ npm run audit         # checks the sites in sites.yaml</code></pre>
 </div></section>`;
 }
 
-/** The engine-specific sections, once per engine, each from that engine's answers alone. */
-function engineSections(r: Replayed): string {
+/**
+ * The engine-specific sections, once per engine, each from that engine's answers alone: the latest run
+ * for everything but the trend, which reads every run.
+ */
+function engineSections(r: Replayed, all: Replayed): string {
   const engines = enginesOf(r);
   return engines
     .map((engine, i) => {
       const answers = r.answers.filter((a) => a.engine === engine);
       const v: Replayed = { ...r, answers, rollup: rollup(r.study, answers) };
+      const history: Replayed = { ...all, answers: all.answers.filter((a) => a.engine === engine) };
       const sfx = i === 0 ? "" : `-${engine}`;
       const head =
         engines.length > 1
@@ -485,7 +489,7 @@ function engineSections(r: Replayed): string {
       return [
         head,
         shareSection(v, sfx),
-        trendSection(v, sfx),
+        trendSection(history, v, sfx),
         varianceSection(v, sfx),
         answersSection(v, sfx),
         domainsSection(v, sfx),
@@ -495,8 +499,11 @@ function engineSections(r: Replayed): string {
     .join("\n");
 }
 
-export function renderPage(input: SiteInput): string {
-  const r = input.replayed;
+export function renderPage(page: SiteInput): string {
+  const all = usableRuns(page.replayed);
+  const r = latestRun(all);
+  const input: SiteInput = { ...page, replayed: r };
+  const runCount = all.runs.length;
   const run = r.runs[0]!.meta;
   const engines = enginesOf(r).flatMap((e) => modelsOf(r, e).map(modelName));
   const title = r.study.headline ?? `${r.study.name}: what the answer engines say`;
@@ -533,12 +540,12 @@ export function renderPage(input: SiteInput): string {
 <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, "\\u003c")}</script>
 <style>${input.css}</style>
 </head><body>
-${header(input, title, lede)}
+${header(input, title, lede, runCount)}
 <main>
-${engineSections(r)}
+${engineSections(r, all)}
 ${untrackedSection(r)}
 ${auditSection(input)}
-${methodSection(input)}
+${methodSection(input, runCount)}
 </main>
 <footer><div class="wrap">
 <a class="sig" href="https://isaiahbjork.com" aria-label="Isaiah Bjorklund">${input.signatureSvg}</a>

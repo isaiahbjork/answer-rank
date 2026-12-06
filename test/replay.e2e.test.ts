@@ -72,13 +72,13 @@ describe("the recorded Claude run", () => {
     const conn = new Database(db, { readonly: true });
     const rows = conn
       .prepare(
-        "SELECT brand, share_of_voice, avg_position, all_answers FROM share_of_voice WHERE engine = 'claude'",
+        "SELECT brand, share_of_voice, avg_position, named_in_any_answer FROM share_of_voice WHERE engine = 'claude'",
       )
       .all() as Array<{
       brand: string;
       share_of_voice: number;
       avg_position: number | null;
-      all_answers: number;
+      named_in_any_answer: number;
     }>;
     const named = r.rollup.brands.filter((b) => b.engine === "claude" && b.mentioned > 0);
     expect(rows).toHaveLength(named.length);
@@ -86,7 +86,7 @@ describe("the recorded Claude run", () => {
       const row = rows.find((x) => x.brand === b.brand)!;
       expect(row.share_of_voice).toBeCloseTo(b.shareOfVoice, 4);
       expect(row.avg_position).toBeCloseTo(b.avgPosition ?? Number.NaN, 2);
-      expect(row.all_answers).toBe(b.mentioned);
+      expect(row.named_in_any_answer).toBe(b.mentioned);
     }
     conn.close();
     rmSync(db, { force: true });

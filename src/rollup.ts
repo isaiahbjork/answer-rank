@@ -72,6 +72,7 @@ export interface BrandRow {
   avgPosition: number | null;
   /** Of the answers to questions that don't name this brand, the share that name it first (same counting). */
   firstRate: number;
+  /** Labels from answers to questions that don't name the brand. */
   sentiment: Record<Sentiment, number>;
   /** Answers that cite a page on one of this brand's own domains. */
   ownSiteCited: number;
@@ -126,7 +127,10 @@ export interface Rollup {
   answers: number;
   errors: number;
   graded: number;
+  /** What the priced answers cost. Engines with no price table report tokens only. */
   costUsd: number;
+  /** Answers whose cost is unknown (no price table for that model). */
+  unpriced: number;
   gradeCostUsd: number;
   searches: number;
   brands: BrandRow[];
@@ -167,8 +171,9 @@ export function rollup(study: Study, all: AnalyzedAnswer[]): Rollup {
       const clusters = study.prompts
         .map((p) => unprompted.filter((a) => a.promptId === p.id))
         .map((group) => ({ k: group.filter((a) => named(a)).length, n: group.length }));
+      // Over unprompted answers too: a comparison question tends to make every brand it names "mixed".
       const sentiment = EMPTY_SENTIMENT();
-      for (const a of mentioned) {
+      for (const a of unpromptedHit) {
         const s = named(a)!.sentiment;
         if (s) sentiment[s]++;
       }
@@ -314,6 +319,7 @@ export function rollup(study: Study, all: AnalyzedAnswer[]): Rollup {
     errors: all.length - ok.length,
     graded: ok.filter((a) => a.graded).length,
     costUsd: all.reduce((t, a) => t + (a.usage.costUsd ?? 0), 0),
+    unpriced: all.filter((a) => a.usage.costUsd === null).length,
     gradeCostUsd: all.reduce((t, a) => t + a.gradeCostUsd, 0),
     searches: all.reduce((t, a) => t + a.usage.searches, 0),
     brands,
