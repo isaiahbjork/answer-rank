@@ -1,0 +1,7 @@
+recordings/
+audits/
+node_modules/
+_site/
+data/
+package-lock.json
+test/fixtures/

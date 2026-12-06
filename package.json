@@ -1,0 +1,41 @@
+{
+  "name": "answer-rank",
+  "version": "0.1.0",
+  "description": "Measure how Claude, ChatGPT, Gemini and Perplexity mention a brand: share of voice, positions, sentiment and cited domains, sampled several times per question so the variance shows. Plus a site audit for AI crawlers.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "answer-rank": "tsx src/cli.ts",
+    "record": "tsx src/cli.ts run studies/espresso-grinders.yaml --engines claude --grade",
+    "replay": "tsx src/cli.ts replay studies/espresso-grinders.yaml",
+    "report": "tsx src/cli.ts report studies/espresso-grinders.yaml",
+    "audit": "tsx src/cli.ts audit --sites sites.yaml --render --out audits",
+    "site": "tsx src/site/build.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.17.0",
+    "better-sqlite3": "13.2.0",
+    "parse5": "8.1.1",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "optionalDependencies": {
+    "playwright-core": "1.60.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "9.6.0",
+    "@types/node": "22.18.12",
+    "prettier": "3.10.2",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}
