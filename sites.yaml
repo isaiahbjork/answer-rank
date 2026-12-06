@@ -1,0 +1,16 @@
+# Sites the audit runs on: client-style builds of mine on GitHub Pages, plus one app console for contrast.
+sites:
+  - url: https://isaiahbjork.github.io/northpeak-roofing/
+    label: Northpeak Roofing
+  - url: https://isaiahbjork.github.io/mareva/
+    label: Mareva
+  - url: https://isaiahbjork.github.io/speed-audit/after/
+    label: Hollis Flower Studio
+  - url: https://isaiahbjork.github.io/kestrel/
+    label: Kestrel
+  - url: https://isaiahbjork.github.io/dew-theory/
+    label: Dew Theory
+  - url: https://isaiahbjork.github.io/halftone-society/
+    label: Halftone Society
+  - url: https://isaiahbjork.github.io/handrail/
+    label: handrail console
