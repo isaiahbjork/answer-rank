@@ -140,14 +140,34 @@ function timeForms(hhmm: string): string[] {
   return forms;
 }
 
+const PHONE_SEP = "[\\s().\u2010-\u2013-]{0,3}";
+
+/**
+ * The digits a page could show for a phone number in national format. An international number
+ * ("+49 30 1234567") loses its country code; with no country table, codes of 1, 2 and 3 digits are all
+ * tried. A leading trunk 0 and a "(0)" are dropped, since the match allows the 0 back.
+ */
+export function phoneForms(value: string): string[] {
+  const v = value.replace(/\(0\)/g, "");
+  const digits = v.replace(/\D/g, "");
+  const intl = /^\s*(\+|00)/.test(v);
+  const forms = intl
+    ? [1, 2, 3].map((cc) => digits.replace(/^00/, "").slice(cc))
+    : [digits, digits.slice(-10)];
+  return [...new Set(forms.map((d) => d.replace(/^0/, "")))].filter((d) => d.length >= 7);
+}
+
 export function checkClaim(claim: Claim, visibleText: string): ClaimResult {
   const text = visibleText.toLowerCase();
   switch (claim.kind) {
     case "phone": {
-      // The national number's digits in order, with any punctuation a page might put between them.
-      const want = claim.value.replace(/\D/g, "").slice(-10);
-      const pattern = new RegExp(`(?<!\\d)${want.split("").join("[\\s().\u2010-\u2013-]{0,3}")}(?!\\d)`);
-      return { ...claim, found: want.length >= 7 && pattern.test(text), how: `digits ${want}` };
+      // The national number's digits in order, with any punctuation a page might put between them,
+      // and an optional trunk 0: "+44 20 7946 0958" in the markup matches "020 7946 0958" on the page.
+      const forms = phoneForms(claim.value);
+      const found = forms.some((d) =>
+        new RegExp(`(?<!\\d)(?:0${PHONE_SEP})?${d.split("").join(PHONE_SEP)}(?!\\d)`).test(text),
+      );
+      return { ...claim, found, how: `digits ${forms.join(" or ")}` };
     }
     case "number": {
       const n = Number(claim.value);

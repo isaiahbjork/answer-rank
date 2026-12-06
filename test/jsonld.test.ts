@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkJsonLd } from "../src/audit/jsonld.ts";
+import { checkClaim, checkJsonLd } from "../src/audit/jsonld.ts";
 
 const markup = JSON.stringify({
   "@context": "https://schema.org",
@@ -79,6 +79,19 @@ describe("JSON-LD against the visible text", () => {
       "RoofingContractor.telephone",
       "RoofingContractor.aggregateRating.AggregateRating.reviewCount",
     ]);
+  });
+
+  it("matches phone numbers outside North America, written the national way", () => {
+    const phone = (value: string, page: string) =>
+      checkClaim({ kind: "phone", path: "telephone", value }, `call us on ${page} today`).found;
+    expect(phone("+44 20 7946 0958", "020 7946 0958")).toBe(true);
+    expect(phone("+44 (0)20 7946 0958", "+44 20 7946 0958")).toBe(true);
+    expect(phone("+61 2 9876 5432", "(02) 9876 5432")).toBe(true);
+    expect(phone("+49 30 1234567", "030 1234567")).toBe(true);
+    expect(phone("+1-612-555-0187", "(612) 555-0187")).toBe(true);
+    expect(phone("020 7946 0958", "+44 20 7946 0958")).toBe(true);
+    expect(phone("+44 20 7946 0958", "020 7946 0959")).toBe(false);
+    expect(phone("+1-612-555-0187", "555-0187")).toBe(false);
   });
 
   it("reports a block that isn't JSON", () => {
