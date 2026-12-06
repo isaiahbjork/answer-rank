@@ -1,7 +1,8 @@
 # A weekly run, so the dashboard's trend fills in by itself. Copy this file to .github/workflows/ in your
-# own copy of the repo, set the study in STUDY, and add ANTHROPIC_API_KEY (plus any other engine's key) as
-# a repository secret. Each run spends what one run of the study costs: $3.20 for the espresso study.
-# It isn't in .github/workflows here, so this repo never spends anything on a schedule.
+# own copy of the repo, set STUDY here and in pages.yml, and add ANTHROPIC_API_KEY (plus any other
+# engine's key) as a repository secret. Each run spends what one run of the study costs: $3.20 for the
+# espresso study, under a $6 cap. It isn't in .github/workflows here, so this repo never spends anything on
+# a schedule.
 name: Scheduled run
 on:
   schedule:
@@ -28,19 +29,25 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Exits 1 if any answer errored. The answers that did come back were paid for, so the steps
+      # below still run; the dashboard leaves out a run with no scored answers.
       - name: Ask every question again, then label sentiment
-        run: npm run answer-rank -- run "$STUDY" --engines claude --max-usd 5 --grade
+        id: run
+        run: npm run answer-rank -- run "$STUDY" --engines claude --max-usd 6 --grade
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       - name: Commit the new recording
+        if: ${{ !cancelled() }}
         run: |
+          git add recordings
+          if git diff --cached --quiet; then echo "nothing was recorded"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add recordings
           git commit -m "Recorded run $(date -u +%F)"
           git push
       # A push made with the workflow token doesn't start other workflows, so start the Pages build here.
       - name: Rebuild the dashboard
-        run: gh workflow run pages.yml
+        if: ${{ !cancelled() }}
+        run: gh workflow run pages.yml -f study="$STUDY"
         env:
           GH_TOKEN: ${{ github.token }}

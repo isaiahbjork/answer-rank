@@ -3,6 +3,14 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      study:
+        description: Study file to build the dashboard from
+        required: false
+
+env:
+  # The study the dashboard shows. Change it here for your own study.
+  STUDY: ${{ inputs.study || 'studies/espresso-grinders.yaml' }}
 
 permissions:
   contents: read
@@ -23,7 +31,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run site
+      - run: npm run site -- --study "$STUDY"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
