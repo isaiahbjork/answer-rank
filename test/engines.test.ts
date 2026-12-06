@@ -151,10 +151,10 @@ describe("Gemini (Grounding with Google Search) on a fixture built from the docs
 });
 
 describe("Perplexity (Sonar) on a fixture built from the docs", () => {
-  it("sends the country as user_location", () => {
+  it("sends the location as web_search_options.user_location", () => {
     expect(perplexityRequest({ model: "sonar" }, uk)).toMatchObject({
       model: "sonar",
-      web_search_options: { user_location: { country: "GB" } },
+      web_search_options: { user_location: { country: "GB", city: "London" } },
     });
   });
 

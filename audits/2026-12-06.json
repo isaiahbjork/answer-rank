@@ -2,10 +2,10 @@
   {
     "url": "https://isaiahbjork.github.io/northpeak-roofing/",
     "label": "Northpeak Roofing",
-    "auditedAt": "2026-12-06T19:49:22.650Z",
+    "auditedAt": "2026-12-06T20:03:08.735Z",
     "status": 200,
     "finalUrl": "https://isaiahbjork.github.io/northpeak-roofing/",
-    "ms": 352,
+    "ms": 360,
     "bytes": 226982,
     "facts": {
       "title": "Roof Replacement in the Twin Cities | Northpeak Roofing & Exteriors",
@@ -436,7 +436,8 @@
           "Perplexity-User (Perplexity, user-request): allowed: no robots.txt (HTTP 404): everything is allowed",
           "Googlebot (Google, search+ai): allowed: no robots.txt (HTTP 404): everything is allowed",
           "Google-Extended (Google, training): allowed: no robots.txt (HTTP 404): everything is allowed",
-          "Bingbot (Microsoft, search+ai): allowed: no robots.txt (HTTP 404): everything is allowed"
+          "Bingbot (Microsoft, search+ai): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "OpenAI says robots.txt may not apply to ChatGPT-User and Perplexity says Perplexity-User generally ignores it, since a person asked for the page; Anthropic says ClaudeBot, Claude-User and Claude-SearchBot all follow it."
         ],
         "source": "https://www.rfc-editor.org/rfc/rfc9309"
       },
@@ -561,10 +562,10 @@
   {
     "url": "https://isaiahbjork.github.io/mareva/",
     "label": "Mareva",
-    "auditedAt": "2026-12-06T19:49:29.825Z",
+    "auditedAt": "2026-12-06T20:03:16.516Z",
     "status": 200,
     "finalUrl": "https://isaiahbjork.github.io/mareva/",
-    "ms": 175,
+    "ms": 144,
     "bytes": 75610,
     "facts": {
       "title": "Mareva · Seafood & natural wine on Upper King Street, Charleston",
@@ -796,14 +797,13 @@
       "skipped": 4
     },
     "render": {
-      "renderedWords": 1245,
-      "coverage": 0.9360189573459715,
+      "renderedWords": 1244,
+      "coverage": 0.9367588932806324,
       "missing": [
         "december",
         "dec",
-        "yesterday",
+        "03",
         "6",
-        "19",
         "3",
         "3",
         "12a",
@@ -828,7 +828,8 @@
         "15",
         "14",
         "16",
-        "chenin"
+        "chenin",
+        "seated"
       ]
     },
     "checks": [
@@ -850,7 +851,8 @@
           "Perplexity-User (Perplexity, user-request): allowed: no robots.txt (HTTP 404): everything is allowed",
           "Googlebot (Google, search+ai): allowed: no robots.txt (HTTP 404): everything is allowed",
           "Google-Extended (Google, training): allowed: no robots.txt (HTTP 404): everything is allowed",
-          "Bingbot (Microsoft, search+ai): allowed: no robots.txt (HTTP 404): everything is allowed"
+          "Bingbot (Microsoft, search+ai): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "OpenAI says robots.txt may not apply to ChatGPT-User and Perplexity says Perplexity-User generally ignores it, since a person asked for the page; Anthropic says ClaudeBot, Claude-User and Claude-SearchBot all follow it."
         ],
         "source": "https://www.rfc-editor.org/rfc/rfc9309"
       },
@@ -902,10 +904,10 @@
         "title": "Readable without JavaScript",
         "label": "experiment",
         "status": "pass",
-        "summary": "1,351 words are in the HTML; 94% of what a browser shows after JavaScript runs (1,245 words) is already there.",
+        "summary": "1,351 words are in the HTML; 94% of what a browser shows after JavaScript runs (1,244 words) is already there.",
         "details": [
           "Googlebot runs JavaScript (Google documents this). OpenAI, Anthropic and Perplexity don't document whether their crawlers do, so text that only appears after JavaScript is a risk, not a known failure.",
-          "words only after JavaScript: december dec yesterday 6 19 3 3 12a luis 13a 14a 15a shem 6 16a where marée basse 2023 anjou"
+          "words only after JavaScript: december dec 03 6 3 3 12a luis 13a 14a 15a shem 6 16a where marée basse 2023 anjou sal"
         ]
       },
       {
@@ -955,10 +957,10 @@
   {
     "url": "https://isaiahbjork.github.io/speed-audit/after/",
     "label": "Hollis Flower Studio",
-    "auditedAt": "2026-12-06T19:49:35.806Z",
+    "auditedAt": "2026-12-06T20:03:23.346Z",
     "status": 200,
     "finalUrl": "https://isaiahbjork.github.io/speed-audit/after/",
-    "ms": 144,
+    "ms": 181,
     "bytes": 70192,
     "facts": {
       "title": "Hollis Flower Studio | Seasonal flowers, subscriptions & weddings in Portland",
@@ -1185,8 +1187,10 @@
     },
     "render": {
       "renderedWords": 253,
-      "coverage": 0.9644268774703557,
+      "coverage": 0.9565217391304348,
       "missing": [
+        "now",
+        "tomorrow",
         "no",
         "december",
         "hillsboro",
@@ -1217,7 +1221,8 @@
           "Perplexity-User (Perplexity, user-request): allowed: no robots.txt (HTTP 404): everything is allowed",
           "Googlebot (Google, search+ai): allowed: no robots.txt (HTTP 404): everything is allowed",
           "Google-Extended (Google, training): allowed: no robots.txt (HTTP 404): everything is allowed",
-          "Bingbot (Microsoft, search+ai): allowed: no robots.txt (HTTP 404): everything is allowed"
+          "Bingbot (Microsoft, search+ai): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "OpenAI says robots.txt may not apply to ChatGPT-User and Perplexity says Perplexity-User generally ignores it, since a person asked for the page; Anthropic says ClaudeBot, Claude-User and Claude-SearchBot all follow it."
         ],
         "source": "https://www.rfc-editor.org/rfc/rfc9309"
       },
@@ -1272,7 +1277,7 @@
         "summary": "818 words are in the HTML; 96% of what a browser shows after JavaScript runs (253 words) is already there.",
         "details": [
           "Googlebot runs JavaScript (Google documents this). OpenAI, Anthropic and Perplexity don't document whether their crawlers do, so text that only appears after JavaScript is a risk, not a known failure.",
-          "words only after JavaScript: no december hillsboro hellebore canby silverton corvallis canby them"
+          "words only after JavaScript: now tomorrow no december hillsboro hellebore canby silverton corvallis canby them"
         ]
       },
       {
@@ -1321,10 +1326,10 @@
   {
     "url": "https://isaiahbjork.github.io/kestrel/",
     "label": "Kestrel",
-    "auditedAt": "2026-12-06T19:49:42.748Z",
+    "auditedAt": "2026-12-06T20:03:31.330Z",
     "status": 200,
     "finalUrl": "https://isaiahbjork.github.io/kestrel/",
-    "ms": 153,
+    "ms": 192,
     "bytes": 210294,
     "facts": {
       "title": "Kestrel: revenue forecasting your board can read",
@@ -1536,7 +1541,8 @@
           "Perplexity-User (Perplexity, user-request): allowed: no robots.txt (HTTP 404): everything is allowed",
           "Googlebot (Google, search+ai): allowed: no robots.txt (HTTP 404): everything is allowed",
           "Google-Extended (Google, training): allowed: no robots.txt (HTTP 404): everything is allowed",
-          "Bingbot (Microsoft, search+ai): allowed: no robots.txt (HTTP 404): everything is allowed"
+          "Bingbot (Microsoft, search+ai): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "OpenAI says robots.txt may not apply to ChatGPT-User and Perplexity says Perplexity-User generally ignores it, since a person asked for the page; Anthropic says ClaudeBot, Claude-User and Claude-SearchBot all follow it."
         ],
         "source": "https://www.rfc-editor.org/rfc/rfc9309"
       },
@@ -1630,10 +1636,10 @@
   {
     "url": "https://isaiahbjork.github.io/dew-theory/",
     "label": "Dew Theory",
-    "auditedAt": "2026-12-06T19:49:49.450Z",
+    "auditedAt": "2026-12-06T20:03:38.476Z",
     "status": 200,
     "finalUrl": "https://isaiahbjork.github.io/dew-theory/",
-    "ms": 125,
+    "ms": 139,
     "bytes": 32514,
     "facts": {
       "title": "Dew Theory: barrier-repair skincare, three steps, fragrance-free",
@@ -1845,7 +1851,8 @@
           "Perplexity-User (Perplexity, user-request): allowed: no robots.txt (HTTP 404): everything is allowed",
           "Googlebot (Google, search+ai): allowed: no robots.txt (HTTP 404): everything is allowed",
           "Google-Extended (Google, training): allowed: no robots.txt (HTTP 404): everything is allowed",
-          "Bingbot (Microsoft, search+ai): allowed: no robots.txt (HTTP 404): everything is allowed"
+          "Bingbot (Microsoft, search+ai): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "OpenAI says robots.txt may not apply to ChatGPT-User and Perplexity says Perplexity-User generally ignores it, since a person asked for the page; Anthropic says ClaudeBot, Claude-User and Claude-SearchBot all follow it."
         ],
         "source": "https://www.rfc-editor.org/rfc/rfc9309"
       },
@@ -1939,10 +1946,10 @@
   {
     "url": "https://isaiahbjork.github.io/halftone-society/",
     "label": "Halftone Society",
-    "auditedAt": "2026-12-06T19:49:55.997Z",
+    "auditedAt": "2026-12-06T20:03:46.897Z",
     "status": 200,
     "finalUrl": "https://isaiahbjork.github.io/halftone-society/",
-    "ms": 114,
+    "ms": 118,
     "bytes": 65177,
     "facts": {
       "title": "Halftone Society: motion and brand studio, Mexico City",
@@ -2103,7 +2110,7 @@
       "renderedWords": 806,
       "coverage": 0.8895705521472392,
       "missing": [
-        "099",
+        "100",
         "cena",
         "launch",
         "motion",
@@ -2154,7 +2161,8 @@
           "Perplexity-User (Perplexity, user-request): allowed: no robots.txt (HTTP 404): everything is allowed",
           "Googlebot (Google, search+ai): allowed: no robots.txt (HTTP 404): everything is allowed",
           "Google-Extended (Google, training): allowed: no robots.txt (HTTP 404): everything is allowed",
-          "Bingbot (Microsoft, search+ai): allowed: no robots.txt (HTTP 404): everything is allowed"
+          "Bingbot (Microsoft, search+ai): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "OpenAI says robots.txt may not apply to ChatGPT-User and Perplexity says Perplexity-User generally ignores it, since a person asked for the page; Anthropic says ClaudeBot, Claude-User and Claude-SearchBot all follow it."
         ],
         "source": "https://www.rfc-editor.org/rfc/rfc9309"
       },
@@ -2209,7 +2217,7 @@
         "summary": "797 words are in the HTML; 89% of what a browser shows after JavaScript runs (806 words) is already there.",
         "details": [
           "Googlebot runs JavaScript (Google documents this). OpenAI, Anthropic and Perplexity don't document whether their crawlers do, so text that only appears after JavaScript is a risk, not a known failure.",
-          "words only after JavaScript: 099 cena launch motion pico title motion motion fina launch fm launch negra launch roma broadcast outdoor motion launch brisa"
+          "words only after JavaScript: 100 cena launch motion pico title motion motion fina launch fm launch negra launch roma broadcast outdoor motion launch brisa"
         ]
       },
       {
@@ -2248,10 +2256,10 @@
   {
     "url": "https://isaiahbjork.github.io/handrail/",
     "label": "handrail console",
-    "auditedAt": "2026-12-06T19:50:02.544Z",
+    "auditedAt": "2026-12-06T20:03:54.228Z",
     "status": 200,
     "finalUrl": "https://isaiahbjork.github.io/handrail/",
-    "ms": 115,
+    "ms": 129,
     "bytes": 2653,
     "facts": {
       "title": "handrail console",
@@ -2461,7 +2469,8 @@
           "Perplexity-User (Perplexity, user-request): allowed: no robots.txt (HTTP 404): everything is allowed",
           "Googlebot (Google, search+ai): allowed: no robots.txt (HTTP 404): everything is allowed",
           "Google-Extended (Google, training): allowed: no robots.txt (HTTP 404): everything is allowed",
-          "Bingbot (Microsoft, search+ai): allowed: no robots.txt (HTTP 404): everything is allowed"
+          "Bingbot (Microsoft, search+ai): allowed: no robots.txt (HTTP 404): everything is allowed",
+          "OpenAI says robots.txt may not apply to ChatGPT-User and Perplexity says Perplexity-User generally ignores it, since a person asked for the page; Anthropic says ClaudeBot, Claude-User and Claude-SearchBot all follow it."
         ],
         "source": "https://www.rfc-editor.org/rfc/rfc9309"
       },

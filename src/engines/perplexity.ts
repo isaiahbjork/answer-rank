@@ -13,7 +13,15 @@ export function perplexityRequest(settings: EngineSettings, prompt: Prompt) {
     model: settings.model,
     messages: [{ role: "user", content: prompt.text }],
     ...(prompt.location
-      ? { web_search_options: { user_location: { country: prompt.location.country } } }
+      ? {
+          web_search_options: {
+            user_location: {
+              country: prompt.location.country,
+              ...(prompt.location.region ? { region: prompt.location.region } : {}),
+              ...(prompt.location.city ? { city: prompt.location.city } : {}),
+            },
+          },
+        }
       : {}),
     ...(settings.max_tokens ? { max_tokens: settings.max_tokens } : {}),
   };

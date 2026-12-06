@@ -130,9 +130,18 @@ export async function auditSite(url: string, label: string, opts: AuditOptions):
             `${base.hostname}${base.pathname} is a GitHub Pages project site: crawlers read ${robotsUrl}, which only the ${base.hostname} repository can publish.`,
           ]
         : []),
-      ...bots.map(
-        (b) => `${b.token} (${b.vendor}, ${b.purpose}): ${b.allowed ? "allowed" : "BLOCKED"}: ${b.because}`,
-      ),
+      ...bots.map((b) => {
+        const said = BOTS.find((x) => x.token === b.token)!.robots;
+        // A person asked for the page, so these vendors say a Disallow may not stop the fetch.
+        const caveat =
+          !b.allowed && said === "may not apply"
+            ? " (OpenAI says robots.txt may not apply to it)"
+            : !b.allowed && said === "generally ignores"
+              ? " (Perplexity says it generally ignores robots.txt)"
+              : "";
+        return `${b.token} (${b.vendor}, ${b.purpose}): ${b.allowed ? "allowed" : "BLOCKED"}: ${b.because}${caveat}`;
+      }),
+      "OpenAI says robots.txt may not apply to ChatGPT-User and Perplexity says Perplexity-User generally ignores it, since a person asked for the page; Anthropic says ClaudeBot, Claude-User and Claude-SearchBot all follow it.",
     ],
     source: "https://www.rfc-editor.org/rfc/rfc9309",
   });
