@@ -410,11 +410,11 @@ function methodSection(input: SiteInput): string {
 <h2>How the numbers are made</h2>
 <ul class="method">
 <li><strong>Questions as a shopper types them.</strong> No system prompt and default settings: the request is the question and the web search tool. Local questions also pass the city as the search tool's user location. Each question was asked ${r.runs[0]!.meta.samples} times.</li>
-<li><strong>Mentions are matched in code,</strong> from the brand names and aliases in <a href="${esc(input.repoUrl)}/blob/main/studies/espresso-grinders.yaml">the study file</a>: word boundaries, spaces and hyphens interchangeable, and names that are also ordinary words (Fellow, Niche, Sage) matched case-sensitively. Position is the order brands are first named.</li>
+<li><strong>Mentions are matched in code,</strong> from the brand names and aliases in <a href="${esc(input.repoUrl)}/blob/main/studies/${esc(r.study.id)}.yaml">the study file</a>: word boundaries, spaces and hyphens interchangeable, and names that are also ordinary words matched case-sensitively. Position is the order brands are first named.</li>
 <li><strong>Questions that name a brand don't count for it.</strong> "Encore ESP or Fellow Opus?" always gets Baratza and Fellow, so share of voice counts only unprompted mentions.</li>
 <li><strong>Intervals resample whole questions,</strong> because five samples of one question aren't independent. With ${r.study.prompts.length} questions, they are wide, and they say so.</li>
 <li><strong>Sentiment is a model's label with a receipt.</strong> <code>claude-haiku-5-5</code> labels each brand an answer names and quotes the sentence; a label whose quote isn't in the answer is dropped.</li>
-<li><strong>Everything replays.</strong> Every request and response is in <a href="${esc(input.repoUrl)}/tree/main/recordings/espresso-grinders">recordings/</a>. This page is rebuilt from them on every push, with no API key, and a test pins the numbers.</li>
+<li><strong>Everything replays.</strong> Every request and response is in <a href="${esc(input.repoUrl)}/tree/main/recordings/${esc(r.study.id)}">recordings/</a>. This page is rebuilt from them on every push, with no API key, and a test pins the numbers.</li>
 ${r.runs.length < 2 ? `<li><strong>One run so far.</strong> Each new run (<code>npm run record</code>) adds a point per brand, and the page then shows the trend.</li>` : ""}
 </ul>
 <pre><code>git clone ${esc(input.repoUrl)} && cd answer-rank && npm install
@@ -429,7 +429,7 @@ export function renderPage(input: SiteInput): string {
   const engines = Object.entries(run.engines).map(([, model]) => modelName(model!));
   const title = r.study.headline ?? `${r.study.name}: what the answer engines say`;
   const lede = `${r.study.prompts.length} questions, each asked ${run.samples} times, to ${listOf(engines)} with web search. Which brands the answers name, in what order, how they talk about them, which sites they cite, and how much all of that changes from one ask to the next.`;
-  const description = `A recorded run of answer-rank: ${r.rollup.answers} Claude answers to ${r.study.prompts.length} espresso grinder questions, with share of voice, variance across samples, cited sites and gaps, plus an AI-crawler audit of real sites.`;
+  const description = `A recorded run of answer-rank: ${r.rollup.answers} answers from ${listOf(engines)} to ${r.study.prompts.length} questions about ${r.study.name.toLowerCase()}, with share of voice, variance across samples, cited sites and gaps, plus an AI-crawler audit of real sites.`;
   const ogTitle = "answer-rank: how AI answer engines mention a brand";
   const image = `${input.pagesUrl}og.png`;
   const jsonLd = {
@@ -453,7 +453,7 @@ export function renderPage(input: SiteInput): string {
 <meta property="og:title" content="${esc(ogTitle)}"><meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(input.pagesUrl)}"><meta property="og:image" content="${esc(image)}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="answer-rank: share of voice for espresso grinder brands in Claude's answers, with the variance across five samples. Signed Isaiah Bjorklund.">
+<meta property="og:image:alt" content="${esc(`answer-rank: share of voice by brand for ${r.study.name.toLowerCase()}, with the variance across samples. Signed Isaiah Bjorklund.`)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(ogTitle)}">
 <meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${esc(image)}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M7 24V15M13 24V9M19 24V12M25 24V18' stroke='%23ec5c13' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
