@@ -192,4 +192,4 @@ src/                    engines, runner, recording, matching, sentiment, rollup,
 test/                   unit and end-to-end tests, fixtures built from the provider docs, the pinned baseline
 ```
 
-MIT license. Built by [Isaiah Bjorklund](https://isaiahbjork.com).
+The code is MIT licensed. The Bjork Grotesk font files in `src/site/public/fonts/` are under their own license, and the signature mark (`src/site/signature.svg`) is not licensed for reuse: [LICENSE-BJORK-GROTESK.md](src/site/public/fonts/LICENSE-BJORK-GROTESK.md). Built by [Isaiah Bjorklund](https://isaiahbjork.com).
