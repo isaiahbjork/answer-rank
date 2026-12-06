@@ -2,7 +2,7 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, write
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import type { SiteAudit } from "../audit/audit.ts";
-import { loadStudy } from "../config.ts";
+import { loadSitesFile, loadStudy } from "../config.ts";
 import { replay } from "../replay.ts";
 import { renderPage } from "./page.ts";
 
@@ -10,6 +10,8 @@ export interface BuildOptions {
   study: string;
   recordings?: string;
   audits: string;
+  /** sites.yaml, for its `about` line. Optional. */
+  sites?: string;
   out: string;
   pagesUrl: string;
   repoUrl: string;
@@ -43,6 +45,9 @@ export function buildSite(o: BuildOptions): { html: string; answers: number; aud
     audits,
     pagesUrl: o.pagesUrl,
     repoUrl: o.repoUrl,
+    sitesAbout: existsSync(o.sites ?? "sites.yaml")
+      ? loadSitesFile(o.sites ?? "sites.yaml").about
+      : undefined,
     css: readFileSync(join(here, "style.css"), "utf8"),
     signatureSvg: readFileSync(join(here, "signature.svg"), "utf8").trim(),
   });
@@ -64,6 +69,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     options: {
       study: { type: "string", default: "studies/espresso-grinders.yaml" },
       audits: { type: "string", default: "audits" },
+      sites: { type: "string", default: "sites.yaml" },
       out: { type: "string", default: "_site" },
       "pages-url": { type: "string", default: "https://isaiahbjork.github.io/answer-rank/" },
       "repo-url": { type: "string", default: "https://github.com/isaiahbjork/answer-rank" },
@@ -72,6 +78,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const r = buildSite({
     study: values.study,
     audits: values.audits,
+    sites: values.sites,
     out: values.out,
     pagesUrl: values["pages-url"],
     repoUrl: values["repo-url"],

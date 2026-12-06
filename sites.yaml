@@ -1,4 +1,5 @@
 # Sites the audit runs on: client-style builds of mine on GitHub Pages, plus one app console for contrast.
+about: client-style sites I built on GitHub Pages, plus one app console for contrast
 sites:
   - url: https://isaiahbjork.github.io/northpeak-roofing/
     label: Northpeak Roofing

@@ -6,7 +6,11 @@ import { extname, join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { auditSite } from "../src/audit/audit.ts";
 import { httpFetcher } from "../src/audit/fetch.ts";
+import { loadStudy } from "../src/config.ts";
+import { replay } from "../src/replay.ts";
+import { rollup } from "../src/rollup.ts";
 import { buildSite } from "../src/site/build.ts";
+import { renderPage } from "../src/site/page.ts";
 
 const out = mkdtempSync(join(tmpdir(), "answer-rank-site-"));
 let server: Server;
@@ -40,7 +44,9 @@ afterAll(() => new Promise<void>((r) => server.close(() => r())));
 describe("the dashboard", () => {
   it("states what the run is, and isn't", () => {
     const html = readFileSync(join(out, "index.html"), "utf8");
-    expect(html).toContain("A recorded run, Claude only.");
+    expect(html).toContain("A recorded run: Claude only.");
+    expect(html).toContain("The ChatGPT (OpenAI API), Gemini and Perplexity adapters are built");
+    expect(html).toContain("against client-style sites I built on GitHub Pages");
     expect(html).toContain("API answers can differ from what the consumer apps show");
     expect(html).toMatch(/<meta property="og:image" content="http:\/\/127\.0\.0\.1:\d+\/og\.png">/);
     expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
@@ -82,5 +88,37 @@ describe("the dashboard", () => {
     expect(html).toContain('id="trend"');
     expect(html).toContain("2026-12-13");
     expect(html).not.toContain("One run so far");
+  });
+
+  it("gives each engine its own sections, labelled, with no duplicate ids", () => {
+    const study = loadStudy("studies/espresso-grinders.yaml");
+    const r = replay(study, "recordings/espresso-grinders");
+    // The same answers filed under a second engine stand in for a two-engine study.
+    const twin = r.answers.map((a) => ({
+      ...a,
+      id: a.id.replace("/claude/", "/perplexity/"),
+      engine: "perplexity" as const,
+      model: "sonar",
+    }));
+    const answers = [...r.answers, ...twin];
+    const html = renderPage({
+      replayed: { ...r, answers, rollup: rollup(study, answers) },
+      audits: [],
+      pagesUrl: "https://example.com/",
+      repoUrl: "x",
+      css: "",
+      signatureSvg: "",
+    });
+    expect(html).toContain('id="engine-claude"');
+    expect(html).toContain('id="engine-perplexity"');
+    expect(html).toContain(
+      "<strong>A recorded run: Claude and Perplexity only.</strong> The ChatGPT (OpenAI API) and Gemini adapters",
+    );
+    const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+    expect(ids.length).toBeGreaterThan(20);
+    expect(new Set(ids).size).toBe(ids.length);
+    // One share-of-voice row per brand per engine, each from that engine's 60 answers alone.
+    expect(html.match(/<th scope="row">Baratza<\/th>\n<td class="barcell">/g)).toHaveLength(2);
+    expect(html.match(/All 60 answers, side by side/g)).toHaveLength(2);
   });
 });

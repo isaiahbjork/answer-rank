@@ -1,7 +1,10 @@
 import { studyOfRun, type AnalyzedAnswer } from "../analyze.ts";
 import type { SiteAudit, Status } from "../audit/audit.ts";
+import { ENGINE_IDS, type EngineId } from "../config.ts";
+import { ENGINE_LABEL } from "../engines/index.ts";
 import type { Replayed } from "../replay.ts";
 import { rollup, type BrandRow, type PromptRow } from "../rollup.ts";
+import { brandMatcher } from "../parse/mentions.ts";
 import { esc, markdown } from "./markdown.ts";
 
 export interface SiteInput {
@@ -11,6 +14,8 @@ export interface SiteInput {
   repoUrl: string;
   css: string;
   signatureSvg: string;
+  /** What the audited sites are, from sites.yaml's `about`. */
+  sitesAbout?: string;
 }
 
 /** claude-sonnet-5-5 -> Claude Sonnet 5.5 */
@@ -20,6 +25,22 @@ function modelName(id: string): string {
 }
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
+const WORDS = [
+  "zero",
+  "one",
+  "two",
+  "three",
+  "four",
+  "five",
+  "six",
+  "seven",
+  "eight",
+  "nine",
+  "ten",
+  "eleven",
+  "twelve",
+];
+const words = (n: number) => WORDS[n] ?? String(n);
 const usd = (x: number) => `$${x.toFixed(2)}`;
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const KIND: Record<string, string> = { discovery: "discovery", comparison: "comparison", local: "local" };
@@ -62,30 +83,45 @@ function sentimentBar(b: BrandRow): string {
   return `<span class="sent"><svg viewBox="0 0 ${w} 14" width="${w}" height="14" role="img" aria-label="${label}"><title>${label}</title>${parts}</svg><span class="num">${b.sentiment.positive}/${total}</span></span>`;
 }
 
+/** The engines with answers in the recordings, in the study's engine order. */
+function enginesOf(r: Replayed): EngineId[] {
+  const seen = new Set(r.answers.map((a) => a.engine));
+  return ENGINE_IDS.filter((e) => seen.has(e));
+}
+
+function modelsOf(r: Replayed, engine: EngineId): string[] {
+  return [...new Set(r.answers.filter((a) => a.engine === engine && a.model).map((a) => a.model))];
+}
+
 function header(input: SiteInput, title: string, lede: string): string {
   const { replayed: r } = input;
   const run = r.runs[r.runs.length - 1]!.meta;
-  const engines = Object.entries(run.engines)
-    .map(([, model]) => `<code>${esc(model!)}</code> + web search`)
+  const inRun = enginesOf(r);
+  const notRun = ENGINE_IDS.filter((e) => !inRun.includes(e)).map((e) => ENGINE_LABEL[e]);
+  const engines = inRun
+    .flatMap((e) => modelsOf(r, e).map((m) => `<code>${esc(m)}</code> + web search`))
     .join("<br>");
+  const scope = notRun.length
+    ? `<strong>A recorded run: ${esc(listOf(inRun.map((e) => ENGINE_LABEL[e])))} only.</strong> The ${esc(listOf(notRun))} ${notRun.length === 1 ? "adapter is" : "adapters are"} built and tested against the documented APIs and ${notRun.length === 1 ? "runs" : "run"} with your own keys; ${notRun.length === 1 ? "it isn't" : "none of them is"} in this snapshot. `
+    : "<strong>A recorded run.</strong> ";
   return `<header class="top"><div class="wrap">
 <nav class="crumbs" aria-label="Sections"><a class="name" href="${esc(input.repoUrl)}">answer-rank</a>
-<a href="#share">Share of voice</a><a href="#variance">Variance</a><a href="#answers">Answers</a><a href="#domains">Cited sites</a><a href="#gaps">Gaps</a><a href="#audit">Site audit</a><a href="#method">Method</a></nav>
+${inRun.length > 1 ? inRun.map((e) => `<a href="#engine-${e}">${esc(ENGINE_LABEL[e])}</a>`).join("") : `<a href="#share">Share of voice</a><a href="#variance">Variance</a><a href="#answers">Answers</a><a href="#domains">Cited sites</a><a href="#gaps">Gaps</a>`}<a href="#audit">Site audit</a><a href="#method">Method</a></nav>
 <h1>${esc(title)}</h1>
 <p class="lede">${esc(lede)}</p>
 <dl class="facts">
 <div><dt>Answers</dt><dd>${r.rollup.answers}</dd></div>
 <div><dt>Questions</dt><dd>${r.study.prompts.length} × ${run.samples} samples</dd></div>
-<div><dt>Engine</dt><dd>${engines}</dd></div>
+<div><dt>${inRun.length === 1 ? "Engine" : "Engines"}</dt><dd>${engines}</dd></div>
 <div><dt>Searches</dt><dd>${r.rollup.searches}</dd></div>
 <div><dt>Cost</dt><dd>${usd(r.rollup.costUsd)} + ${usd(r.rollup.gradeCostUsd)} sentiment</dd></div>
 <div><dt>Recorded</dt><dd>${esc(run.started_at.slice(0, 16).replace("T", " "))} UTC</dd></div>
 </dl>
-<p class="note"><strong>A recorded run, Claude only.</strong> The OpenAI (ChatGPT), Gemini and Perplexity adapters are built and tested against their documented APIs and run with your own keys; none of them is in this snapshot. API answers can differ from what the consumer apps show, which add their own instructions, models and search settings.</p>
+<p class="note">${scope}API answers can differ from what the consumer apps show, which add their own instructions, models and search settings.</p>
 </div></header>`;
 }
 
-function shareSection(r: Replayed): string {
+function shareSection(r: Replayed, sfx: string): string {
   const rows = r.rollup.brands
     .filter((b) => b.mentioned > 0)
     .sort((a, b) => b.unpromptedRate - a.unpromptedRate || b.mentioned - a.mentioned);
@@ -108,14 +144,14 @@ function shareSection(r: Replayed): string {
 </tr>`,
     )
     .join("\n");
-  return `<section id="share"><div class="wrap">
+  return `<section id="share${sfx}"><div class="wrap">
 <p class="kicker">Share of voice</p>
 <h2>${esc(head)}</h2>
-<p class="sub">${esc(firstLeader.brand)} was the brand most often named first (${pct(firstLeader.firstRate)} of all answers). Bars show how often each brand was named in answers to questions that don't name it; the whisker is a 90% interval, and the wide ones are the honest part: with five samples of twelve questions, a few points either way is noise.</p>
+<p class="sub">${esc(firstLeader.brand)} was named first most often: in ${pct(firstLeader.firstRate)} of the answers to questions that don't name it. Bars show how often each brand was named when the question didn't name it, with a 90% interval as the whisker. With ${words(samplesOf(r))} samples of ${words(r.study.prompts.length)} questions, a difference of a few points is noise. Position and "named first" skip the brands a question names.</p>
 <div class="scroll"><table class="share">
 <thead><tr><th scope="col">Brand</th><th scope="col">Named when not asked</th><th scope="col" class="num">Share of voice</th><th scope="col" class="num">Avg position</th><th scope="col" class="num">Named first</th><th scope="col">Sentiment</th></tr></thead>
 <tbody>${body}</tbody></table></div>
-<p class="legend"><span><i class="sw s-positive"></i>positive</span><span><i class="sw s-mixed"></i>mixed</span><span><i class="sw s-neutral"></i>neutral</span><span><i class="sw s-negative"></i>negative</span> Sentiment is labelled per answer by <code>claude-haiku-5-5</code>, and a label counts only if the sentence it quotes is really in the answer.</p>
+<p class="legend"><span><i class="sw s-positive"></i>positive</span><span><i class="sw s-mixed"></i>mixed</span><span><i class="sw s-neutral"></i>neutral</span><span><i class="sw s-negative"></i>negative</span> Sentiment is labelled per answer by <code>claude-haiku-5-5</code>, and a label counts only if the sentence it quotes is in the answer and is about that brand.</p>
 ${never.length ? `<p class="small muted">Never named in ${r.rollup.answers} answers: ${esc(never.join(", "))}.</p>` : ""}
 </div></section>`;
 }
@@ -124,7 +160,11 @@ function chip(brand: string, modal: boolean): string {
   return `<span class="chip${modal ? "" : " odd"}">${esc(brand)}</span>`;
 }
 
-function varianceSection(r: Replayed): string {
+function samplesOf(r: Replayed): number {
+  return Math.max(...r.runs.map((x) => x.meta.samples));
+}
+
+function varianceSection(r: Replayed, sfx: string): string {
   const prompts = r.rollup.prompts;
   const changed = prompts.filter((p) => p.topAgreement < 1);
   const avgOverlap = prompts.reduce((t, p) => t + p.overlap, 0) / prompts.length;
@@ -159,14 +199,14 @@ ${p.topPicks.map((t) => `<td>${chip(t, t === modal)}</td>`).join("")}${"<td></td
     })
     .join("\n");
 
-  return `<section id="variance"><div class="wrap">
+  return `<section id="variance${sfx}"><div class="wrap">
 <p class="kicker">Variance</p>
-<h2>Asked five times, the first brand named changed in ${changed.length} of ${prompts.length} questions</h2>
-<p class="sub">Each row is one question; each chip is the first tracked brand that sample of the answer named. Orange chips break from that question's most common first pick. "List overlap" is the average Jaccard similarity of the brands named across samples: 1.00 means every sample named the same set. Across all questions it averages ${avgOverlap.toFixed(2)}, so a single ask is a sample, not a measurement.</p>
+<h2>Asked ${words(maxSamples)} times, the first brand named changed in ${changed.length} of ${prompts.length} questions</h2>
+<p class="sub">Each row is one question; each chip is the first tracked brand that sample of the answer named. Orange chips break from that question's most common first pick. "List overlap" is the average Jaccard similarity of the brands named across samples: 1.00 means every sample named the same set. Across all questions it averages ${avgOverlap.toFixed(2)}, so one ask per question says little.</p>
 <div class="scroll"><table class="var">
 <thead><tr><th scope="col">Question</th>${Array.from({ length: maxSamples }, (_, i) => `<th scope="col">#${i + 1}</th>`).join("")}<th scope="col" class="num">Same first pick</th><th scope="col" class="num">List overlap</th></tr></thead>
 <tbody>${rows}</tbody></table></div>
-<h3 id="who">Who gets named, question by question</h3>
+<h3 id="who${sfx}">Who gets named, question by question</h3>
 <p class="sub">Samples out of ${maxSamples} that name each brand. Outlined cells are brands the question itself names. Empty cells beside full ones are the gaps a brand would work on.</p>
 <div class="scroll"><table class="grid">
 <thead><tr><th scope="col">Question</th>${brands.map((b) => `<th scope="col"><span>${esc(b)}</span></th>`).join("")}</tr></thead>
@@ -195,7 +235,7 @@ ${a.searches.length ? `<p class="small muted">Searched: ${a.searches.map((q) => 
 </article>`;
 }
 
-function answersSection(r: Replayed): string {
+function answersSection(r: Replayed, sfx: string): string {
   const items = r.rollup.prompts
     .map((p) => {
       const answers = r.answers
@@ -203,11 +243,11 @@ function answersSection(r: Replayed): string {
         .sort((x, y) => x.sample - y.sample);
       const always = Object.entries(p.counts).filter(([, k]) => k === answers.length).length;
       const sometimes = Object.entries(p.counts).filter(([, k]) => k < answers.length).length;
-      return `<details class="question" id="q-${esc(p.promptId)}"><summary><span class="q">${esc(p.text)}</span><span class="tag">${KIND[p.kind]}</span><span class="muted small">${always} named every time · ${sometimes} only sometimes</span></summary>
+      return `<details class="question" id="q-${esc(p.promptId)}${sfx}"><summary><span class="q">${esc(p.text)}</span><span class="tag">${KIND[p.kind]}</span><span class="muted small">${always} named every time · ${sometimes} only sometimes</span></summary>
 <div class="cards">${answers.map((a) => answerCard(a, p)).join("\n")}</div></details>`;
     })
     .join("\n");
-  return `<section id="answers"><div class="wrap">
+  return `<section id="answers${sfx}"><div class="wrap">
 <p class="kicker">Answers</p>
 <h2>All ${r.rollup.answers} answers, side by side</h2>
 <p class="sub">Open a question to compare its samples. Brands are listed in the order the answer names them; a dashed brand was named in only some samples. The dot is its sentiment label; hover it for the sentence it was judged on.</p>
@@ -215,7 +255,7 @@ ${items}
 </div></section>`;
 }
 
-function domainsSection(r: Replayed): string {
+function domainsSection(r: Replayed, sfx: string): string {
   const rows = r.rollup.domains.filter((d) => d.citedAnswers > 0);
   const totalCitations = rows.reduce((t, d) => t + d.citations, 0);
   const owned = rows.filter((d) => d.ownedBy);
@@ -233,9 +273,9 @@ function domainsSection(r: Replayed): string {
 <td class="small muted">${esc(d.prompts.join(", "))}</td></tr>`,
     )
     .join("\n");
-  return `<section id="domains"><div class="wrap">
+  return `<section id="domains${sfx}"><div class="wrap">
 <p class="kicker">Cited sites</p>
-<h2>${rows.length} sites were cited ${totalCitations} times; brands' own sites got ${ownedCites}</h2>
+<h2>${rows.length} sites were cited ${totalCitations} times; brands' own sites ${ownedCites === 1 ? "got 1 of those citations" : `got ${ownedCites} of those citations`}</h2>
 <p class="sub">${ownedCites / Math.max(1, totalCitations) < 0.1 ? "The answers point at review blogs, affiliate roundups and retailers, not at the brands. " : ""}${owned.length ? `The only brand site cited was ${owned.map((d) => `${d.domain} (${d.ownedBy}, ${plural(d.citedAnswers, "answer")})`).join(", ")}.` : "No brand's own site was cited."} Another ${retrievedOnly} sites came back in searches but were never cited. For a brand, these are the pages to be on.</p>
 <div class="scroll"><table class="domains">
 <thead><tr><th scope="col">Site</th><th scope="col">Answers citing it</th><th scope="col" class="num">Citations</th><th scope="col" class="num">Answers that retrieved it</th><th scope="col">Questions</th></tr></thead>
@@ -244,7 +284,7 @@ function domainsSection(r: Replayed): string {
 </div></section>`;
 }
 
-function gapsSection(r: Replayed): string {
+function gapsSection(r: Replayed, sfx: string): string {
   const prompts = new Map(r.study.prompts.map((p) => [p.id, p]));
   const brands = r.rollup.brands
     .filter((b) => b.mentioned > 0)
@@ -266,11 +306,11 @@ ${g.domains.length ? `<span class="small muted">cited there: ${esc(g.domains.joi
       return `<div class="gap-group${brand === first ? " on" : ""}" data-brand="${esc(brand)}"><h3>${esc(brand)}: ${plural(gaps.length, "question")}</h3><ul class="gaps">${items}</ul></div>`;
     })
     .join("\n");
-  return `<section id="gaps"><div class="wrap">
+  return `<section id="gaps${sfx}"><div class="wrap">
 <p class="kicker">Gaps</p>
 <h2>Questions where competitors are named and a brand isn't</h2>
 <p class="sub">A gap is a question where a brand is named in under 40% of samples while a competitor is named in 60% or more, with the sites those answers cited. A client's study names their own brand; here you can look at any of them.</p>
-<label class="pick">Brand <select id="gap-brand">${withGaps
+<label class="pick">Brand <select class="gap-pick" id="gap-brand${sfx}">${withGaps
     .map((b) => `<option${b === first ? " selected" : ""}>${esc(b)}</option>`)
     .join("")}</select></label>
 ${groups}
@@ -358,8 +398,8 @@ function auditSection(input: SiteInput): string {
     .join("\n");
   return `<section id="audit"><div class="wrap">
 <p class="kicker">Site audit</p>
-<h2>${audits.length} of my sites, checked the way an AI crawler sees them</h2>
-<p class="sub">Run on ${esc(date)} against client-style sites I built on GitHub Pages, plus one app console for contrast. ${robotsLine} ${noSitemap.length} of ${audits.length} have no sitemap that lists the page. ${empty.length ? `${empty.map((a) => a.label).join(", ")} renders nothing without JavaScript.` : ""} "Documented" checks follow a standard or the engines' own docs; "experiment" checks are reasonable precautions no answer engine documents.</p>
+<h2>${audits.length} sites, checked the way an AI crawler sees them</h2>
+<p class="sub">Run on ${esc(date)}${input.sitesAbout ? ` against ${esc(input.sitesAbout)}` : ""}. ${robotsLine} ${noSitemap.length} of ${audits.length} have no sitemap that lists the page. ${empty.length ? `${empty.map((a) => a.label).join(", ")} renders nothing without JavaScript.` : ""} "Documented" checks follow a standard or the engines' own docs; "experiment" checks are reasonable precautions no answer engine documents.</p>
 <div class="scroll"><table class="matrix">
 <thead><tr><th scope="col">Site</th>${cols.map((c) => `<th scope="col">${esc(c.title)}<span class="label l-${c.label}">${c.label}</span></th>`).join("")}</tr></thead>
 <tbody>${matrix}</tbody></table></div>
@@ -368,7 +408,7 @@ ${details}
 }
 
 /** Unprompted mention rate per run, for the brands named most. Shown once there are two or more runs. */
-function trendSection(r: Replayed): string {
+function trendSection(r: Replayed, sfx: string): string {
   if (r.runs.length < 2) return "";
   const perRun = r.runs.map((run) => ({
     run: run.meta,
@@ -395,7 +435,7 @@ function trendSection(r: Replayed): string {
       return `<tr><th scope="row">${esc(brand)}</th><td><svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(`${brand}: ${rates.map(pct).join(", ")}`)}"><polyline points="${pts.join(" ")}" class="spark"/>${pts.map((p) => `<circle cx="${p.split(",")[0]}" cy="${p.split(",")[1]}" r="2.5" class="spark-dot"/>`).join("")}</svg></td>${rates.map((v) => `<td class="num">${pct(v)}</td>`).join("")}<td class="num">${delta >= 0 ? "+" : "−"}${Math.abs(Math.round(delta * 100))} pts</td></tr>`;
     })
     .join("\n");
-  return `<section id="trend"><div class="wrap">
+  return `<section id="trend${sfx}"><div class="wrap">
 <p class="kicker">Over time</p>
 <h2>Named when not asked, run by run</h2>
 <p class="sub">Each run asks every question again. A move smaller than the intervals above is noise.</p>
@@ -405,15 +445,22 @@ function trendSection(r: Replayed): string {
 
 function methodSection(input: SiteInput): string {
   const r = input.replayed;
+  const matcher = brandMatcher(r.study.brands);
+  const asks = r.study.prompts
+    .map((p) => ({ text: p.text, named: matcher.brandsIn(p.text) }))
+    .find((p) => p.named.length >= 2);
+  const l = r.rollup.labels;
+  const mentions = l.verified + l.noLabel + l.notInAnswer + l.otherBrand;
   return `<section id="method"><div class="wrap">
 <p class="kicker">Method</p>
 <h2>How the numbers are made</h2>
 <ul class="method">
 <li><strong>Questions as a shopper types them.</strong> No system prompt and default settings: the request is the question and the web search tool. Local questions also pass the city as the search tool's user location. Each question was asked ${r.runs[0]!.meta.samples} times.</li>
 <li><strong>Mentions are matched in code,</strong> from the brand names and aliases in <a href="${esc(input.repoUrl)}/blob/main/studies/${esc(r.study.id)}.yaml">the study file</a>: word boundaries, spaces and hyphens interchangeable, and names that are also ordinary words matched case-sensitively. Position is the order brands are first named.</li>
-<li><strong>Questions that name a brand don't count for it.</strong> "Encore ESP or Fellow Opus?" always gets Baratza and Fellow, so share of voice counts only unprompted mentions.</li>
-<li><strong>Intervals resample whole questions,</strong> because five samples of one question aren't independent. With ${r.study.prompts.length} questions, they are wide, and they say so.</li>
-<li><strong>Sentiment is a model's label with a receipt.</strong> <code>claude-haiku-5-5</code> labels each brand an answer names and quotes the sentence; a label whose quote isn't in the answer is dropped.</li>
+<li><strong>Questions that name a brand don't count for it.</strong> ${asks ? `"${esc(asks.text)}" names ${esc(listOf(asks.named))} itself, so share` : "Share"} of voice, position and "named first" count only answers to questions that don't name the brand, and skip the brands the question names.</li>
+<li><strong>Intervals resample whole questions,</strong> because ${words(samplesOf(r))} samples of one question aren't independent. With ${words(r.study.prompts.length)} questions, they are wide.</li>
+<li><strong>Answers that didn't finish are errors.</strong> An answer cut off at the token limit, refused or filtered is not counted as one that named nobody.</li>
+<li><strong>Sentiment is a model's label, checked.</strong> <code>claude-haiku-5-5</code> labels each brand an answer names and quotes the sentence it judged. A label counts only if that sentence is in the answer and is about that brand: it names the brand, or the last brand named before it is that brand.${mentions ? ` ${l.verified} of ${mentions} brand mentions got a label that passed; ${l.noLabel} got none, ${l.notInAnswer} quoted a sentence that isn't in the answer, and ${l.otherBrand} quoted one about another brand.` : ""}</li>
 <li><strong>Everything replays.</strong> Every request and response is in <a href="${esc(input.repoUrl)}/tree/main/recordings/${esc(r.study.id)}">recordings/</a>. This page is rebuilt from them on every push, with no API key, and a test pins the numbers.</li>
 ${r.runs.length < 2 ? `<li><strong>One run so far.</strong> Each new run (<code>npm run record</code>) adds a point per brand, and the page then shows the trend.</li>` : ""}
 </ul>
@@ -423,10 +470,35 @@ npm run audit         # checks the sites in sites.yaml</code></pre>
 </div></section>`;
 }
 
+/** The engine-specific sections, once per engine, each from that engine's answers alone. */
+function engineSections(r: Replayed): string {
+  const engines = enginesOf(r);
+  return engines
+    .map((engine, i) => {
+      const answers = r.answers.filter((a) => a.engine === engine);
+      const v: Replayed = { ...r, answers, rollup: rollup(r.study, answers) };
+      const sfx = i === 0 ? "" : `-${engine}`;
+      const head =
+        engines.length > 1
+          ? `<section class="engine-head" id="engine-${engine}"><div class="wrap"><p class="kicker">Engine ${i + 1} of ${engines.length}</p><h2>${esc(ENGINE_LABEL[engine])}: ${esc(listOf(modelsOf(r, engine)))}</h2></div></section>`
+          : "";
+      return [
+        head,
+        shareSection(v, sfx),
+        trendSection(v, sfx),
+        varianceSection(v, sfx),
+        answersSection(v, sfx),
+        domainsSection(v, sfx),
+        gapsSection(v, sfx),
+      ].join("\n");
+    })
+    .join("\n");
+}
+
 export function renderPage(input: SiteInput): string {
   const r = input.replayed;
   const run = r.runs[0]!.meta;
-  const engines = Object.entries(run.engines).map(([, model]) => modelName(model!));
+  const engines = enginesOf(r).flatMap((e) => modelsOf(r, e).map(modelName));
   const title = r.study.headline ?? `${r.study.name}: what the answer engines say`;
   const lede = `${r.study.prompts.length} questions, each asked ${run.samples} times, to ${listOf(engines)} with web search. Which brands the answers name, in what order, how they talk about them, which sites they cite, and how much all of that changes from one ask to the next.`;
   const description = `A recorded run of answer-rank: ${r.rollup.answers} answers from ${listOf(engines)} to ${r.study.prompts.length} questions about ${r.study.name.toLowerCase()}, with share of voice, variance across samples, cited sites and gaps, plus an AI-crawler audit of real sites.`;
@@ -463,12 +535,7 @@ export function renderPage(input: SiteInput): string {
 </head><body>
 ${header(input, title, lede)}
 <main>
-${shareSection(r)}
-${trendSection(r)}
-${varianceSection(r)}
-${answersSection(r)}
-${domainsSection(r)}
-${gapsSection(r)}
+${engineSections(r)}
 ${untrackedSection(r)}
 ${auditSection(input)}
 ${methodSection(input)}
@@ -479,9 +546,8 @@ ${methodSection(input)}
 </div></footer>
 <script>
 document.documentElement.classList.add("js");
-const pick = document.getElementById("gap-brand");
-if (pick) pick.addEventListener("change", () => {
-  for (const g of document.querySelectorAll(".gap-group")) g.classList.toggle("on", g.dataset.brand === pick.value);
+for (const pick of document.querySelectorAll(".gap-pick")) pick.addEventListener("change", () => {
+  for (const g of pick.closest("section").querySelectorAll(".gap-group")) g.classList.toggle("on", g.dataset.brand === pick.value);
 });
 </script>
 </body></html>

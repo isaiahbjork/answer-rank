@@ -108,7 +108,13 @@ const Site = z
     label: z.string().optional(),
   })
   .strict();
-const Sites = z.object({ sites: z.array(Site).min(1) }).strict();
+const Sites = z
+  .object({
+    /** One line on what the sites are, shown above the audit on the dashboard. */
+    about: z.string().optional(),
+    sites: z.array(Site).min(1),
+  })
+  .strict();
 export type Site = z.infer<typeof Site>;
 
 export class ConfigError extends Error {
@@ -144,8 +150,12 @@ export function loadStudy(file: string): Study {
   return parseStudy(readYaml(file), file);
 }
 
-export function loadSites(file: string): Site[] {
+export function loadSitesFile(file: string): z.infer<typeof Sites> {
   const r = Sites.safeParse(readYaml(file));
   if (!r.success) throw new ConfigError(formatIssues(file, r.error));
-  return r.data.sites;
+  return r.data;
+}
+
+export function loadSites(file: string): Site[] {
+  return loadSitesFile(file).sites;
 }
