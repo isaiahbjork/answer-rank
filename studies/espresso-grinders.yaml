@@ -115,3 +115,14 @@ brands:
     aliases: []
   - name: Ascaso
     aliases: []
+  # Added after the first run from its "named but not tracked" list; replay re-scored the recorded answers.
+  - name: Kinu
+    case: true
+    aliases: []
+  - name: Mavo
+    case: true
+    aliases: []
+  - name: Millab
+    aliases: []
+  - name: HiBrew
+    aliases: []

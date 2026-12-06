@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-06-1944z",
+  "study_id": "espresso-grinders",
+  "started_at": "2026-12-06T19:44:10.156Z",
+  "finished_at": "2026-12-06T19:46:38.215Z",
+  "engines": {
+    "claude": "claude-sonnet-5-5"
+  },
+  "samples": 5,
+  "status": "complete",
+  "answers": 60,
+  "errors": 0,
+  "cost_usd": 3.173528,
+  "max_usd": 6
+}

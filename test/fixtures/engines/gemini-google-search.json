@@ -1,0 +1,69 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "The Eureka Mignon Specialita is quiet and consistent. Many owners also like the Baratza Encore ESP for its price."
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "groundingMetadata": {
+        "webSearchQueries": [
+          "quiet espresso grinder",
+          "eureka mignon specialita review"
+        ],
+        "searchEntryPoint": {
+          "renderedContent": "<div class=\"container\">...</div>"
+        },
+        "groundingChunks": [
+          {
+            "web": {
+              "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AbF9wXE_fixture_1",
+              "title": "example-reviews.com"
+            }
+          },
+          {
+            "web": {
+              "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AbF9wXE_fixture_2",
+              "title": "baratza.com"
+            }
+          }
+        ],
+        "groundingSupports": [
+          {
+            "segment": {
+              "startIndex": 0,
+              "endIndex": 53,
+              "text": "The Eureka Mignon Specialita is quiet and consistent."
+            },
+            "groundingChunkIndices": [
+              0
+            ]
+          },
+          {
+            "segment": {
+              "startIndex": 54,
+              "endIndex": 113,
+              "text": "Many owners also like the Baratza Encore ESP for its price."
+            },
+            "groundingChunkIndices": [
+              0,
+              1
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 14,
+    "candidatesTokenCount": 41,
+    "toolUsePromptTokenCount": 512,
+    "thoughtsTokenCount": 120,
+    "totalTokenCount": 687
+  },
+  "modelVersion": "gemini-2.5-flash"
+}

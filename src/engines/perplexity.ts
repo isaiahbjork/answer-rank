@@ -67,12 +67,15 @@ export function parsePerplexity(exchanges: Exchange[]): Answer {
   for (const m of text.matchAll(/\[(\d{1,3})\]/g)) {
     const url = urls[Number(m[1]) - 1];
     if (!url) continue;
-    const sentenceStart = Math.max(text.lastIndexOf(". ", m.index) + 2, text.lastIndexOf("\n", m.index) + 1, 0);
+    // The cited text is the sentence the marker closes (markers can stack: "quieter [1][2]").
+    const before = text.slice(0, m.index).replace(/(\s*\[\d{1,3}\])+\s*$/, "");
+    const stops = [before.lastIndexOf(". "), before.lastIndexOf("? "), before.lastIndexOf("! "), before.lastIndexOf("\n")];
+    const start = Math.max(...stops.map((i) => (i < 0 ? 0 : i + 1)));
     citations.push({
       url,
       ...(titleOf.get(url) ? { title: titleOf.get(url)! } : {}),
       domain: registrableDomain(url),
-      citedText: text.slice(sentenceStart, m.index).trim(),
+      citedText: before.slice(start).trim(),
     });
   }
   const u = r.usage ?? {};

@@ -1,7 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import type { EngineSettings, Prompt } from "../config.ts";
 import { registrableDomain } from "../parse/domains.ts";
-import { claudeCostUsd } from "../pricing.ts";
+import { claudeCostUsd, claudePrice, WEB_SEARCH_USD } from "../pricing.ts";
 import { requireKey } from "./http.ts";
 import { EngineError, type Answer, type Citation, type Engine, type Exchange, type Source } from "./types.ts";
 
@@ -46,12 +46,22 @@ export function claudeRequest(settings: EngineSettings, prompt: Prompt): Anthrop
 
 const MAX_CONTINUATIONS = 3;
 
+/**
+ * A ceiling for one answer, used by the spending cap: every allowed search used, each adding about
+ * 20K tokens of results to the context, plus 4K tokens of output. Recorded answers cost a quarter of it.
+ */
+export function claudeWorstCaseUsd(settings: EngineSettings): number {
+  const p = claudePrice(settings.model) ?? { input: 5, output: 25 };
+  const searches = settings.max_searches ?? 5;
+  return ((searches * 20_000 + 5_000) * p.input + 4_000 * p.output) / 1e6 + searches * WEB_SEARCH_USD;
+}
+
 export function claudeEngine(settings: EngineSettings, opts: { client?: Anthropic } = {}): Engine {
   let client = opts.client;
   return {
     id: "claude",
     model: settings.model,
-    worstCaseUsd: 0.4,
+    worstCaseUsd: claudeWorstCaseUsd(settings),
     async ask(prompt) {
       client ??= new Anthropic({ apiKey: requireKey("ANTHROPIC_API_KEY"), maxRetries: 4, timeout: 300_000 });
       const first = claudeRequest(settings, prompt);

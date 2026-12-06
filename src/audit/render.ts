@@ -40,7 +40,7 @@ export async function chromeRenderer(): Promise<Renderer> {
 
 /** Share of the rendered page's words that were already in the HTML (counted with repeats). */
 export function coverage(rawText: string, renderedText: string): { coverage: number; missing: string[] } {
-  const words = (s: string) => s.toLowerCase().match(/[\p{L}\p{N}][\p{L}\p{N}'’.-]*/gu) ?? [];
+  const words = (s: string) => s.toLowerCase().match(/[\p{L}\p{N}]+(?:['’.-][\p{L}\p{N}]+)*/gu) ?? [];
   const have = new Map<string, number>();
   for (const w of words(rawText)) have.set(w, (have.get(w) ?? 0) + 1);
   const rendered = words(renderedText);

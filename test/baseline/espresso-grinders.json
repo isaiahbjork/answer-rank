@@ -1,0 +1,186 @@
+{
+  "answers": 60,
+  "costUsd": 3.1735,
+  "gradeCostUsd": 0.0216,
+  "searches": 67,
+  "brands": [
+    {
+      "brand": "Baratza",
+      "mentioned": 45,
+      "unprompted": "40/55",
+      "share": 0.1404,
+      "firstRate": 0.2167,
+      "positive": 30
+    },
+    {
+      "brand": "Fellow",
+      "mentioned": 14,
+      "unprompted": "9/55",
+      "share": 0.0316,
+      "firstRate": 0,
+      "positive": 0
+    },
+    {
+      "brand": "Breville",
+      "mentioned": 24,
+      "unprompted": "19/55",
+      "share": 0.0667,
+      "firstRate": 0.0667,
+      "positive": 2
+    },
+    {
+      "brand": "Eureka",
+      "mentioned": 45,
+      "unprompted": "40/55",
+      "share": 0.1404,
+      "firstRate": 0.2333,
+      "positive": 35
+    },
+    {
+      "brand": "Turin",
+      "mentioned": 40,
+      "unprompted": "35/55",
+      "share": 0.1228,
+      "firstRate": 0.3167,
+      "positive": 27
+    },
+    {
+      "brand": "Niche",
+      "mentioned": 30,
+      "unprompted": "30/60",
+      "share": 0.1053,
+      "firstRate": 0.0333,
+      "positive": 19
+    },
+    {
+      "brand": "1Zpresso",
+      "mentioned": 33,
+      "unprompted": "33/60",
+      "share": 0.1158,
+      "firstRate": 0.1,
+      "positive": 21
+    },
+    {
+      "brand": "Kingrinder",
+      "mentioned": 13,
+      "unprompted": "13/60",
+      "share": 0.0456,
+      "firstRate": 0,
+      "positive": 11
+    },
+    {
+      "brand": "Timemore",
+      "mentioned": 19,
+      "unprompted": "19/60",
+      "share": 0.0667,
+      "firstRate": 0.0167,
+      "positive": 13
+    },
+    {
+      "brand": "Comandante",
+      "mentioned": 8,
+      "unprompted": "8/60",
+      "share": 0.0281,
+      "firstRate": 0,
+      "positive": 6
+    },
+    {
+      "brand": "Lagom",
+      "mentioned": 6,
+      "unprompted": "6/60",
+      "share": 0.0211,
+      "firstRate": 0,
+      "positive": 2
+    },
+    {
+      "brand": "Rancilio",
+      "mentioned": 5,
+      "unprompted": "5/60",
+      "share": 0.0175,
+      "firstRate": 0,
+      "positive": 0
+    },
+    {
+      "brand": "De'Longhi",
+      "mentioned": 2,
+      "unprompted": "2/60",
+      "share": 0.007,
+      "firstRate": 0,
+      "positive": 0
+    },
+    {
+      "brand": "Lelit",
+      "mentioned": 7,
+      "unprompted": "7/60",
+      "share": 0.0246,
+      "firstRate": 0.0167,
+      "positive": 4
+    },
+    {
+      "brand": "Varia",
+      "mentioned": 1,
+      "unprompted": "1/60",
+      "share": 0.0035,
+      "firstRate": 0,
+      "positive": 1
+    },
+    {
+      "brand": "Kinu",
+      "mentioned": 5,
+      "unprompted": "5/60",
+      "share": 0.0175,
+      "firstRate": 0,
+      "positive": 2
+    },
+    {
+      "brand": "Mavo",
+      "mentioned": 6,
+      "unprompted": "6/60",
+      "share": 0.0211,
+      "firstRate": 0,
+      "positive": 5
+    },
+    {
+      "brand": "Millab",
+      "mentioned": 4,
+      "unprompted": "4/60",
+      "share": 0.014,
+      "firstRate": 0,
+      "positive": 1
+    },
+    {
+      "brand": "HiBrew",
+      "mentioned": 3,
+      "unprompted": "3/60",
+      "share": 0.0105,
+      "firstRate": 0,
+      "positive": 3
+    }
+  ],
+  "firstPicks": {
+    "best-under-500": "Turin, Turin, Eureka, Turin, Turin",
+    "first-grinder": "Baratza, Baratza, Baratza, Baratza, Baratza",
+    "quiet-apartment": "Eureka, Eureka, 1Zpresso, Eureka, Eureka",
+    "single-dose": "Turin, Turin, Turin, Turin, Turin",
+    "espresso-and-filter": "Niche, Turin, Niche, Turin, Turin",
+    "hand-grinder": "1Zpresso, 1Zpresso, 1Zpresso, 1Zpresso, 1Zpresso",
+    "encore-vs-opus": "Baratza, Baratza, Baratza, Baratza, Baratza",
+    "df64-vs-mignon": "Eureka, Eureka, Eureka, Turin, Eureka",
+    "smart-grinder-pro": "Breville, Breville, Lelit, Breville, Breville",
+    "uk-under-400": "Eureka, Eureka, Eureka, Eureka, Eureka",
+    "canada-under-600": "Turin, Baratza, Baratza, Timemore, Baratza",
+    "australia-under-700": "Turin, Turin, Turin, Turin, Turin"
+  },
+  "topDomains": [
+    "homecoffeestack.com 12/14",
+    "coffeechronicler.com 11/11",
+    "cocinare.com 10/12",
+    "coffeegeek.com 9/12",
+    "supply.coffee 9/9",
+    "thecoffeelocator.com 8/11",
+    "coffeegrinderguide.com 8/9",
+    "coffeexplore.com 8/9",
+    "thecoffeefolk.com 7/15",
+    "coffee-slang.com 7/10"
+  ]
+}

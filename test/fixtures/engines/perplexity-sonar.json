@@ -1,0 +1,29 @@
+{
+  "id": "fixture-1",
+  "model": "sonar",
+  "created": 1765000000,
+  "object": "chat.completion",
+  "usage": {
+    "prompt_tokens": 12,
+    "completion_tokens": 180,
+    "total_tokens": 192,
+    "search_context_size": "low",
+    "cost": { "input_tokens_cost": 0.0, "output_tokens_cost": 0.0002, "request_cost": 0.005, "total_cost": 0.0052 }
+  },
+  "citations": ["https://www.example-reviews.com/best-grinders", "https://shop.example.com.au/grinders/df64"],
+  "search_results": [
+    { "title": "Best grinders", "url": "https://www.example-reviews.com/best-grinders", "date": "2026-10-02" },
+    { "title": "DF64 Gen 2", "url": "https://shop.example.com.au/grinders/df64", "date": null },
+    { "title": "Forum thread", "url": "https://forum.example.org/t/grinders/123", "date": "2026-07-19" }
+  ],
+  "choices": [
+    {
+      "index": 0,
+      "finish_reason": "stop",
+      "message": {
+        "role": "assistant",
+        "content": "The DF64 is the best value under $700 in Australia [2]. The Eureka Mignon is quieter [1][2]."
+      }
+    }
+  ]
+}

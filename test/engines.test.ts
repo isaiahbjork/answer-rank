@@ -1,0 +1,191 @@
+import Anthropic from "@anthropic-ai/sdk";
+import { describe, expect, it } from "vitest";
+import type { Prompt } from "../src/config.ts";
+import { claudeEngine, claudeRequest, parseClaude } from "../src/engines/claude.ts";
+import { geminiEngine, geminiRequest, parseGemini } from "../src/engines/gemini.ts";
+import { postJson } from "../src/engines/http.ts";
+import { openaiEngine, openaiRequest, parseOpenAI } from "../src/engines/openai.ts";
+import { parsePerplexity, perplexityEngine, perplexityRequest } from "../src/engines/perplexity.ts";
+import { exchange, fixture } from "./helpers.ts";
+
+const uk: Prompt = { id: "uk", kind: "local", text: "Best grinder in the UK?", location: { country: "GB", city: "London" } };
+const plain: Prompt = { id: "p", kind: "discovery", text: "Best grinder?" };
+
+function fakeFetch(body: unknown, seen: Array<{ url: string; init: RequestInit }> = [], status = 200) {
+  return (async (url: string | URL | Request, init?: RequestInit) => {
+    seen.push({ url: String(url), init: init ?? {} });
+    return new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
+  }) as typeof fetch;
+}
+
+describe("Claude (Messages API, web search)", () => {
+  it("asks the question as typed, with the basic search tool and the user's location", () => {
+    const req = claudeRequest({ model: "claude-sonnet-5-5", max_searches: 3 }, uk);
+    expect(req.system).toBeUndefined();
+    expect(req.messages).toEqual([{ role: "user", content: "Best grinder in the UK?" }]);
+    expect(req.tools).toEqual([
+      {
+        type: "web_search_20250305",
+        name: "web_search",
+        max_uses: 3,
+        user_location: { type: "approximate", country: "GB", city: "London" },
+      },
+    ]);
+    const dyn = claudeRequest({ model: "claude-sonnet-5-5", search_tool: "dynamic" }, plain);
+    expect((dyn.tools![0] as { type: string }).type).toBe("web_search_20260209");
+  });
+
+  it("reads text, citations, retrieved pages, queries and cost", () => {
+    const a = parseClaude([exchange(fixture("engines/claude-web-search.json"))]);
+    expect(a.text).toBe(
+      "I'll look that up.\n\n**Best overall: 1Zpresso J-Ultra.** It grinds fine enough for espresso and adjusts in small steps. The Kingrinder K6 costs less.",
+    );
+    expect(a.searches).toEqual(["best hand grinder for espresso"]);
+    expect(a.sources.map((s) => s.domain)).toEqual(["example-reviews.com", "example.org"]);
+    expect(a.citations).toEqual([
+      {
+        url: "https://www.example-reviews.com/hand-grinders",
+        title: "Best hand grinders",
+        domain: "example-reviews.com",
+        citedText: "The J-Ultra adjusts in 8-micron steps.",
+      },
+    ]);
+    // 12,000 in x $2/M + 500 out x $10/M + 1 search x $0.01
+    expect(a.usage.costUsd).toBeCloseTo(0.024 + 0.005 + 0.01, 10);
+  });
+
+  it("continues a paused turn and adds up both responses", async () => {
+    const paused = { ...(fixture("engines/claude-web-search.json") as object), stop_reason: "pause_turn" };
+    const done = fixture("engines/claude-web-search.json");
+    const bodies: unknown[] = [];
+    let calls = 0;
+    const client = new Anthropic({
+      apiKey: "test-key",
+      maxRetries: 0,
+      fetch: (async (_url: string | URL | Request, init?: RequestInit) => {
+        bodies.push(JSON.parse(String(init?.body)));
+        return new Response(JSON.stringify(calls++ === 0 ? paused : done), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        });
+      }) as typeof fetch,
+    });
+    const engine = claudeEngine({ model: "claude-sonnet-5-5" }, { client });
+    const exchanges = await engine.ask(plain);
+    expect(exchanges).toHaveLength(2);
+    expect((bodies[1] as { messages: Array<{ role: string }> }).messages.map((m) => m.role)).toEqual(["user", "assistant"]);
+    expect(engine.parse(exchanges).usage.searches).toBe(2);
+  });
+});
+
+describe("OpenAI (Responses API, web_search) on a fixture built from the docs", () => {
+  it("sends the documented request without the key in the body", async () => {
+    const seen: Array<{ url: string; init: RequestInit }> = [];
+    const engine = openaiEngine(
+      { model: "gpt-5" },
+      { fetch: fakeFetch(fixture("engines/openai-responses-web-search.json"), seen), env: { OPENAI_API_KEY: "sk-test" } },
+    );
+    const [ex] = await engine.ask(uk);
+    expect(seen[0]!.url).toBe("https://api.openai.com/v1/responses");
+    expect((seen[0]!.init.headers as Record<string, string>).authorization).toBe("Bearer sk-test");
+    expect(JSON.stringify(ex!.request)).not.toContain("sk-test");
+    expect(openaiRequest({ model: "gpt-5" }, uk).tools[0]).toEqual({
+      type: "web_search",
+      user_location: { type: "approximate", country: "GB", city: "London" },
+    });
+  });
+
+  it("reads output_text, url_citation annotations and the sources list", () => {
+    const a = parseOpenAI([exchange(fixture("engines/openai-responses-web-search.json"))]);
+    expect(a.text).toContain("Baratza Encore ESP");
+    expect(a.searches).toEqual(["best espresso grinder under $500"]);
+    expect(a.citations.map((c) => [c.domain, c.citedText])).toEqual([
+      ["example-reviews.com", "For most people the Baratza Encore ESP is the safe pick."],
+      ["example.co.uk", "If you single-dose, look at the DF64 instead."],
+    ]);
+    expect(a.sources).toHaveLength(2);
+    expect(a.usage.costUsd).toBeNull();
+  });
+});
+
+describe("Gemini (Grounding with Google Search) on a fixture built from the docs", () => {
+  it("puts the key in a header and sends the google_search tool", async () => {
+    const seen: Array<{ url: string; init: RequestInit }> = [];
+    const engine = geminiEngine(
+      { model: "gemini-2.5-flash" },
+      { fetch: fakeFetch(fixture("engines/gemini-google-search.json"), seen), env: { GEMINI_API_KEY: "g-test" } },
+    );
+    await engine.ask(plain);
+    expect(seen[0]!.url).toBe(
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+    );
+    expect((seen[0]!.init.headers as Record<string, string>)["x-goog-api-key"]).toBe("g-test");
+    expect(geminiRequest({ model: "m" }, plain).tools).toEqual([{ google_search: {} }]);
+  });
+
+  it("takes each source's domain from the chunk title, not the redirect URI", () => {
+    const a = parseGemini([exchange(fixture("engines/gemini-google-search.json"))]);
+    expect(a.sources.map((s) => s.domain)).toEqual(["example-reviews.com", "baratza.com"]);
+    expect(a.citations.map((c) => c.domain)).toEqual(["example-reviews.com", "example-reviews.com", "baratza.com"]);
+    expect(a.searches).toHaveLength(2);
+    expect(a.usage.inputTokens).toBe(14 + 512);
+  });
+});
+
+describe("Perplexity (Sonar) on a fixture built from the docs", () => {
+  it("sends the country as user_location", () => {
+    expect(perplexityRequest({ model: "sonar" }, uk)).toMatchObject({
+      model: "sonar",
+      web_search_options: { user_location: { country: "GB" } },
+    });
+  });
+
+  it("resolves [n] markers to the citations list and keeps the reported cost", async () => {
+    const engine = perplexityEngine(
+      { model: "sonar" },
+      { fetch: fakeFetch(fixture("engines/perplexity-sonar.json")), env: { PERPLEXITY_API_KEY: "p-test" } },
+    );
+    const a = parsePerplexity(await engine.ask(plain));
+    expect(a.citations.map((c) => c.domain)).toEqual(["example.com.au", "example-reviews.com", "example.com.au"]);
+    expect(a.citations[0]!.citedText).toBe("The DF64 is the best value under $700 in Australia");
+    expect(a.sources.map((s) => s.domain)).toEqual(["example-reviews.com", "example.com.au", "example.org"]);
+    expect(a.usage.costUsd).toBe(0.0052);
+  });
+});
+
+describe("HTTP errors", () => {
+  it("retries 429 with retry-after, then succeeds", async () => {
+    let n = 0;
+    const waits: number[] = [];
+    const ex = await postJson(
+      "https://api.example.com",
+      {},
+      { q: 1 },
+      {
+        provider: "Test",
+        sleep: async (ms) => void waits.push(ms),
+        fetch: (async () =>
+          n++ === 0
+            ? new Response("{}", { status: 429, headers: { "retry-after": "3" } })
+            : new Response('{"ok":true}', { status: 200 })) as unknown as typeof fetch,
+      },
+    );
+    expect(ex.response).toEqual({ ok: true });
+    expect(waits).toEqual([3000]);
+  });
+
+  it("says what the provider said, and what to check", async () => {
+    await expect(
+      postJson("https://api.example.com", {}, {}, {
+        provider: "OpenAI",
+        fetch: fakeFetch({ error: { message: "Incorrect API key provided" } }, [], 401),
+      }),
+    ).rejects.toThrow("OpenAI returned HTTP 401: Incorrect API key provided. Check the API key for this engine.");
+  });
+
+  it("fails before any request when the key is missing", async () => {
+    await expect(perplexityEngine({ model: "sonar" }, { env: {} }).ask(plain)).rejects.toThrow(
+      "PERPLEXITY_API_KEY is not set",
+    );
+  });
+});

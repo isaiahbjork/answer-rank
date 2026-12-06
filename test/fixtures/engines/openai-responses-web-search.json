@@ -1,0 +1,67 @@
+{
+  "id": "resp_fixture_1",
+  "object": "response",
+  "created_at": 1765000000,
+  "status": "completed",
+  "model": "gpt-5-2025-08-07",
+  "output": [
+    {
+      "type": "web_search_call",
+      "id": "ws_fixture_1",
+      "status": "completed",
+      "action": {
+        "type": "search",
+        "query": "best espresso grinder under $500",
+        "sources": [
+          {
+            "type": "url",
+            "url": "https://www.example-reviews.com/grinders/best-espresso-grinders"
+          },
+          {
+            "type": "url",
+            "url": "https://coffee.example.co.uk/guides/grinders?utm_source=openai"
+          }
+        ]
+      }
+    },
+    {
+      "type": "message",
+      "id": "msg_fixture_1",
+      "status": "completed",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "For most people the Baratza Encore ESP is the safe pick. If you single-dose, look at the DF64 instead.",
+          "annotations": [
+            {
+              "type": "url_citation",
+              "start_index": 0,
+              "end_index": 56,
+              "url": "https://www.example-reviews.com/grinders/best-espresso-grinders",
+              "title": "The best espresso grinders"
+            },
+            {
+              "type": "url_citation",
+              "start_index": 57,
+              "end_index": 102,
+              "url": "https://coffee.example.co.uk/guides/grinders?utm_source=openai",
+              "title": "Grinder guide"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 9120,
+    "input_tokens_details": {
+      "cached_tokens": 0
+    },
+    "output_tokens": 420,
+    "output_tokens_details": {
+      "reasoning_tokens": 256
+    },
+    "total_tokens": 9540
+  }
+}

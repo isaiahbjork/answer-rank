@@ -126,9 +126,10 @@ export function checkClaim(claim: Claim, visibleText: string): ClaimResult {
   const text = visibleText.toLowerCase();
   switch (claim.kind) {
     case "phone": {
+      // The national number's digits in order, with any punctuation a page might put between them.
       const want = claim.value.replace(/\D/g, "").slice(-10);
-      const phones = [...text.matchAll(/\+?\d[\d\s().-]{6,}\d/g)].map((m) => m[0].replace(/\D/g, "").slice(-10));
-      return { ...claim, found: want.length >= 7 && phones.includes(want), how: `digits ${want}` };
+      const pattern = new RegExp(`(?<!\\d)${want.split("").join("[\\s().\u2010-\u2013-]{0,3}")}(?!\\d)`);
+      return { ...claim, found: want.length >= 7 && pattern.test(text), how: `digits ${want}` };
     }
     case "number": {
       const n = Number(claim.value);
