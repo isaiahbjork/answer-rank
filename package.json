@@ -15,7 +15,8 @@
     "record": "tsx src/cli.ts run studies/espresso-grinders.yaml --engines claude --grade",
     "replay": "tsx src/cli.ts replay studies/espresso-grinders.yaml",
     "report": "tsx src/cli.ts report studies/espresso-grinders.yaml",
-    "audit": "tsx src/cli.ts audit --sites sites.yaml --render --out audits",
+    "audit": "tsx src/cli.ts audit --sites sites.yaml",
+    "audit:save": "tsx src/cli.ts audit --sites sites.yaml --render --out audits",
     "site": "tsx src/site/build.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check ."

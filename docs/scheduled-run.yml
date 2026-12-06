@@ -1,0 +1,46 @@
+# A weekly run, so the dashboard's trend fills in by itself. Copy this file to .github/workflows/ in your
+# own copy of the repo, set the study in STUDY, and add ANTHROPIC_API_KEY (plus any other engine's key) as
+# a repository secret. Each run spends what one run of the study costs: $3.20 for the espresso study.
+# It isn't in .github/workflows here, so this repo never spends anything on a schedule.
+name: Scheduled run
+on:
+  schedule:
+    - cron: "0 15 * * 1" # Mondays, 15:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: scheduled-run
+
+env:
+  STUDY: studies/espresso-grinders.yaml
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Ask every question again, then label sentiment
+        run: npm run answer-rank -- run "$STUDY" --engines claude --max-usd 5 --grade
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: Commit the new recording
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add recordings
+          git commit -m "Recorded run $(date -u +%F)"
+          git push
+      # A push made with the workflow token doesn't start other workflows, so start the Pages build here.
+      - name: Rebuild the dashboard
+        run: gh workflow run pages.yml
+        env:
+          GH_TOKEN: ${{ github.token }}
