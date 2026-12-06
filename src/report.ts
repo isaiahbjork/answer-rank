@@ -37,7 +37,7 @@ export function textReport(r: Replayed): string {
             "90% interval",
             "avg position",
             "named first",
-            "positive",
+            "positive/labelled",
           ],
           ...rows.map((b) => [
             b.brand,
@@ -46,7 +46,7 @@ export function textReport(r: Replayed): string {
             `${pct(b.unpromptedInterval[0])}-${pct(b.unpromptedInterval[1])}`,
             b.avgPosition ? b.avgPosition.toFixed(1) : "-",
             pct(b.firstRate),
-            `${b.sentiment.positive}/${b.mentioned}`,
+            `${b.sentiment.positive}/${b.sentiment.positive + b.sentiment.mixed + b.sentiment.neutral + b.sentiment.negative}`,
           ]),
         ],
         ["l", "r", "r", "r", "r", "r", "r"],

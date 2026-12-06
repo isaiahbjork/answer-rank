@@ -4,7 +4,8 @@ import { join } from "node:path";
 import Database from "better-sqlite3";
 import { describe, expect, it } from "vitest";
 import { loadStudy } from "../src/config.ts";
-import { normalize } from "../src/grade.ts";
+import { checkQuote, normalize } from "../src/grade.ts";
+import { brandMatcher } from "../src/parse/mentions.ts";
 import { loadRuns } from "../src/recording.ts";
 import { replay } from "../src/replay.ts";
 
@@ -34,6 +35,7 @@ describe("the recorded Claude run", () => {
       costUsd: Number(r.rollup.costUsd.toFixed(4)),
       gradeCostUsd: Number(r.rollup.gradeCostUsd.toFixed(4)),
       searches: r.rollup.searches,
+      labels: r.rollup.labels,
       brands: r.rollup.brands
         .filter((b) => b.mentioned > 0)
         .map((b) => ({
@@ -42,6 +44,7 @@ describe("the recorded Claude run", () => {
           unprompted: `${b.unpromptedMentioned}/${b.unpromptedAnswers}`,
           share: Number(b.shareOfVoice.toFixed(4)),
           firstRate: Number(b.firstRate.toFixed(4)),
+          avgPosition: b.avgPosition === null ? null : Number(b.avgPosition.toFixed(2)),
           positive: b.sentiment.positive,
         })),
       firstPicks: Object.fromEntries(r.rollup.prompts.map((p) => [p.promptId, p.topPicks.join(", ")])),
@@ -54,26 +57,37 @@ describe("the recorded Claude run", () => {
     );
   });
 
-  it("every sentiment label quotes a sentence that is in its answer", () => {
+  it("every sentiment label that counts quotes a sentence from its answer about that brand", () => {
+    const matcher = brandMatcher(study.brands);
+    const questions = new Map(study.prompts.map((p) => [p.id, p.text]));
     for (const a of r.answers)
-      for (const b of a.brands.filter((x) => x.sentimentVerified))
+      for (const b of a.brands.filter((x) => x.sentimentVerified)) {
         expect(normalize(a.text)).toContain(normalize(b.quote!));
+        expect(checkQuote(b.brand, b.quote!, a.text, questions.get(a.promptId)!, matcher)).toBe("ok");
+      }
   });
 
-  it("writes a SQLite file that answers share-of-voice questions in SQL", () => {
+  it("writes a SQLite file whose share_of_voice view gives the dashboard's numbers", () => {
     expect(existsSync(db)).toBe(true);
     const conn = new Database(db, { readonly: true });
     const rows = conn
       .prepare(
-        "SELECT brand, answers_mentioning FROM share_of_voice WHERE engine = 'claude' ORDER BY answers_mentioning DESC LIMIT 3",
+        "SELECT brand, share_of_voice, avg_position, all_answers FROM share_of_voice WHERE engine = 'claude'",
       )
-      .all() as Array<{ brand: string; answers_mentioning: number }>;
-    const fromRollup = r.rollup.brands
-      .filter((b) => b.engine === "claude")
-      .sort((a, b) => b.mentioned - a.mentioned)
-      .slice(0, 3)
-      .map((b) => b.mentioned);
-    expect(rows.map((x) => x.answers_mentioning)).toEqual(fromRollup);
+      .all() as Array<{
+      brand: string;
+      share_of_voice: number;
+      avg_position: number | null;
+      all_answers: number;
+    }>;
+    const named = r.rollup.brands.filter((b) => b.engine === "claude" && b.mentioned > 0);
+    expect(rows).toHaveLength(named.length);
+    for (const b of named) {
+      const row = rows.find((x) => x.brand === b.brand)!;
+      expect(row.share_of_voice).toBeCloseTo(b.shareOfVoice, 4);
+      expect(row.avg_position).toBeCloseTo(b.avgPosition ?? Number.NaN, 2);
+      expect(row.all_answers).toBe(b.mentioned);
+    }
     conn.close();
     rmSync(db, { force: true });
   });

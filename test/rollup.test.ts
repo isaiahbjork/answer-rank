@@ -37,6 +37,7 @@ function ans(promptId: string, sample: number, brands: string[], cited: string[]
       inPrompt: named.includes(b),
       sentiment: "positive",
       sentimentVerified: true,
+      labelCheck: "ok" as const,
       quote: b,
     })),
     citations: cited.map((d) => ({ url: `https://${d}/x`, domain: d })),
@@ -68,6 +69,15 @@ describe("rollup", () => {
     expect(row("Baratza")).toMatchObject({ mentioned: 5, unpromptedAnswers: 6, unpromptedMentioned: 2 });
     expect(row("Fellow")).toMatchObject({ mentioned: 3, unpromptedAnswers: 6, unpromptedMentioned: 0 });
     expect(row("Turin")).toMatchObject({ mentioned: 5, unpromptedAnswers: 9, unpromptedMentioned: 5 });
+  });
+
+  it("ranks positions only on questions that don't name the brand, skipping the brands they name", () => {
+    // Baratza leads two answers to "Encore or Opus?", which names it; those don't count.
+    expect(row("Baratza").firstRate).toBeCloseTo(1 / 6);
+    // In "Fellow, Baratza, Turin" to that question, Turin is the first brand it wasn't asked about.
+    expect(row("Turin").firstRate).toBeCloseTo(3 / 9);
+    expect(row("Turin").avgPosition).toBeCloseTo((1 + 1 + 2 + 2 + 1) / 5);
+    expect(row("Fellow")).toMatchObject({ firstRate: 0, avgPosition: null });
   });
 
   it("splits share of voice across unprompted mentions, summing to one", () => {

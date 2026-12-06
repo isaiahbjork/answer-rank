@@ -3,13 +3,20 @@
   "costUsd": 3.1735,
   "gradeCostUsd": 0.0216,
   "searches": 67,
+  "labels": {
+    "verified": 302,
+    "noLabel": 4,
+    "notInAnswer": 1,
+    "otherBrand": 3
+  },
   "brands": [
     {
       "brand": "Baratza",
       "mentioned": 45,
       "unprompted": "40/55",
       "share": 0.1404,
-      "firstRate": 0.2167,
+      "firstRate": 0.1455,
+      "avgPosition": 2.98,
       "positive": 30
     },
     {
@@ -18,6 +25,7 @@
       "unprompted": "9/55",
       "share": 0.0316,
       "firstRate": 0,
+      "avgPosition": 5.22,
       "positive": 0
     },
     {
@@ -25,7 +33,8 @@
       "mentioned": 24,
       "unprompted": "19/55",
       "share": 0.0667,
-      "firstRate": 0.0667,
+      "firstRate": 0,
+      "avgPosition": 3.68,
       "positive": 2
     },
     {
@@ -33,7 +42,8 @@
       "mentioned": 45,
       "unprompted": "40/55",
       "share": 0.1404,
-      "firstRate": 0.2333,
+      "firstRate": 0.1818,
+      "avgPosition": 2.98,
       "positive": 35
     },
     {
@@ -41,7 +51,8 @@
       "mentioned": 40,
       "unprompted": "35/55",
       "share": 0.1228,
-      "firstRate": 0.3167,
+      "firstRate": 0.3273,
+      "avgPosition": 2.06,
       "positive": 27
     },
     {
@@ -49,7 +60,8 @@
       "mentioned": 30,
       "unprompted": "30/60",
       "share": 0.1053,
-      "firstRate": 0.0333,
+      "firstRate": 0.1,
+      "avgPosition": 3.6,
       "positive": 19
     },
     {
@@ -58,7 +70,8 @@
       "unprompted": "33/60",
       "share": 0.1158,
       "firstRate": 0.1,
-      "positive": 21
+      "avgPosition": 3.73,
+      "positive": 20
     },
     {
       "brand": "Kingrinder",
@@ -66,6 +79,7 @@
       "unprompted": "13/60",
       "share": 0.0456,
       "firstRate": 0,
+      "avgPosition": 4.08,
       "positive": 11
     },
     {
@@ -74,7 +88,8 @@
       "unprompted": "19/60",
       "share": 0.0667,
       "firstRate": 0.0167,
-      "positive": 13
+      "avgPosition": 3.16,
+      "positive": 12
     },
     {
       "brand": "Comandante",
@@ -82,6 +97,7 @@
       "unprompted": "8/60",
       "share": 0.0281,
       "firstRate": 0,
+      "avgPosition": 4.75,
       "positive": 6
     },
     {
@@ -90,6 +106,7 @@
       "unprompted": "6/60",
       "share": 0.0211,
       "firstRate": 0,
+      "avgPosition": 6,
       "positive": 2
     },
     {
@@ -98,6 +115,7 @@
       "unprompted": "5/60",
       "share": 0.0175,
       "firstRate": 0,
+      "avgPosition": 2,
       "positive": 0
     },
     {
@@ -106,6 +124,7 @@
       "unprompted": "2/60",
       "share": 0.007,
       "firstRate": 0,
+      "avgPosition": 2,
       "positive": 0
     },
     {
@@ -113,7 +132,8 @@
       "mentioned": 7,
       "unprompted": "7/60",
       "share": 0.0246,
-      "firstRate": 0.0167,
+      "firstRate": 0.0833,
+      "avgPosition": 2.71,
       "positive": 4
     },
     {
@@ -122,6 +142,7 @@
       "unprompted": "1/60",
       "share": 0.0035,
       "firstRate": 0,
+      "avgPosition": 5,
       "positive": 1
     },
     {
@@ -130,6 +151,7 @@
       "unprompted": "5/60",
       "share": 0.0175,
       "firstRate": 0,
+      "avgPosition": 5.4,
       "positive": 2
     },
     {
@@ -138,6 +160,7 @@
       "unprompted": "6/60",
       "share": 0.0211,
       "firstRate": 0,
+      "avgPosition": 5.67,
       "positive": 5
     },
     {
@@ -146,6 +169,7 @@
       "unprompted": "4/60",
       "share": 0.014,
       "firstRate": 0,
+      "avgPosition": 5.75,
       "positive": 1
     },
     {
@@ -154,6 +178,7 @@
       "unprompted": "3/60",
       "share": 0.0105,
       "firstRate": 0,
+      "avgPosition": 5.33,
       "positive": 3
     }
   ],

@@ -3,7 +3,7 @@ import { z } from "zod";
 import { requireKey } from "./engines/http.ts";
 import type { Exchange } from "./engines/types.ts";
 import type { BrandMatcher } from "./parse/mentions.ts";
-import { claudeCostUsd } from "./pricing.ts";
+import { claudeCostUsd, claudePrice } from "./pricing.ts";
 
 /**
  * Sentiment, and the brands nobody configured, come from one small structured call per answer
@@ -12,6 +12,7 @@ import { claudeCostUsd } from "./pricing.ts";
  */
 
 export const GRADER_MODEL = "claude-haiku-5-5";
+const GRADER_MAX_TOKENS = 4_000;
 export const GRADER_VERSION = "sentiment-v1";
 
 export const SENTIMENTS = ["positive", "mixed", "neutral", "negative"] as const;
@@ -61,7 +62,7 @@ const JSON_SCHEMA = {
 export function gradeRequest(question: string, answer: string): Anthropic.MessageCreateParamsNonStreaming {
   return {
     model: GRADER_MODEL,
-    max_tokens: 4000,
+    max_tokens: GRADER_MAX_TOKENS,
     system: SYSTEM,
     output_config: { effort: "low", format: { type: "json_schema", schema: JSON_SCHEMA } },
     messages: [
@@ -71,6 +72,13 @@ export function gradeRequest(question: string, answer: string): Anthropic.Messag
       },
     ],
   } as Anthropic.MessageCreateParamsNonStreaming;
+}
+
+/** The cap's estimate for one grading call: the whole prompt at about 3 characters a token, plus full output. */
+export function gradeWorstCaseUsd(question: string, answer: string): number {
+  const p = claudePrice(GRADER_MODEL)!;
+  const input = (SYSTEM.length + question.length + answer.length) / 3 + 1_000;
+  return (input * p.input + GRADER_MAX_TOKENS * p.output) / 1e6;
 }
 
 export async function gradeAnswer(question: string, answer: string, client?: Anthropic): Promise<Exchange> {
@@ -104,16 +112,20 @@ export function parseGrade(ex: Exchange): { output: GradeOutput; costUsd: number
   };
 }
 
-/** Lowercase, straight quotes, plain dashes, no Markdown emphasis, single spaces. */
-export function normalize(s: string): string {
+/** Straight quotes, plain dashes, no Markdown emphasis, single spaces. Case is kept. */
+function flatten(s: string): string {
   return s
     .replace(/[‘’]/g, "'")
     .replace(/[“”]/g, '"')
     .replace(/[–—]/g, "-")
     .replace(/\*\*|__|`/g, "")
     .replace(/\s+/g, " ")
-    .trim()
-    .toLowerCase();
+    .trim();
+}
+
+/** flatten(), lowercased: what quotes are compared on. */
+export function normalize(s: string): string {
+  return flatten(s).toLowerCase();
 }
 
 export interface BrandSentiment {
@@ -121,6 +133,8 @@ export interface BrandSentiment {
   sentiment: Sentiment;
   quote: string;
   verified: boolean;
+  /** Why an unverified label was dropped. */
+  check: QuoteCheck;
 }
 
 export interface Graded {
@@ -137,25 +151,53 @@ function combine(labels: Sentiment[]): Sentiment {
   return set.has("positive") ? "positive" : "negative";
 }
 
+/**
+ * Why a label's quote does or doesn't count for a brand. A quote has to be in the answer, and it has to
+ * be about that brand: it names the brand, or the closest tracked brand named before it is that brand
+ * ("It's the quietest of the three" under a heading that names it), or, before the answer names any
+ * brand, the question named it.
+ */
+export type QuoteCheck = "ok" | "not-in-answer" | "other-brand";
+
+export function checkQuote(
+  brand: string,
+  quote: string,
+  answerText: string,
+  question: string,
+  matcher: BrandMatcher,
+): QuoteCheck {
+  const q = flatten(quote);
+  const text = flatten(answerText);
+  const at = q ? text.toLowerCase().indexOf(q.toLowerCase()) : -1;
+  if (at < 0) return "not-in-answer";
+  if (matcher.brandsIn(q).includes(brand)) return "ok";
+  const before = matcher.find(text).filter((m) => m.index < at);
+  if (before.length) return before[before.length - 1]!.brand === brand ? "ok" : "other-brand";
+  return matcher.brandsIn(question).includes(brand) ? "ok" : "other-brand";
+}
+
 /** Map the grader's output onto tracked brands and check every quote against the answer text. */
-export function applyGrade(output: GradeOutput, answerText: string, matcher: BrandMatcher): Graded {
+export function applyGrade(
+  output: GradeOutput,
+  answerText: string,
+  question: string,
+  matcher: BrandMatcher,
+): Graded {
   const text = normalize(answerText);
-  const byBrand = new Map<string, { labels: Sentiment[]; quote: string; verified: boolean }>();
+  const byBrand = new Map<string, { labels: Sentiment[]; quote: string; check: QuoteCheck }>();
   const untracked = new Set<string>();
   for (const g of output.brands) {
-    const quoteOk = g.quote.trim().length > 0 && text.includes(normalize(g.quote));
     const tracked = matcher.brandsIn(g.name);
     if (tracked.length === 0) {
       if (text.includes(normalize(g.name)) && g.name.trim().length > 1) untracked.add(g.name.trim());
       continue;
     }
     for (const brand of tracked) {
-      const cur = byBrand.get(brand) ?? { labels: [], quote: g.quote, verified: true };
-      if (quoteOk) cur.labels.push(g.sentiment);
-      if (!quoteOk && cur.labels.length === 0) cur.verified = false;
-      if (quoteOk && !cur.verified) {
-        cur.verified = true;
-        cur.quote = g.quote;
+      const check = checkQuote(brand, g.quote, answerText, question, matcher);
+      const cur = byBrand.get(brand) ?? { labels: [], quote: g.quote, check };
+      if (check === "ok") {
+        if (cur.check !== "ok") Object.assign(cur, { quote: g.quote, check });
+        cur.labels.push(g.sentiment);
       }
       byBrand.set(brand, cur);
     }
@@ -164,7 +206,8 @@ export function applyGrade(output: GradeOutput, answerText: string, matcher: Bra
     brand,
     sentiment: v.labels.length ? combine(v.labels) : "neutral",
     quote: v.quote,
-    verified: v.verified && v.labels.length > 0,
+    verified: v.check === "ok" && v.labels.length > 0,
+    check: v.check,
   }));
   return { sentiments, untracked: [...untracked].sort() };
 }

@@ -1,4 +1,4 @@
-import type { AnalyzedAnswer } from "./analyze.ts";
+import type { AnalyzedAnswer, BrandInAnswer } from "./analyze.ts";
 import type { EngineId, Study } from "./config.ts";
 import type { Sentiment } from "./grade.ts";
 import { domainMatches } from "./parse/domains.ts";
@@ -65,8 +65,12 @@ export interface BrandRow {
   unpromptedInterval: [number, number];
   /** This brand's unprompted mentions as a share of all tracked brands' unprompted mentions. */
   shareOfVoice: number;
+  /**
+   * Mean position among the brands an answer names, over answers to questions that don't name this
+   * brand. Brands the question names are skipped when counting, so "Encore or Opus?" can't put either first.
+   */
   avgPosition: number | null;
-  /** Share of answers that name this brand before any other tracked brand. */
+  /** Of the answers to questions that don't name this brand, the share that name it first (same counting). */
   firstRate: number;
   sentiment: Record<Sentiment, number>;
   /** Answers that cite a page on one of this brand's own domains. */
@@ -130,7 +134,8 @@ export interface Rollup {
   domains: DomainRow[];
   gaps: GapRow[];
   untracked: Array<{ name: string; answers: number }>;
-  sentimentUnverified: number;
+  /** Brand mentions in graded answers, by what happened to their sentiment label. */
+  labels: { verified: number; noLabel: number; notInAnswer: number; otherBrand: number };
 }
 
 const EMPTY_SENTIMENT = (): Record<Sentiment, number> => ({ positive: 0, mixed: 0, neutral: 0, negative: 0 });
@@ -179,11 +184,11 @@ export function rollup(study: Study, all: AnalyzedAnswer[]): Rollup {
         unpromptedRate: unprompted.length ? unpromptedHit.length / unprompted.length : 0,
         unpromptedInterval: clusterInterval(clusters),
         shareOfVoice: unpromptedTotal ? unpromptedHit.length / unpromptedTotal : 0,
-        avgPosition: mentioned.length
-          ? mentioned.reduce((t, a) => t + named(a)!.position, 0) / mentioned.length
+        avgPosition: unpromptedHit.length
+          ? unpromptedHit.reduce((t, a) => t + (named(a)!.unpromptedPosition ?? 0), 0) / unpromptedHit.length
           : null,
-        firstRate: answers.length
-          ? answers.filter((a) => a.brands[0]?.brand === b.name).length / answers.length
+        firstRate: unprompted.length
+          ? unprompted.filter((a) => named(a)?.unpromptedPosition === 1).length / unprompted.length
           : 0,
         sentiment,
         ownSiteCited: owned.length
@@ -310,7 +315,7 @@ export function rollup(study: Study, all: AnalyzedAnswer[]): Rollup {
     graded: ok.filter((a) => a.graded).length,
     costUsd: all.reduce((t, a) => t + (a.usage.costUsd ?? 0), 0),
     gradeCostUsd: all.reduce((t, a) => t + a.gradeCostUsd, 0),
-    searches: ok.reduce((t, a) => t + a.usage.searches, 0),
+    searches: all.reduce((t, a) => t + a.usage.searches, 0),
     brands,
     prompts,
     domains,
@@ -318,11 +323,17 @@ export function rollup(study: Study, all: AnalyzedAnswer[]): Rollup {
     untracked: Object.entries(untrackedCounts)
       .map(([name, answers]) => ({ name, answers }))
       .sort((a, b) => b.answers - a.answers || a.name.localeCompare(b.name)),
-    sentimentUnverified: ok.reduce(
-      (t, a) => t + a.brands.filter((b) => a.graded && !b.sentimentVerified).length,
-      0,
-    ),
+    labels: {
+      verified: countLabels(ok, "ok"),
+      noLabel: countLabels(ok, "no-label"),
+      notInAnswer: countLabels(ok, "not-in-answer"),
+      otherBrand: countLabels(ok, "other-brand"),
+    },
   };
+}
+
+function countLabels(answers: AnalyzedAnswer[], check: NonNullable<BrandInAnswer["labelCheck"]>): number {
+  return answers.reduce((t, a) => t + a.brands.filter((b) => b.labelCheck === check).length, 0);
 }
 
 function tally(xs: string[]): Record<string, number> {

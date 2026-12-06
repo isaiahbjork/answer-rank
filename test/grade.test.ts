@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyGrade, gradeRequest, parseGrade } from "../src/grade.ts";
+import { applyGrade, checkQuote, gradeRequest, parseGrade } from "../src/grade.ts";
 import { brandMatcher } from "../src/parse/mentions.ts";
 import { exchange, smallStudy } from "./helpers.ts";
 
@@ -28,18 +28,50 @@ describe("sentiment grading", () => {
         ],
       },
       answer,
+      "Best grinder?",
       matcher,
     );
     expect(g.sentiments).toEqual([
-      { brand: "Turin", sentiment: "positive", quote: "Best overall: the DF64.", verified: true },
+      {
+        brand: "Turin",
+        sentiment: "positive",
+        quote: "Best overall: the DF64.",
+        verified: true,
+        check: "ok",
+      },
       {
         brand: "Baratza",
         sentiment: "mixed",
         quote: "The Encore ESP is easier for beginners, but its static is annoying.",
         verified: true,
+        check: "ok",
       },
-      { brand: "Fellow", sentiment: "neutral", quote: "Fellow grinders are overpriced.", verified: false },
+      {
+        brand: "Fellow",
+        sentiment: "neutral",
+        quote: "Fellow grinders are overpriced.",
+        verified: false,
+        check: "not-in-answer",
+      },
     ]);
+  });
+
+  it("keeps a quote that doesn't name its brand only if it points back at it", () => {
+    // "It's the most grinder for the money" follows the DF64 (Turin), so it can't be about the Encore ESP.
+    expect(
+      checkQuote("Turin", "It's the most grinder for the money.", answer, "Best grinder?", matcher),
+    ).toBe("ok");
+    expect(
+      checkQuote("Baratza", "It's the most grinder for the money.", answer, "Best grinder?", matcher),
+    ).toBe("other-brand");
+    // Before the answer names any brand, "it" is the brand the question asked about.
+    const reply = "It's fine for a first machine. The DF64 is better.";
+    expect(
+      checkQuote("Baratza", "It's fine for a first machine.", reply, "Is the Encore ESP good?", matcher),
+    ).toBe("ok");
+    expect(checkQuote("Baratza", "It's fine for a first machine.", reply, "Best grinder?", matcher)).toBe(
+      "other-brand",
+    );
   });
 
   it("lists brands the study doesn't track, if the answer really names them", () => {
@@ -51,6 +83,7 @@ describe("sentiment grading", () => {
         ],
       },
       answer,
+      "Best grinder?",
       matcher,
     );
     expect(g.untracked).toEqual(["Kingrinder"]);
@@ -65,6 +98,7 @@ describe("sentiment grading", () => {
         ],
       },
       answer,
+      "Best grinder?",
       matcher,
     );
     expect(g.sentiments[0]).toMatchObject({ brand: "Turin", sentiment: "mixed", verified: true });

@@ -1,8 +1,8 @@
 import { parse as parseYaml } from "yaml";
 import { parseStudy, type EngineId, type PromptKind, type Study } from "./config.ts";
-import { parseExchanges } from "./engines/index.ts";
+import { parseExchanges, unfinished } from "./engines/index.ts";
 import type { Citation, Source, Usage } from "./engines/types.ts";
-import { applyGrade, parseGrade, type Sentiment } from "./grade.ts";
+import { applyGrade, parseGrade, type QuoteCheck, type Sentiment } from "./grade.ts";
 import { brandMatcher } from "./parse/mentions.ts";
 import type { LoadedRun } from "./recording.ts";
 
@@ -16,6 +16,8 @@ export interface BrandInAnswer {
   inPrompt: boolean;
   sentiment: Sentiment | null;
   sentimentVerified: boolean;
+  /** For a graded answer: "ok", why the label was dropped, or "no-label" when the grader gave none. */
+  labelCheck: QuoteCheck | "no-label" | null;
   quote: string | null;
 }
 
@@ -67,14 +69,16 @@ export function analyzeRuns(runs: LoadedRun[], study: Study): AnalyzedAnswer[] {
         startedAt: rec.started_at,
       };
       if (rec.error || rec.exchanges.length === 0) {
+        // An answer that failed partway keeps the cost of the requests that did complete.
+        const partial = rec.exchanges.length ? parseExchanges(rec.engine, rec.exchanges).usage : null;
         out.push({
           ...base,
           model: rec.model,
           text: "",
           error: rec.error ?? "no response recorded",
           stopReason: null,
-          ms: 0,
-          usage: {
+          ms: rec.exchanges.reduce((t, e) => t + e.ms, 0),
+          usage: partial ?? {
             inputTokens: 0,
             outputTokens: 0,
             cacheReadTokens: 0,
@@ -93,13 +97,34 @@ export function analyzeRuns(runs: LoadedRun[], study: Study): AnalyzedAnswer[] {
         continue;
       }
       const answer = parseExchanges(rec.engine, rec.exchanges);
+      const cutOff = unfinished(rec.engine, answer);
+      if (cutOff) {
+        // Not scored (it would count as an answer that named nobody), but what it cost still counts.
+        out.push({
+          ...base,
+          model: answer.model || rec.model,
+          text: answer.text,
+          error: cutOff,
+          stopReason: answer.stopReason,
+          ms: rec.exchanges.reduce((t, e) => t + e.ms, 0),
+          usage: answer.usage,
+          brands: [],
+          citations: [],
+          sources: [],
+          searches: answer.searches,
+          graded: false,
+          gradeCostUsd: 0,
+          untracked: [],
+        });
+        continue;
+      }
       const inPrompt = new Set(matcher.brandsIn(prompt.text));
       const mentions = matcher.find(answer.text);
       const order = matcher.brandsIn(answer.text);
       const unpromptedOrder = order.filter((b) => !inPrompt.has(b));
       const grade = grades.get(rec.id);
       const parsedGrade = grade ? parseGrade(grade.exchange) : null;
-      const graded = parsedGrade ? applyGrade(parsedGrade.output, answer.text, matcher) : null;
+      const graded = parsedGrade ? applyGrade(parsedGrade.output, answer.text, prompt.text, matcher) : null;
       const brands: BrandInAnswer[] = order.map((brand, i) => {
         const s = graded?.sentiments.find((x) => x.brand === brand);
         return {
@@ -110,6 +135,7 @@ export function analyzeRuns(runs: LoadedRun[], study: Study): AnalyzedAnswer[] {
           inPrompt: inPrompt.has(brand),
           sentiment: s?.verified ? s.sentiment : null,
           sentimentVerified: s?.verified ?? false,
+          labelCheck: graded ? (s?.check ?? "no-label") : null,
           quote: s?.quote ?? null,
         };
       });

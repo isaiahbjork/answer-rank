@@ -25,7 +25,7 @@ CREATE TABLE answers (
 CREATE TABLE mentions (
   answer_id TEXT NOT NULL REFERENCES answers(id), brand TEXT NOT NULL, position INTEGER NOT NULL,
   unprompted_position INTEGER, count INTEGER NOT NULL, in_prompt INTEGER NOT NULL,
-  sentiment TEXT, sentiment_verified INTEGER NOT NULL, quote TEXT,
+  sentiment TEXT, sentiment_verified INTEGER NOT NULL, label_check TEXT, quote TEXT,
   PRIMARY KEY (answer_id, brand)
 );
 CREATE TABLE citations (
@@ -38,11 +38,14 @@ CREATE TABLE sources (
 );
 CREATE TABLE searches (answer_id TEXT NOT NULL REFERENCES answers(id), seq INTEGER NOT NULL, query TEXT NOT NULL);
 CREATE TABLE untracked (answer_id TEXT NOT NULL REFERENCES answers(id), name TEXT NOT NULL);
+-- The dashboard's share of voice, in SQL: only answers to questions that don't name the brand count.
 CREATE VIEW share_of_voice AS
   SELECT a.engine, m.brand,
-         count(*) AS answers_mentioning,
-         sum(m.in_prompt = 0) AS unprompted_mentions,
-         round(avg(m.position), 2) AS avg_position
+         sum(m.in_prompt = 0) AS unprompted_answers,
+         round(1.0 * sum(m.in_prompt = 0) / sum(sum(m.in_prompt = 0)) OVER (PARTITION BY a.engine), 4)
+           AS share_of_voice,
+         round(avg(m.unprompted_position), 2) AS avg_position,
+         count(*) AS all_answers
   FROM mentions m JOIN answers a ON a.id = m.answer_id
   GROUP BY a.engine, m.brand;
 `;
@@ -76,7 +79,7 @@ export function writeDatabase(file: string, study: Study, runs: RunMeta[], answe
         db.prepare(`INSERT INTO answers VALUES (@id, @run_id, @engine, @model, @prompt_id, @prompt_kind, @sample,
         @started_at, @text, @error, @stop_reason, @ms, @input_tokens, @output_tokens, @cache_read_tokens,
         @cache_write_tokens, @searches, @cost_usd, @graded, @grade_cost_usd)`);
-      const men = db.prepare("INSERT INTO mentions VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
+      const men = db.prepare("INSERT INTO mentions VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
       const cit = db.prepare("INSERT INTO citations VALUES (?, ?, ?, ?, ?, ?)");
       const src = db.prepare("INSERT INTO sources VALUES (?, ?, ?, ?, ?)");
       const sq = db.prepare("INSERT INTO searches VALUES (?, ?, ?)");
@@ -114,6 +117,7 @@ export function writeDatabase(file: string, study: Study, runs: RunMeta[], answe
             b.inPrompt ? 1 : 0,
             b.sentiment,
             b.sentimentVerified ? 1 : 0,
+            b.labelCheck,
             b.quote,
           );
         a.citations.forEach((c, i) =>
