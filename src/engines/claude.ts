@@ -57,7 +57,7 @@ const TOKENS_PER_SEARCH = 20_000;
  * The estimate the spending cap checks before an answer starts: on the first request and on every
  * allowed continuation, every search used and the full max_tokens of output (thinking is billed as
  * output). It is an estimate, not a guarantee: a search that returns unusually long pages costs more.
- * The recorded run's answers averaged about a twentieth of it.
+ * The recorded run's answers averaged about 4% of it.
  */
 export function claudeWorstCaseUsd(settings: EngineSettings): number {
   const p = claudePrice(settings.model) ?? { input: 5, output: 25 };
