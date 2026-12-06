@@ -173,7 +173,7 @@ A Claude answer with one or two searches cost about $0.05 in the recorded run, s
 
 ## Limits
 
-- API answers are not the consumer apps' answers, and this snapshot is one engine, one category, one day. The intervals are honest about sampling, not about how representative twelve questions are.
+- API answers are not the consumer apps' answers, and this snapshot is one engine, one category, one day. The intervals cover sampling noise, not how representative twelve questions are.
 - A brand counts when the answer names it, in any role: "if you own a Breville machine" counts for Breville. Product names map to brands only through the aliases you write.
 - Sentiment is a model's label. The quote check shows the sentence exists and points at the brand, not that the label is right.
 - Domains group by a short list of two-part suffixes (co.uk, com.au and others), not the full Public Suffix List.
