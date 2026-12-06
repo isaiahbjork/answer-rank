@@ -1,3 +1,4 @@
+import { gzipSync } from "node:zlib";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -38,12 +39,25 @@ beforeAll(async () => {
             "text/plain",
           )
         : send(robotsStatus, "unavailable", "text/plain");
+    // An index, as WordPress and Shopify publish: one plain child and one gzipped child.
     if (req.url === "/sitemap.xml")
+      return send(
+        200,
+        `<?xml version="1.0"?><sitemapindex><sitemap><loc>${origin}/post-sitemap.xml.gz</loc></sitemap><sitemap><loc>${origin}/page-sitemap.xml</loc></sitemap></sitemapindex>`,
+        "application/xml",
+      );
+    if (req.url === "/page-sitemap.xml")
       return send(
         200,
         `<?xml version="1.0"?><urlset><url><loc>${origin}/shop/</loc></url></urlset>`,
         "application/xml",
       );
+    if (req.url === "/post-sitemap.xml.gz") {
+      res.writeHead(200, { "content-type": "application/x-gzip" });
+      return res.end(
+        gzipSync(`<?xml version="1.0"?><urlset><url><loc>${origin}/journal/</loc></url></urlset>`),
+      );
+    }
     if (ua.includes("PerplexityBot")) return send(403, "<html><body>Forbidden</body></html>");
     if (req.url === "/shop/") return send(200, shop(origin));
     if (req.url === "/app/")
@@ -82,8 +96,15 @@ describe("site audit against a local site", () => {
     });
   });
 
-  it("finds the page in the sitemap robots.txt names", async () => {
-    expect(check(await run("/shop/"), "sitemap")).toMatchObject({ status: "pass" });
+  it("finds the page in the sitemap robots.txt names, through an index and a gzipped child", async () => {
+    expect(check(await run("/shop/"), "sitemap")).toMatchObject({
+      status: "pass",
+      summary: `${origin}/page-sitemap.xml lists this page (through the index ${origin}/sitemap.xml).`,
+    });
+    // The gzipped child is read too: its one URL is counted.
+    expect(check(await run("/app/"), "sitemap").summary).toBe(
+      `${origin}/sitemap.xml exists (2 URLs in 3 sitemaps) but doesn't list this page.`,
+    );
   });
 
   it("flags JSON-LD that claims what the page doesn't show", async () => {

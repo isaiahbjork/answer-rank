@@ -1,3 +1,4 @@
+import { gunzipSync } from "node:zlib";
 import { AUDIT_UA } from "./bots.ts";
 
 export interface Fetched {
@@ -28,8 +29,10 @@ export function httpFetcher(
         redirect: "follow",
         signal: AbortSignal.timeout(opts.timeoutMs ?? 20_000),
       });
-      const buf = await res.arrayBuffer();
-      const text = new TextDecoder().decode(buf.slice(0, opts.maxBytes ?? 5_000_000));
+      const bytes = new Uint8Array(await res.arrayBuffer());
+      // A .xml.gz sitemap arrives as a gzip file, not gzip transfer encoding, so it is unpacked here.
+      const body = bytes[0] === 0x1f && bytes[1] === 0x8b ? gunzipSync(bytes) : bytes;
+      const text = new TextDecoder().decode(body.slice(0, opts.maxBytes ?? 5_000_000));
       return {
         url,
         finalUrl: res.url || url,

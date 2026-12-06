@@ -10,6 +10,9 @@ import { isAllowed, parseRobots, type Robots } from "./robots.ts";
  * user agents, noindex, sitemaps, structured-data rules). "experiment": reasonable, but no answer
  * engine documents it (text present without JavaScript, llms.txt). The dashboard shows the label.
  */
+/** How many sitemaps one check reads, index files included. */
+const MAX_SITEMAPS = 50;
+
 export type Label = "documented" | "experiment";
 export type Status = "pass" | "warn" | "fail" | "info";
 
@@ -212,28 +215,53 @@ export async function auditSite(url: string, label: string, opts: AuditOptions):
   const candidates = [
     ...new Set([...robots.sitemaps, new URL("sitemap.xml", base).href, `${base.origin}/sitemap.xml`]),
   ];
-  let sitemapFound: { url: string; urls: string[] } | null = null;
+  // A sitemap index (WordPress, Yoast and Shopify all publish one) is followed down to its URL lists.
+  const locs = (xml: string) =>
+    [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1]!.replace(/&amp;/g, "&"));
+  const same = (u: string) => u.replace(/\/$/, "") === page.finalUrl.replace(/\/$/, "");
+  let root: string | null = null;
+  let listedIn: string | null = null;
+  let urlCount = 0;
+  const read: string[] = [];
   for (const c of candidates) {
     await pause();
     const r = await get(c);
-    if (r.status === 200 && /<(urlset|sitemapindex)[\s>]/.test(r.text)) {
-      sitemapFound = { url: c, urls: [...r.text.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1]!) };
-      break;
+    if (r.status !== 200 || !/<(urlset|sitemapindex)[\s>]/.test(r.text)) continue;
+    root = c;
+    const queue: Array<{ url: string; xml: string }> = [{ url: c, xml: r.text }];
+    while (queue.length && !listedIn && read.length < MAX_SITEMAPS) {
+      const { url, xml } = queue.shift()!;
+      read.push(url);
+      if (/<sitemapindex[\s>]/.test(xml)) {
+        for (const child of locs(xml).slice(0, MAX_SITEMAPS)) {
+          if (read.length + queue.length >= MAX_SITEMAPS) break;
+          await pause();
+          const sub = await get(child);
+          if (sub.status === 200 && /<(urlset|sitemapindex)[\s>]/.test(sub.text))
+            queue.push({ url: child, xml: sub.text });
+        }
+      } else {
+        const urls = locs(xml);
+        urlCount += urls.length;
+        if (urls.some(same)) listedIn = url;
+      }
     }
+    break;
   }
-  const pageListed =
-    sitemapFound?.urls.some((u) => u.replace(/\/$/, "") === page.finalUrl.replace(/\/$/, "")) ?? false;
   checks.push({
     id: "sitemap",
     title: "Listed in a sitemap",
     label: "documented",
-    status: sitemapFound ? (pageListed ? "pass" : "warn") : "warn",
-    summary: sitemapFound
-      ? pageListed
-        ? `${sitemapFound.url} lists this page (${sitemapFound.urls.length} URLs).`
-        : `${sitemapFound.url} exists (${sitemapFound.urls.length} URLs) but doesn't list this page.`
-      : "No sitemap found in robots.txt, beside the page or at the root.",
-    details: [`looked at: ${candidates.join(", ")}`],
+    status: listedIn ? "pass" : "warn",
+    summary: listedIn
+      ? `${listedIn} lists this page${listedIn !== root ? ` (through the index ${root})` : ""}.`
+      : root
+        ? `${root} exists (${urlCount} URLs${read.length > 1 ? ` in ${read.length} sitemaps` : ""}) but doesn't list this page.`
+        : "No sitemap found in robots.txt, beside the page or at the root.",
+    details: [
+      `looked at: ${candidates.join(", ")}`,
+      ...(read.length > 1 ? [`read: ${read.join(", ")}`] : []),
+    ],
     source: "https://www.sitemaps.org/protocol.html",
   });
 
