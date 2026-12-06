@@ -452,6 +452,7 @@ details.question > summary .q {
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  align-items: start;
   gap: 8px;
   padding: 0 12px 12px;
 }

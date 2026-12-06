@@ -33,7 +33,9 @@ export function buildSite(o: BuildOptions): { html: string; answers: number; aud
     ? JSON.parse(readFileSync(join(o.audits, files[files.length - 1]!), "utf8"))
     : [];
 
-  rmSync(o.out, { recursive: true, force: true });
+  // Empty the folder rather than replace it, so a server already serving it keeps working.
+  mkdirSync(o.out, { recursive: true });
+  for (const f of readdirSync(o.out)) rmSync(join(o.out, f), { recursive: true, force: true });
   mkdirSync(join(o.out, "data"), { recursive: true });
   cpSync(join(here, "public"), o.out, { recursive: true });
   const html = renderPage({
